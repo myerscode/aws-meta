@@ -6639,6 +6639,7 @@
    "CreateCalculatedAttributeDefinition",
    "CreateDomain",
    "CreateDomainLayout",
+   "CreateDomainReplicaDefinition",
    "CreateEventStream",
    "CreateEventTrigger",
    "CreateIntegrationWorkflow",
@@ -6676,6 +6677,7 @@
    "GetDomain",
    "GetDomainLayout",
    "GetDomainObjectType",
+   "GetDomainReplicaDefinition",
    "GetEventStream",
    "GetEventTrigger",
    "GetIdentityResolutionJob",
@@ -6706,6 +6708,7 @@
    "ListCalculatedAttributesForProfile",
    "ListDomainLayouts",
    "ListDomainObjectTypes",
+   "ListDomainReplicaDefinitions",
    "ListDomains",
    "ListEventStreams",
    "ListEventTriggers",
@@ -6747,6 +6750,7 @@
    "UpdateCalculatedAttributeDefinition",
    "UpdateDomain",
    "UpdateDomainLayout",
+   "UpdateDomainReplicaDefinition",
    "UpdateEventTrigger",
    "UpdateProfile",
    "UpdateRecommender"
@@ -14736,7 +14740,14 @@
   "SignatureVersion": "v4",
   "Protocol": "rest-json",
   "Operations": [
-   "GetBuyerDashboard"
+   "CreateDataSubscription",
+   "DeleteDataSubscription",
+   "GetBuyerDashboard",
+   "GetDataSubscription",
+   "ListDataSubscriptions",
+   "ListTagsForResource",
+   "TagResource",
+   "UntagResource"
   ]
  },
  "MediaConnect": {
@@ -16731,6 +16742,23 @@
    "TagResource",
    "UntagResource",
    "UpdateConnectionPreferences"
+  ]
+ },
+ "PartnerCentral Analytics": {
+  "APIVersion": "2018-05-10",
+  "ServiceId": "PartnerCentral Analytics",
+  "ServiceFullName": "Partner Central Analytics API",
+  "EndpointPrefix": "partnercentral-analytics",
+  "SignatureVersion": "v4",
+  "Protocol": "rest-json",
+  "Operations": [
+   "CreateDataSubscription",
+   "DeleteDataSubscription",
+   "GetDataSubscription",
+   "ListDataSubscriptions",
+   "ListTagsForResource",
+   "TagResource",
+   "UntagResource"
   ]
  },
  "PartnerCentral Benefits": {
@@ -23453,6 +23481,7 @@
    "GetOidcInfo",
    "GetOpentdfConfig",
    "GetSecurityGroup",
+   "GetServerlessDataRetentionResources",
    "GetUser",
    "GetUsersCount",
    "ListBlockedGuestUsers",
@@ -23462,10 +23491,17 @@
    "ListNetworks",
    "ListSecurityGroupUsers",
    "ListSecurityGroups",
+   "ListTagsForResource",
    "ListUsers",
+   "PutServerlessDataRetentionResources",
    "RegisterOidcConfig",
    "RegisterOidcConfigTest",
    "RegisterOpentdfConfig",
+   "RegisterServerlessDataRetentionPortfolio",
+   "StartServerlessDataRetentionBotDevice",
+   "StopDataRetentionBotDevice",
+   "TagResource",
+   "UntagResource",
    "UpdateBot",
    "UpdateDataRetention",
    "UpdateGuestUser",
