@@ -5,9 +5,12 @@ name: Nightly Data Update auto-merge
 # update PR. GitHub completes --auto only once required checks pass and the
 # branch has no conflicts. Requires "Allow auto-merge" and "Allow GitHub Actions
 # to create and approve pull requests" in repo settings.
+# Uses pull_request, not pull_request_target: GitHub blocks pull_request_target
+# by default in public repos since 2026-12-02. The PR comes from a same-repo
+# branch, so the token still gets the write permissions below.
 
 on:
-  pull_request_target:
+  pull_request:
 
 permissions:
   contents: write
