@@ -1,8 +1,10 @@
 package commands
 
 import (
+	"context"
 	"fmt"
 
+	"github.com/myerscode/aws-meta/cli/internal/capabilities"
 	"github.com/myerscode/aws-meta/cli/internal/generate"
 	"github.com/myerscode/aws-meta/cli/internal/github"
 	"github.com/myerscode/aws-meta/cli/internal/util"
@@ -14,6 +16,11 @@ var generateCmd = &cobra.Command{
 	Short: "Generate AWS metadata files.",
 	Run: func(cmd *cobra.Command, args []string) {
 		outputDir, err := cmd.Flags().GetString("output")
+		if err != nil {
+			util.PrintErrorAndExit(err)
+		}
+
+		skipCapabilities, err := cmd.Flags().GetBool("skip-capabilities")
 		if err != nil {
 			util.PrintErrorAndExit(err)
 		}
@@ -45,13 +52,24 @@ var generateCmd = &cobra.Command{
 			}
 
 			util.LogInfo(fmt.Sprintf("Generating Partition List for Tag: %s", tag.Name))
-			botocore.GeneratePartitionList(tag, files)
+			partitions := botocore.GeneratePartitionList(tag, files)
 
 			util.LogInfo(fmt.Sprintf("Generating Service List for Tag: %s", tag.Name))
-			botocore.GenerateServiceList(tag, files)
+			services := botocore.GenerateServiceList(tag, files)
 
 			util.LogInfo(fmt.Sprintf("Generating Region Service List for Tag: %s", tag.Name))
-			botocore.GenerateRegionServicesList(tag, files)
+			endpoints := botocore.GenerateRegionServicesList(tag, files)
+
+			if skipCapabilities {
+				util.LogInfo("Skipping the capabilities catalog")
+				continue
+			}
+
+			util.LogInfo("Generating the merged catalog from botocore and the Builder Center capabilities")
+			catalog := generate.Catalog{OutputDir: outputDir, Client: capabilities.NewClient()}
+			if err := catalog.Generate(context.Background(), tag.Name, partitions, services, endpoints); err != nil {
+				util.PrintErrorAndExit(err)
+			}
 		}
 	},
 }
@@ -59,4 +77,5 @@ var generateCmd = &cobra.Command{
 func init() {
 	rootCmd.AddCommand(generateCmd)
 	generateCmd.Flags().StringP("output", "o", ".", "directory the generated pkg/data files are written beneath (the repository root)")
+	generateCmd.Flags().Bool("skip-capabilities", false, "skip the Builder Center crawl and leave the merged catalog as it is")
 }
