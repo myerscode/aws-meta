@@ -19,6 +19,7 @@ this package aims to keep an up to date reference for the available endpoints fo
 - **Services**: Access AWS service information and operations
 - **Regional Services**: Find which services are available in specific regions
 - **Service Operations**: Get all available operations for any AWS service
+- **Catalog**: One merged view of the SDK data and the AWS Builder Center capabilities, with per-region availability, roadmap (planned and planning regions), features, operations and CloudFormation resources
 
 ## Installation
 
@@ -79,4 +80,5 @@ if err != nil {
 - [API Reference](docs/methods.md) - Overview of all packages and functions
 - [Partitions Package](docs/partitions.md) - Partition-related functions
 - [Services Package](docs/services.md) - Service and region functions
+- [Catalog Package](docs/catalog.md) - Merged availability, roadmap and CloudFormation data
 - [Examples](docs/examples.md) - Usage examples and complete code samples
