@@ -5709,6 +5709,7 @@
      "ssm-quicksetup",
      "ssm-sap",
      "sso",
+     "startups",
      "states",
      "storagegateway",
      "streams.dynamodb",
