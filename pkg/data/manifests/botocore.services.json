@@ -11814,6 +11814,7 @@
    "CreateProcurementPortalPreference",
    "DeleteInvoiceUnit",
    "DeleteProcurementPortalPreference",
+   "GetEinvoiceDocument",
    "GetInvoicePDF",
    "GetInvoiceUnit",
    "GetProcurementPortalPreference",
@@ -22329,6 +22330,18 @@
    "UpdateApplicationSettings"
   ]
  },
+ "Startups": {
+  "APIVersion": "2026-05-15",
+  "ServiceId": "Startups",
+  "ServiceFullName": "Startups",
+  "EndpointPrefix": "startups",
+  "SignatureVersion": "v4",
+  "Protocol": "smithy-rpc-v2-cbor",
+  "TargetPrefix": "Startups",
+  "Operations": [
+   "GetSpendSummary"
+  ]
+ },
  "Storage Gateway": {
   "APIVersion": "2013-06-30",
   "ServiceId": "Storage Gateway",
@@ -25567,6 +25580,8 @@
    "GetDependencyInsights",
    "GetFailureModeFinding",
    "GetPolicy",
+   "GetResilienceScore",
+   "GetScoringConfiguration",
    "GetService",
    "GetSystem",
    "GetTest",
@@ -25587,6 +25602,7 @@
    "ListResources",
    "ListServiceEvents",
    "ListServiceFunctions",
+   "ListServiceScoreEvents",
    "ListServiceTopologyEdges",
    "ListServices",
    "ListSystemEvents",
@@ -25601,6 +25617,7 @@
    "ListTestTemplates",
    "ListTests",
    "ListUserJourneys",
+   "PutScoringConfiguration",
    "PutTestSources",
    "StartDependencyInsights",
    "StartFailureModeAssessment",
