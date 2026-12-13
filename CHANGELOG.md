@@ -2,6 +2,67 @@
 
 All notable changes to this project will be documented in this file.
 
+## v0.115.0 - 2026-12-13
+
+### AWS Metadata v0.115.0
+
+This release contains the latest AWS service, region, and partition data.
+
+#### Go Library Usage
+
+```bash
+go get github.com/myerscode/aws-meta@v0.115.0
+```
+#### Quick Start
+
+```go
+import (
+    "github.com/myerscode/aws-meta/pkg/partitions"
+    "github.com/myerscode/aws-meta/pkg/services"
+)
+
+// Get all partitions
+partitions := partitions.AllPartitionNames()
+
+// Get services in a region
+services, err := services.ServiceMetaForRegion("us-east-1")
+```
+#### CLI Installation
+
+```bash
+go install github.com/myerscode/aws-meta/cli@v0.115.0
+```
+#### Documentation
+
+- [API Reference](https://github.com/myerscode/aws-meta/blob/main/docs/methods.md)
+- [Partitions Package](https://github.com/myerscode/aws-meta/blob/main/docs/partitions.md)
+- [Services Package](https://github.com/myerscode/aws-meta/blob/main/docs/services.md)
+- [pkg.go.dev](https://pkg.go.dev/github.com/myerscode/aws-meta@v0.115.0)
+
+### Changelog
+
+#### Bug fixes
+
+* bd71d98cb22b962f8a878e9913d2b6c06a0daa16: fix(ci): run dependabot auto-merge on pull_request (#23) (@oniice)
+* 8eb60aa4c89c70f9ce7ced579950b66c7d793e1b: fix(ci): run nightly auto-merge on pull_request (#21) (@oniice)
+* edc65d4094a0557882b0a19fd23a52b0d8f5d6fc: fix(ci): run post-release auto-merge on pull_request (#22) (@oniice)
+
+#### Others
+
+* 4d429ac87ac360628a70b5ae83a893c4e0c8fdb6: chore(data): ⏳nightly AWS data update (2026-12-07) (#20) (@oniice)
+* 448328316f18f5e02d329deaba9b92a6484e3dcb: chore(data): ⏳nightly AWS data update (2026-12-08) (#24) (@oniice)
+* 31c99f6c7650de6b1835df2b06c8300bd522668c: chore(data): ⏳nightly AWS data update (2026-12-09) (#25) (@oniice)
+* 9fad99f89cc4959b1385a0fe012faae771e0c3f4: chore(data): ⏳nightly AWS data update (2026-12-10) (#26) (@oniice)
+* 7a165a6f145fa4b52f64be24ef995d2dd01e4c4a: chore(data): ⏳nightly AWS data update (2026-12-11) (#27) (@oniice)
+* c688653953701138fe68ecf43c2c1bbc61935afd: ci(docs): publish docs site with Starlight (#19) (@oniice)
+
+**Full Changelog**: https://github.com/myerscode/aws-meta/compare/v0.114.0...v0.115.0
+
+
+---
+
+This release was automatically generated from the latest AWS data.
+
 ## v0.113.0 - 2026-11-29
 
 ### AWS Metadata v0.113.0
