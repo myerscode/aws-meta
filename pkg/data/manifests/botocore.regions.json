@@ -7286,6 +7286,7 @@
      "es",
      "events",
      "firehose",
+     "guardduty",
      "kinesis",
      "kms",
      "lambda",
