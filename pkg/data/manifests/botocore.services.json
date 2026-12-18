@@ -11628,13 +11628,14 @@
  "IAM Toolbox": {
   "APIVersion": "2018-05-10",
   "ServiceId": "IAM Toolbox",
-  "ServiceFullName": "IAM Toolbox (Preview)",
+  "ServiceFullName": "IAM Toolbox",
   "EndpointPrefix": "iam-toolbox",
   "SignatureVersion": "v4",
   "Protocol": "rest-json",
   "Operations": [
    "GetRequestAuthorizationDetails",
-   "GetRequestAuthorizationPolicy"
+   "GetRequestAuthorizationPolicy",
+   "TestRequestAuthorizationPolicies"
   ]
  },
  "IVS RealTime": {
