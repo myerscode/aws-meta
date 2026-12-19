@@ -27,6 +27,9 @@ type Overrides struct {
 	Related map[string]string `json:"related"`
 	// SDKServices maps Builder Center SDK service ids (api-availability).
 	SDKServices map[string]string `json:"sdkServices"`
+	// Endpoints maps botocore endpoints.json service keys that no
+	// EndpointPrefix matches, such as "data.iot".
+	Endpoints map[string]string `json:"endpoints"`
 	// CloudFormation maps "AWS::Service" ids.
 	CloudFormation map[string]string `json:"cloudFormation"`
 }

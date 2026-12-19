@@ -1,13 +1,11 @@
 {
   "services": {
     "AWS Certificate Manager (ACM)": "ACM",
-    "AWS Directory Service for Microsoft Active Directory": "Directory Service",
     "AWS IAM Identity Center": "SSO Admin",
     "AWS Private Certificate Authority": "ACM PCA",
     "AWS Fault Injection Service": "fis",
     "AWS Firewall Manager": "FMS",
     "AWS Systems Manager": "SSM",
-    "AWS Verified Access": "EC2",
     "Amazon Cognito": "Cognito Identity Provider",
     "Amazon Data Firehose": "Firehose",
     "Amazon DynamoDB Accelerator": "DAX",
@@ -20,14 +18,11 @@
     "Amazon WorkSpaces Applications": "AppStream",
     "Amazon GameLift Servers": "GameLift",
     "Elastic Load Balancing (ELB)": "Elastic Load Balancing v2",
-    "Route53 EC2 DNS": "Route 53",
-    "Amazon Route 53 Public DNS": "Route 53",
     "AWS IoT Core": "IoT",
     "AWS Elemental MediaConnect": "MediaConnect",
     "AWS Elemental MediaTailor": "MediaTailor",
     "AWS Deadline Cloud": "deadline",
     "Amazon Lex": "Lex Models V2",
-    "AWS Security Hub CSPM": "SecurityHub",
     "Security Hub CSPM": "SecurityHub",
     "Route 53 Resolver Endpoints": "Route53Resolver"
   },
@@ -59,7 +54,11 @@
     "AWS VPN": "EC2",
     "AWS PrivateLink": "EC2",
     "Amazon Chime SDK": "Chime",
-    "AWS Shield Advanced": "Shield"
+    "AWS Shield Advanced": "Shield",
+    "AWS Verified Access": "EC2",
+    "Route53 EC2 DNS": "Route 53",
+    "Amazon Route 53 Public DNS": "Route 53",
+    "AWS Directory Service for Microsoft Active Directory": "Directory Service"
   },
   "sdkServices": {},
   "cloudFormation": {
@@ -77,5 +76,10 @@
     "AWS::RefactorSpaces": "Migration Hub Refactor Spaces",
     "AWS::Elasticsearch": "Elasticsearch Service",
     "AWS::BCM": "BCM Dashboards"
+  },
+  "endpoints": {
+    "data.iot": "IoT Data Plane",
+    "iotsecuredtunneling": "IoTSecureTunneling",
+    "transcribestreaming": "Transcribe"
   }
 }

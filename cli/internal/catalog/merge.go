@@ -87,6 +87,11 @@ func (m *merger) index() {
 		for _, r := range p.Regions {
 			for _, key := range r.Services {
 				ids := m.byPrefix[key]
+				if id, ok := m.in.Overrides.Endpoints[key]; ok {
+					if _, known := m.in.Services[id]; known {
+						ids = []string{id}
+					}
+				}
 				if len(ids) == 0 {
 					if id, ok := m.idsByNorm[normalise(key)]; ok {
 						ids = []string{id}

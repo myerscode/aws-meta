@@ -6,6 +6,7 @@ import (
 
 	"github.com/myerscode/aws-meta/cli/internal/capabilities"
 	"github.com/myerscode/aws-meta/internal/aws"
+	"github.com/myerscode/aws-meta/pkg/data"
 )
 
 func refs(names ...string) []capabilities.RegionRef {
@@ -190,6 +191,40 @@ func TestUnresolvedNamesAreReportedNotGuessed(t *testing.T) {
 	}
 }
 
+func TestEndpointOverrideResolvesAKeyNoPrefixMatches(t *testing.T) {
+	in := fixture()
+	in.Overrides = Overrides{Endpoints: map[string]string{"unknown-key": "Gerald"}}
+	out := Merge(in)
+
+	if got := out.Sets[service(t, out, "Gerald").Set].Status("us-east-1"); got != aws.Available {
+		t.Fatalf("Gerald in us-east-1 = %s, want available through the override", got)
+	}
+	if len(out.Unmapped.Endpoints) != 0 {
+		t.Fatalf("endpoints still unmapped: %v", out.Unmapped.Endpoints)
+	}
+}
+
+func TestEveryOverrideTargetsARealService(t *testing.T) {
+	o, err := DefaultOverrides()
+	if err != nil {
+		t.Fatal(err)
+	}
+	known, err := data.ServiceManifest()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for section, m := range map[string]map[string]string{
+		"services": o.Services, "related": o.Related, "sdkServices": o.SDKServices,
+		"endpoints": o.Endpoints, "cloudFormation": o.CloudFormation,
+	} {
+		for name, id := range m {
+			if _, ok := known[id]; !ok {
+				t.Errorf("%s override %q points at %q, which is not a botocore service", section, name, id)
+			}
+		}
+	}
+}
+
 func TestRegionsKeepEveryPartitionAndFlagGlobalAndEarlyRegions(t *testing.T) {
 	out := Merge(fixture())
 
@@ -247,15 +282,5 @@ func TestNormalise(t *testing.T) {
 	}
 	if got := parenthetical("Amazon Elastic Compute Cloud (EC2)"); got != "EC2" {
 		t.Errorf("parenthetical = %q", got)
-	}
-}
-
-func TestOverridesLoad(t *testing.T) {
-	o, err := DefaultOverrides()
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(o.Services) == 0 || len(o.Related) == 0 || len(o.CloudFormation) == 0 {
-		t.Fatal("overrides did not load")
 	}
 }
