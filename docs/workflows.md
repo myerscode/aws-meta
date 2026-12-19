@@ -23,7 +23,7 @@ Daily: Nightly Data Update → Weekly: Release Creation → As Needed: Manual Ac
 3. Pushes updates to the main branch
 4. **Does NOT create releases or tags**
 
-**Failure guards:** the catalog step fails the job, leaving the committed catalog untouched, if the Builder Center crawl fails or a guard trips (see [catalog](catalog.md#generation-guards)). Run the workflow manually with `skip_capabilities` ticked to update the botocore data only.
+**Failure guards:** the catalog step fails the job, leaving the committed catalog untouched, if the Builder Center crawl fails or a guard trips (see [catalog](catalog.md#generation-guards)). Run the workflow manually with `skip_capabilities` ticked to update the botocore data only, or `allow_drop` ticked to accept a real removal.
 
 **Files updated:**
 - `pkg/data/manifests/*.json` - AWS data files

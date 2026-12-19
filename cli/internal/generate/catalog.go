@@ -14,6 +14,7 @@ import (
 	"github.com/myerscode/aws-meta/cli/internal/capabilities"
 	"github.com/myerscode/aws-meta/cli/internal/catalog"
 	"github.com/myerscode/aws-meta/internal/aws"
+	"github.com/myerscode/aws-meta/internal/catalogdata"
 )
 
 // Guard thresholds. A night that breaks one fails instead of overwriting good
@@ -25,22 +26,14 @@ const (
 	maxUnmappedSDK = 0.02
 )
 
-// Catalog manifest names.
-const (
-	catalogRegions    = "catalog.regions.json"
-	catalogServices   = "catalog.services.json"
-	catalogOfferings  = "catalog.offerings.json"
-	catalogOperations = "catalog.operations.json"
-	catalogCFN        = "catalog.cloudformation.json"
-	catalogSets       = "catalog.sets.json"
-	catalogMeta       = "catalog.meta.json"
-)
-
 // Catalog merges botocore output with the Builder Center capabilities.
 type Catalog struct {
 	OutputDir string
 	Client    *capabilities.Client
 	Now       func() time.Time
+	// AllowDrop accepts a fall in entity counts or a vanished region, for a
+	// removal that is known to be real. The unmapped-services guard still applies.
+	AllowDrop bool
 }
 
 // Generate crawls the capabilities, merges them with the botocore data and
@@ -62,16 +55,17 @@ func (c Catalog) Generate(ctx context.Context, botocoreVersion string, partition
 	})
 
 	files := map[string]any{
-		catalogRegions:    out.Regions,
-		catalogServices:   out.Services,
-		catalogOfferings:  out.Offerings,
-		catalogOperations: out.Operations,
-		catalogCFN:        out.CFN,
-		catalogSets:       out.Sets,
+		catalogdata.Regions:    out.Regions,
+		catalogdata.Services:   out.Services,
+		catalogdata.Offerings:  out.Offerings,
+		catalogdata.Operations: out.Operations,
+		catalogdata.CFN:        out.CFN,
+		catalogdata.Sets:       out.Sets,
 	}
+	names := sortedNames(files)
 	encoded := map[string][]byte{}
 	hash := sha256.New()
-	for _, name := range sortedNames(files) {
+	for _, name := range names {
 		b, err := json.Marshal(files[name])
 		if err != nil {
 			return fmt.Errorf("encoding %s: %w", name, err)
@@ -83,7 +77,7 @@ func (c Catalog) Generate(ctx context.Context, botocoreVersion string, partition
 
 	counts := countsOf(out)
 	previous := c.previous()
-	if err := checkGuards(previous, out, counts, sdkServiceCount(snapshot)); err != nil {
+	if err := checkGuards(previous, out, counts, sdkServiceCount(snapshot), c.AllowDrop); err != nil {
 		return err
 	}
 
@@ -101,13 +95,51 @@ func (c Catalog) Generate(ctx context.Context, botocoreVersion string, partition
 	} else {
 		meta.GeneratedAt = c.now().UTC().Format(time.RFC3339)
 	}
+	metaBytes, err := json.MarshalIndent(meta, "", " ")
+	if err != nil {
+		return fmt.Errorf("encoding %s: %w", catalogdata.Meta, err)
+	}
+	encoded[catalogdata.Meta] = metaBytes
 
-	for name, b := range encoded {
-		if err := writeManifest(c.OutputDir, name, b); err != nil {
-			return err
+	return c.write(encoded)
+}
+
+// write stages every file first, then renames them into place, so a failure
+// part-way never leaves a mix of old and new manifests. The sets table goes
+// last: it is the file the others point into.
+func (c Catalog) write(files map[string][]byte) error {
+	dir := filepath.Join(c.OutputDir, filepath.FromSlash(catalogdata.Dir))
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
+	order := []string{}
+	for name := range files {
+		if name != catalogdata.Sets {
+			order = append(order, name)
 		}
 	}
-	return SaveManifestFile(c.OutputDir, meta, catalogMeta)
+	sort.Strings(order)
+	order = append(order, catalogdata.Sets)
+
+	var staged []string
+	defer func() {
+		for _, tmp := range staged {
+			_ = os.Remove(tmp) // only leftovers of a failed run remain
+		}
+	}()
+	for _, name := range order {
+		tmp := filepath.Join(dir, name+".tmp")
+		if err := os.WriteFile(tmp, files[name], 0o644); err != nil {
+			return fmt.Errorf("writing %s: %w", name, err)
+		}
+		staged = append(staged, tmp)
+	}
+	for _, name := range order {
+		if err := os.Rename(filepath.Join(dir, name+".tmp"), filepath.Join(dir, name)); err != nil {
+			return fmt.Errorf("installing %s: %w", name, err)
+		}
+	}
+	return nil
 }
 
 func (c Catalog) now() time.Time {
@@ -115,14 +147,6 @@ func (c Catalog) now() time.Time {
 		return c.Now()
 	}
 	return time.Now()
-}
-
-func writeManifest(dir, name string, b []byte) error {
-	path := filepath.Join(dir, "pkg", "data", "manifests", name)
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
-		return err
-	}
-	return os.WriteFile(path, b, 0o644)
 }
 
 func sortedNames(m map[string]any) []string {
@@ -164,14 +188,14 @@ type previousCatalog struct {
 // previous reads the committed catalog. A missing catalog (first run) is fine.
 func (c Catalog) previous() previousCatalog {
 	p := previousCatalog{regions: map[string]bool{}}
-	dir := filepath.Join(c.OutputDir, "pkg", "data", "manifests")
-	if b, err := os.ReadFile(filepath.Join(dir, catalogMeta)); err == nil {
+	dir := filepath.Join(c.OutputDir, filepath.FromSlash(catalogdata.Dir))
+	if b, err := os.ReadFile(filepath.Join(dir, catalogdata.Meta)); err == nil {
 		var m aws.CatalogMeta
 		if json.Unmarshal(b, &m) == nil {
 			p.meta = &m
 		}
 	}
-	if b, err := os.ReadFile(filepath.Join(dir, catalogRegions)); err == nil {
+	if b, err := os.ReadFile(filepath.Join(dir, catalogdata.Regions)); err == nil {
 		var regions []aws.CatalogRegion
 		if json.Unmarshal(b, &regions) == nil {
 			for _, r := range regions {
@@ -183,22 +207,24 @@ func (c Catalog) previous() previousCatalog {
 }
 
 // checkGuards rejects a merge that lost data compared with the committed catalog.
-func checkGuards(prev previousCatalog, out catalog.Output, counts map[string]int, sdkServices int) error {
+func checkGuards(prev previousCatalog, out catalog.Output, counts map[string]int, sdkServices int, allowDrop bool) error {
 	var problems []string
-	if prev.meta != nil {
-		for key, old := range prev.meta.Counts {
-			if old > 0 && float64(counts[key]) < float64(old)*(1-maxDrop) {
-				problems = append(problems, fmt.Sprintf("%s fell from %d to %d (more than %.0f%%)", key, old, counts[key], maxDrop*100))
+	if !allowDrop {
+		if prev.meta != nil {
+			for key, old := range prev.meta.Counts {
+				if old > 0 && float64(counts[key]) < float64(old)*(1-maxDrop) {
+					problems = append(problems, fmt.Sprintf("%s fell from %d to %d (more than %.0f%%)", key, old, counts[key], maxDrop*100))
+				}
 			}
 		}
-	}
-	now := map[string]bool{}
-	for _, r := range out.Regions {
-		now[r.ID] = true
-	}
-	for id := range prev.regions {
-		if !now[id] {
-			problems = append(problems, fmt.Sprintf("region %s disappeared", id))
+		now := map[string]bool{}
+		for _, r := range out.Regions {
+			now[r.ID] = true
+		}
+		for id := range prev.regions {
+			if !now[id] {
+				problems = append(problems, fmt.Sprintf("region %s disappeared", id))
+			}
 		}
 	}
 	if sdkServices > 0 && float64(len(out.Unmapped.SDKServices))/float64(sdkServices) > maxUnmappedSDK {

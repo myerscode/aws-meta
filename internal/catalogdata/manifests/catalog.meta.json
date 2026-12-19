@@ -1,13 +1,13 @@
 {
- "dataHash": "c098fafca79bd0409c3c69b122809d7c13e0c82489a2e30764d8957a5f1bde9b",
- "generatedAt": "2026-12-08T11:36:01Z",
- "botocoreVersion": "1.44.20",
+ "dataHash": "7896557787b77dd86f5e46293cb09d60fd9f95ac5aafec34ccf3406fcf7dd86b",
+ "generatedAt": "2026-12-19T23:26:34Z",
+ "botocoreVersion": "1.45.5",
  "counts": {
-  "cloudformation": 5573,
+  "cloudformation": 5626,
   "offerings": 203,
-  "operations": 20800,
+  "operations": 20934,
   "regions": 55,
-  "services": 455
+  "services": 458
  },
  "unmapped": {
   "sdkServices": [
@@ -38,6 +38,7 @@
    "AWS::AWSExternalAnthropic",
    "AWS::AppTest",
    "AWS::BedrockMantle",
+   "AWS::CDK",
    "AWS::ElasticLoadBalancingProxy",
    "AWS::Evidently",
    "AWS::FinSpace",
@@ -60,10 +61,7 @@
    "Alexa::ASK"
   ],
   "endpoints": [
-   "data.iot",
-   "iotsecuredtunneling",
-   "mobileanalytics",
-   "transcribestreaming"
+   "mobileanalytics"
   ]
  }
 }

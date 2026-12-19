@@ -9,6 +9,10 @@ on:
         description: 'Skip the AWS Builder Center crawl and update botocore data only'
         type: boolean
         default: false
+      allow_drop:
+        description: 'Accept a drop in catalog counts or a vanished region (a removal known to be real)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -36,7 +40,7 @@ jobs:
           go-version-file: 'go.mod'
 
       - name: Run generate command
-        run: go run . generate --output .. ${{ inputs.skip_capabilities && '--skip-capabilities' || '' }}
+        run: go run . generate --output .. ${{ inputs.skip_capabilities && '--skip-capabilities' || '' }} ${{ inputs.allow_drop && '--allow-drop' || '' }}
         working-directory: cli
         env:
           AWSMETA_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
