@@ -24,10 +24,6 @@ var generateCmd = &cobra.Command{
 		if err != nil {
 			util.PrintErrorAndExit(err)
 		}
-		allowDrop, err := cmd.Flags().GetBool("allow-drop")
-		if err != nil {
-			util.PrintErrorAndExit(err)
-		}
 
 		botoRepo := github.Repo{
 			Config: github.Config{
@@ -70,7 +66,7 @@ var generateCmd = &cobra.Command{
 			}
 
 			util.LogInfo("Generating the merged catalog from botocore and the Builder Center capabilities")
-			catalog := generate.Catalog{OutputDir: outputDir, Client: capabilities.NewClient(), AllowDrop: allowDrop}
+			catalog := generate.Catalog{OutputDir: outputDir, Client: capabilities.NewClient()}
 			if err := catalog.Generate(context.Background(), tag.Name, partitions, services, endpoints); err != nil {
 				util.PrintErrorAndExit(err)
 			}
@@ -81,6 +77,5 @@ var generateCmd = &cobra.Command{
 func init() {
 	rootCmd.AddCommand(generateCmd)
 	generateCmd.Flags().StringP("output", "o", ".", "directory the generated pkg/data files are written beneath (the repository root)")
-	generateCmd.Flags().Bool("allow-drop", false, "accept a fall in catalog counts or a vanished region (a removal known to be real)")
 	generateCmd.Flags().Bool("skip-capabilities", false, "skip the Builder Center crawl and leave the merged catalog as it is")
 }

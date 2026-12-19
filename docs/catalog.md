@@ -81,6 +81,5 @@ The raw crawls are not archived. The generated timestamp only changes when the d
 The committed catalog is left untouched. Files are staged and renamed into place, so a failure part-way never leaves a mix of old and new.
 
 - `generate --skip-capabilities` updates the botocore data only.
-- `generate --allow-drop` accepts a fall in counts or a vanished region when the removal is real. The unmapped-services guard still applies.
 
 The Builder Center API is public but undocumented, so its shape can change without notice.

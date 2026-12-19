@@ -31,9 +31,6 @@ type Catalog struct {
 	OutputDir string
 	Client    *capabilities.Client
 	Now       func() time.Time
-	// AllowDrop accepts a fall in entity counts or a vanished region, for a
-	// removal that is known to be real. The unmapped-services guard still applies.
-	AllowDrop bool
 }
 
 // Generate crawls the capabilities, merges them with the botocore data and
@@ -77,7 +74,7 @@ func (c Catalog) Generate(ctx context.Context, botocoreVersion string, partition
 
 	counts := countsOf(out)
 	previous := c.previous()
-	if err := checkGuards(previous, out, counts, sdkServiceCount(snapshot), c.AllowDrop); err != nil {
+	if err := checkGuards(previous, out, counts, sdkServiceCount(snapshot)); err != nil {
 		return err
 	}
 
@@ -207,24 +204,22 @@ func (c Catalog) previous() previousCatalog {
 }
 
 // checkGuards rejects a merge that lost data compared with the committed catalog.
-func checkGuards(prev previousCatalog, out catalog.Output, counts map[string]int, sdkServices int, allowDrop bool) error {
+func checkGuards(prev previousCatalog, out catalog.Output, counts map[string]int, sdkServices int) error {
 	var problems []string
-	if !allowDrop {
-		if prev.meta != nil {
-			for key, old := range prev.meta.Counts {
-				if old > 0 && float64(counts[key]) < float64(old)*(1-maxDrop) {
-					problems = append(problems, fmt.Sprintf("%s fell from %d to %d (more than %.0f%%)", key, old, counts[key], maxDrop*100))
-				}
+	if prev.meta != nil {
+		for key, old := range prev.meta.Counts {
+			if old > 0 && float64(counts[key]) < float64(old)*(1-maxDrop) {
+				problems = append(problems, fmt.Sprintf("%s fell from %d to %d (more than %.0f%%)", key, old, counts[key], maxDrop*100))
 			}
 		}
-		now := map[string]bool{}
-		for _, r := range out.Regions {
-			now[r.ID] = true
-		}
-		for id := range prev.regions {
-			if !now[id] {
-				problems = append(problems, fmt.Sprintf("region %s disappeared", id))
-			}
+	}
+	now := map[string]bool{}
+	for _, r := range out.Regions {
+		now[r.ID] = true
+	}
+	for id := range prev.regions {
+		if !now[id] {
+			problems = append(problems, fmt.Sprintf("region %s disappeared", id))
 		}
 	}
 	if sdkServices > 0 && float64(len(out.Unmapped.SDKServices))/float64(sdkServices) > maxUnmappedSDK {

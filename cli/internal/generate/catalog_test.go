@@ -131,35 +131,6 @@ func TestGuardRejectsADropInServicesAndKeepsTheCommittedCatalog(t *testing.T) {
 	}
 }
 
-func TestAllowDropAcceptsAKnownRemoval(t *testing.T) {
-	dir := t.TempDir()
-	p, s, e := inputs()
-	s["Gerald"] = aws.ServiceSchema{ServiceId: "Gerald", ServiceFullName: "Gerald", EndpointPrefix: "gerald"}
-	if err := catalogFor(dir, fakeAPI(t, http.StatusOK, "Rupert", "Gerald"), time.Now()).Generate(context.Background(), "1.0.0", p, s, e); err != nil {
-		t.Fatal(err)
-	}
-
-	p, s, e = inputs() // Gerald was removed upstream on purpose
-	c := catalogFor(dir, fakeAPI(t, http.StatusOK, "Rupert"), time.Now())
-	c.AllowDrop = true
-	if err := c.Generate(context.Background(), "1.0.1", p, s, e); err != nil {
-		t.Fatal(err)
-	}
-	if strings.Contains(manifest(t, dir, catalogdata.Services), `"id":"Gerald"`) {
-		t.Fatal("the removed service should be gone from the catalog")
-	}
-}
-
-func TestAllowDropStillRejectsUnmappedServices(t *testing.T) {
-	p, s, e := inputs()
-	c := catalogFor(t.TempDir(), fakeAPI(t, http.StatusOK, "Rupert", "Arthur"), time.Now())
-	c.AllowDrop = true
-
-	if err := c.Generate(context.Background(), "1.0.0", p, s, e); err == nil {
-		t.Fatal("unmapped services must still fail the run")
-	}
-}
-
 func TestSuccessfulRunLeavesNoStagingFiles(t *testing.T) {
 	dir := t.TempDir()
 	p, s, e := inputs()
