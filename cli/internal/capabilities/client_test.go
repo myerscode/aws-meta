@@ -116,6 +116,22 @@ func TestDoesNotRetryClientErrors(t *testing.T) {
 	}
 }
 
+func TestGivesUpOnATokenLoop(t *testing.T) {
+	var calls atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls.Add(1)
+		_, _ = fmt.Fprint(w, `{"items":[{"id":"Rupert"}],"nextToken":"again"}`)
+	}))
+	defer srv.Close()
+
+	if _, err := crawl[Item](context.Background(), newTestClient(srv.URL), "regions", nil); err == nil {
+		t.Fatal("expected an error for a crawl that never ends")
+	}
+	if calls.Load() > maxPages {
+		t.Fatalf("made %d requests, want at most %d", calls.Load(), maxPages)
+	}
+}
+
 func TestFetchFailsWholeCrawlWhenOneEndpointFails(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/"+EndpointCloudFormation {

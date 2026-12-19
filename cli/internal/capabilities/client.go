@@ -18,6 +18,9 @@ const (
 	DefaultBaseURL = "https://prod.capabilities.builder.aws.com"
 	maxBodyBytes   = 32 << 20
 	pageSize       = "1000"
+	// maxPages stops a crawl that keeps returning tokens, such as an endpoint
+	// without totalCount. The largest real endpoint needs about 21 pages.
+	maxPages = 200
 )
 
 // Item endpoints, in the order they are crawled.
@@ -120,7 +123,10 @@ func (c *Client) Items(ctx context.Context, endpoint string) ([]Item, error) {
 func crawl[T any](ctx context.Context, c *Client, endpoint string, params url.Values) ([]T, error) {
 	var all []T
 	token := ""
-	for {
+	for pages := 0; ; pages++ {
+		if pages >= maxPages {
+			return nil, fmt.Errorf("%s: gave up after %d pages", endpoint, maxPages)
+		}
 		q := url.Values{}
 		for k, v := range params {
 			q[k] = v
