@@ -3,9 +3,6 @@
   <img alt="aws-meta" src="art/aws-meta-banner-light.png">
 </picture>
 
-# AWS Metadata
-> A Go package for exposing information about AWS Partitions, Regions and Services
-
 [![Go](https://github.com/myerscode/aws-meta/actions/workflows/go.yml/badge.svg)](https://github.com/myerscode/aws-meta/actions/workflows/go.yml)
 [![Nightly Update](https://github.com/myerscode/aws-meta/actions/workflows/nightly-update.yml/badge.svg)](https://github.com/myerscode/aws-meta/actions/workflows/nightly-update.yml)
 [![Weekly Release](https://github.com/myerscode/aws-meta/actions/workflows/weekly-release.yml/badge.svg)](https://github.com/myerscode/aws-meta/actions/workflows/weekly-release.yml)
