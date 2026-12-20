@@ -8,9 +8,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "CertificateManager",
-  "offerings": [
-   "AWS Certificate Manager (ACM)"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AddTagsToCertificate": "45eaba63",
@@ -79,9 +76,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "ACMPrivateCA",
-  "offerings": [
-   "AWS Private Certificate Authority"
-  ],
   "availability": "650c9392",
   "operations": {
    "BatchCreateCertificateAuthorityReplica": "6e8c6707",
@@ -143,9 +137,6 @@
   "apiVersion": "2015-07-09",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon API Gateway"
-  ],
   "availability": "abb41a7d",
   "operations": {
    "CreateApiKey": "45eaba63",
@@ -583,9 +574,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "AWS Amplify"
-  ],
   "availability": "60b762a7",
   "operations": {
    "CreateApp": "60b762a7",
@@ -990,9 +978,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "AWS AppConfig"
-  ],
   "availability": "275bdf54",
   "operations": {
    "CreateApplication": "45eaba63",
@@ -1220,9 +1205,6 @@
   "protocol": "json",
   "jsonVersion": "1.0",
   "targetPrefix": "AppRunner",
-  "offerings": [
-   "AWS App Runner"
-  ],
   "availability": "8d03b1a7",
   "operations": {
    "AssociateCustomDomain": "8d03b1a7",
@@ -1273,9 +1255,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "PhotonAdminProxyService",
-  "offerings": [
-   "Amazon WorkSpaces Applications"
-  ],
   "availability": "9dbe2d6d",
   "operations": {
    "AssociateAppBlockBuilderAppBlock": "af15461c",
@@ -1378,9 +1357,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "AWS AppSync"
-  ],
   "availability": "083a9e9e",
   "operations": {
    "AssociateApi": "3970c805",
@@ -1467,9 +1443,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "Amazon AppFlow"
-  ],
   "availability": "b7ce5fff",
   "operations": {
    "CancelFlowExecutions": "b7ce5fff",
@@ -1508,9 +1481,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "AnyScaleFrontendService",
-  "offerings": [
-   "AWS Application Auto Scaling"
-  ],
   "availability": "275bdf54",
   "operations": {
    "DeleteScalingPolicy": "45eaba63",
@@ -1809,9 +1779,6 @@
   "apiVersion": "2017-05-18",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon Athena"
-  ],
   "availability": "d253e2e5",
   "operations": {
    "BatchGetNamedQuery": "990d6ec1",
@@ -1900,9 +1867,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "AWS Audit Manager"
-  ],
   "availability": "add1f285",
   "operations": {
    "AssociateAssessmentReportEvidenceFolder": "add1f285",
@@ -1976,9 +1940,6 @@
   "apiVersion": "2011-01-01",
   "signatureVersion": "v4",
   "protocol": "query",
-  "offerings": [
-   "Amazon EC2 Auto Scaling"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AttachInstances": "45eaba63",
@@ -2191,9 +2152,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "AWS Backup"
-  ],
   "availability": "1e8aefd0",
   "operations": {
    "AssociateBackupVaultMpaApprovalTeam": "3fc7b18a",
@@ -2423,9 +2381,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "AWS Batch"
-  ],
   "availability": "275bdf54",
   "operations": {
    "CancelJob": "45eaba63",
@@ -2485,9 +2440,6 @@
   "apiVersion": "2023-04-20",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon Bedrock"
-  ],
   "availability": "b5c679d0",
   "operations": {
    "ArchiveProject": "59b331f0",
@@ -2774,9 +2726,6 @@
   "apiVersion": "2024-02-28",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon Bedrock AgentCore"
-  ],
   "availability": "c6675d17",
   "operations": {
    "AuthorizePaymentIntent": "318284d4",
@@ -3177,9 +3126,6 @@
   "apiVersion": "2019-09-01",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon Braket"
-  ],
   "availability": "8acf2aa3",
   "operations": {
    "CancelJob": "01ef0267",
@@ -3311,9 +3257,6 @@
   "apiVersion": "2018-05-01",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon Chime SDK"
-  ],
   "operations": {
    "AssociatePhoneNumberWithUser": "6e8c6707",
    "AssociateSigninDelegateGroupsWithAccount": "44b52d5e",
@@ -3998,9 +3941,6 @@
   "apiVersion": "2010-05-15",
   "signatureVersion": "v4",
   "protocol": "query",
-  "offerings": [
-   "AWS CloudFormation"
-  ],
   "availability": "275bdf54",
   "operations": {
    "ActivateOrganizationsAccess": "45eaba63",
@@ -4108,9 +4048,6 @@
   "globalEndpoint": "cloudfront.amazonaws.com",
   "signatureVersion": "v4",
   "protocol": "rest-xml",
-  "offerings": [
-   "Amazon CloudFront"
-  ],
   "availability": "4a3928dd",
   "operations": {
    "AssociateAlias": "ab4bd800",
@@ -4307,9 +4244,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "CloudHsmFrontendService",
-  "offerings": [
-   "AWS CloudHSM"
-  ],
   "availability": "d4a1f425",
   "operations": {
    "AddTagsToResource": "",
@@ -4425,9 +4359,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "com.amazonaws.cloudtrail.v20131101.CloudTrail_20131101",
-  "offerings": [
-   "AWS CloudTrail"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AddTags": "45eaba63",
@@ -4514,9 +4445,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.0",
   "targetPrefix": "GraniteServiceVersion20100801",
-  "offerings": [
-   "Amazon CloudWatch"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AssociateDatasetKmsKey": "e7f8e2a3",
@@ -4589,9 +4517,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "Logs_20140328",
-  "offerings": [
-   "Amazon CloudWatch Logs"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AssociateKmsKey": "45eaba63",
@@ -4824,9 +4749,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "CodeBuild_20161006",
-  "offerings": [
-   "AWS CodeBuild"
-  ],
   "availability": "4e038543",
   "operations": {
    "BatchDeleteBuilds": "1eea0597",
@@ -4948,9 +4870,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "CodeCommit_20150413",
-  "offerings": [
-   "AWS CodeCommit"
-  ],
   "availability": "994bfb83",
   "operations": {
    "AssociateApprovalRuleTemplateWithRepository": "c9f6408f",
@@ -5083,9 +5002,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "CodeDeploy_20141006",
-  "offerings": [
-   "AWS CodeDeploy"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AddTagsToOnPremisesInstances": "536d441e",
@@ -5230,9 +5146,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "CodePipeline_20150709",
-  "offerings": [
-   "AWS CodePipeline"
-  ],
   "availability": "110977fd",
   "operations": {
    "AcknowledgeJob": "37769ebc",
@@ -5366,9 +5279,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "AWSCognitoIdentityProviderService",
-  "offerings": [
-   "Amazon Cognito"
-  ],
   "availability": "4f24b1f6",
   "operations": {
    "AddCustomAttributes": "bd44fac0",
@@ -5564,9 +5474,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "Comprehend_20171127",
-  "offerings": [
-   "Amazon Comprehend"
-  ],
   "availability": "a1d9ce62",
   "operations": {
    "BatchDetectDominantLanguage": "a46c941b",
@@ -5784,9 +5691,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "StarlingDoveService",
-  "offerings": [
-   "AWS Config"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AssociateResourceTypes": "536d441e",
@@ -5901,9 +5805,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "Amazon Connect"
-  ],
   "availability": "203354b4",
   "operations": {
    "ActivateEvaluationForm": "5ee22f83",
@@ -6474,9 +6375,6 @@
   "apiVersion": "2025-01-29",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon Connect Health"
-  ],
   "availability": "26c19e4b",
   "operations": {
    "ActivateSubscription": "f9419821",
@@ -6553,9 +6451,6 @@
   "signatureVersion": "v4",
   "protocol": "smithy-rpc-v2-cbor",
   "targetPrefix": "Context",
-  "offerings": [
-   "AWS Context"
-  ],
   "availability": "24bcd0aa",
   "operations": {
    "AcceptCurationProposal": "d4fcd64b",
@@ -6728,9 +6623,6 @@
   "apiVersion": "2018-05-10",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS Control Tower"
-  ],
   "availability": "4f24b1f6",
   "operations": {
    "CreateLandingZone": "bd44fac0",
@@ -7045,9 +6937,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "AmazonDAXV3",
-  "offerings": [
-   "Amazon DynamoDB Accelerator"
-  ],
   "availability": "78cce042",
   "operations": {
    "CreateCluster": "be9e46b7",
@@ -7100,9 +6989,6 @@
   "apiVersion": "2018-05-10",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon Aurora DSQL"
-  ],
   "availability": "5e562952",
   "operations": {
    "CreateCluster": "3f0bd03b",
@@ -7268,9 +7154,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "FmrsService",
-  "offerings": [
-   "AWS DataSync"
-  ],
   "availability": "92475548",
   "operations": {
    "CancelTaskExecution": "45eaba63",
@@ -7335,9 +7218,6 @@
   "apiVersion": "2018-05-10",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon DataZone"
-  ],
   "availability": "41d7145f",
   "operations": {
    "AcceptPredictions": "82083404",
@@ -7547,9 +7427,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "AmazonDMSv20160101",
-  "offerings": [
-   "AWS Database Migration Service (AWS DMS)"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AddTagsToResource": "45eaba63",
@@ -7681,9 +7558,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "Amazon Detective"
-  ],
   "availability": "5168e03f",
   "operations": {
    "AcceptInvitation": "99664b48",
@@ -7724,9 +7598,6 @@
   "apiVersion": "2026-01-01",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS DevOps Agent"
-  ],
   "availability": "ef0e1d1f",
   "operations": {
    "AssociateService": "ef0e1d1f",
@@ -7938,9 +7809,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "OvertureService",
-  "offerings": [
-   "AWS Direct Connect"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AcceptDirectConnectGatewayAssociationProposal": "536d441e",
@@ -8027,10 +7895,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "DirectoryService_20150416",
-  "offerings": [
-   "AWS Directory Service",
-   "AWS Directory Service for Microsoft Active Directory"
-  ],
   "availability": "6db7e920",
   "operations": {
    "AcceptSharedDirectory": "bd44fac0",
@@ -8150,9 +8014,6 @@
   "apiVersion": "2014-10-31",
   "signatureVersion": "v4",
   "protocol": "query",
-  "offerings": [
-   "Amazon DocumentDB (with MongoDB compatibility)"
-  ],
   "availability": "c89c60f1",
   "operations": {
    "AddSourceIdentifierToSubscription": "536d441e",
@@ -8252,9 +8113,6 @@
   "protocol": "json",
   "jsonVersion": "1.0",
   "targetPrefix": "DynamoDB_20120810",
-  "offerings": [
-   "Amazon DynamoDB"
-  ],
   "availability": "275bdf54",
   "operations": {
    "BatchExecuteStatement": "536d441e",
@@ -8346,9 +8204,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "Amazon Elastic Block Store (EBS)"
-  ],
   "availability": "275bdf54",
   "operations": {
    "CompleteSnapshot": "536d441e",
@@ -8366,16 +8221,6 @@
   "apiVersion": "2016-11-15",
   "signatureVersion": "v4",
   "protocol": "ec2",
-  "offerings": [
-   "AWS Client VPN",
-   "AWS PrivateLink",
-   "AWS Transit Gateway",
-   "AWS VPN",
-   "AWS Verified Access",
-   "Amazon Elastic Compute Cloud (EC2)",
-   "Amazon Virtual Private Cloud (VPC)",
-   "NAT Gateway"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AcceptAddressTransfer": "536d441e",
@@ -9272,9 +9117,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "AmazonEC2ContainerRegistry_V20150921",
-  "offerings": [
-   "Amazon Elastic Container Registry (ECR)"
-  ],
   "availability": "275bdf54",
   "operations": {
    "BatchCheckLayerAvailability": "536d441e",
@@ -9405,9 +9247,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "AmazonEC2ContainerServiceV20141113",
-  "offerings": [
-   "Amazon Elastic Container Service (ECS)"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AssociateGatewayWithCluster": "536d441e",
@@ -9507,9 +9346,6 @@
   "apiVersion": "2015-02-01",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon Elastic File System (EFS)"
-  ],
   "availability": "275bdf54",
   "operations": {
    "CreateAccessPoint": "536d441e",
@@ -9554,9 +9390,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "Amazon Elastic Kubernetes Service (EKS)"
-  ],
   "availability": "275bdf54",
   "operations": {
    "ActivateCertificateAuthority": "dd22b6f4",
@@ -9681,9 +9514,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "ElasticMapReduce",
-  "offerings": [
-   "Amazon Elastic MapReduce (EMR)"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AddInstanceFleet": "536d441e",
@@ -9832,9 +9662,6 @@
   "apiVersion": "2015-02-02",
   "signatureVersion": "v4",
   "protocol": "query",
-  "offerings": [
-   "Amazon ElastiCache"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AddTagsToResource": "45eaba63",
@@ -9923,9 +9750,6 @@
   "apiVersion": "2010-12-01",
   "signatureVersion": "v4",
   "protocol": "query",
-  "offerings": [
-   "AWS Elastic Beanstalk"
-  ],
   "availability": "8bc95657",
   "operations": {
    "AbortEnvironmentUpdate": "2328036e",
@@ -10024,9 +9848,6 @@
   "apiVersion": "2015-12-01",
   "signatureVersion": "v4",
   "protocol": "query",
-  "offerings": [
-   "Elastic Load Balancing (ELB)"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AddListenerCertificates": "45eaba63",
@@ -10199,9 +10020,6 @@
   "apiVersion": "2026-09-21",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS End User Messaging"
-  ],
   "availability": "990d6ec1",
   "operations": {
    "CreateAgreementAcceptance": "2de3d8b0",
@@ -10298,9 +10116,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "AWSEvents",
-  "offerings": [
-   "Amazon EventBridge"
-  ],
   "availability": "275bdf54",
   "operations": {
    "ActivateEventSource": "536d441e",
@@ -10409,9 +10224,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "AWSFMS_20180101",
-  "offerings": [
-   "AWS Firewall Manager"
-  ],
   "availability": "2bfc23e5",
   "operations": {
    "AssociateAdminAccount": "767d5075",
@@ -10467,13 +10279,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "AWSSimbaAPIService_v20180301",
-  "offerings": [
-   "Amazon FSx",
-   "Amazon FSx for Lustre",
-   "Amazon FSx for NetApp ONTAP",
-   "Amazon FSx for OpenZFS",
-   "Amazon FSx for Windows File Server"
-  ],
   "availability": "4115cffd",
   "operations": {
    "AssociateFileSystemAliases": "bd44fac0",
@@ -10555,9 +10360,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "Firehose_20150804",
-  "offerings": [
-   "Amazon Data Firehose"
-  ],
   "availability": "6db7e920",
   "operations": {
    "CreateDeliveryStream": "990d6ec1",
@@ -10686,9 +10488,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "GameLift",
-  "offerings": [
-   "Amazon GameLift Servers"
-  ],
   "availability": "af90553a",
   "operations": {
    "AcceptMatch": "d332a32a",
@@ -10954,9 +10753,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "GlobalAccelerator_V20180706",
-  "offerings": [
-   "AWS Global Accelerator"
-  ],
   "availability": "2885a626",
   "operations": {
    "AddCustomRoutingEndpoints": "386cdb42",
@@ -11026,9 +10822,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "AWSGlue",
-  "offerings": [
-   "AWS Glue"
-  ],
   "availability": "d253e2e5",
   "operations": {
    "AssociateGlossaryTerms": "03e716dd",
@@ -11466,9 +11259,6 @@
   "apiVersion": "2020-11-30",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS IoT Greengrass"
-  ],
   "availability": "0ca52856",
   "operations": {
    "AssociateServiceRoleToAccount": "e6e13fd7",
@@ -11509,9 +11299,6 @@
   "apiVersion": "2019-05-23",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS Ground Station"
-  ],
   "availability": "417fa72e",
   "operations": {
    "CancelContact": "ed77cebb",
@@ -11563,9 +11350,6 @@
   "apiVersion": "2017-11-28",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon GuardDuty"
-  ],
   "availability": "6db7e920",
   "operations": {
    "AcceptAdministratorInvitation": "990d6ec1",
@@ -11760,10 +11544,6 @@
   "globalEndpoint": "iam.amazonaws.com",
   "signatureVersion": "v4",
   "protocol": "query",
-  "offerings": [
-   "AWS Identity and Access Management (IAM)",
-   "AWS Identity and Access Management (IAM) Access Analyzer"
-  ],
   "availability": "45eaba63",
   "operations": {
    "AcceptDelegationRequest": "ab4bd800",
@@ -12068,9 +11848,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "InspectorService",
-  "offerings": [
-   "Amazon Inspector"
-  ],
   "availability": "3431d2a3",
   "operations": {
    "AddAttributesToFindings": "8b218032",
@@ -12227,9 +12004,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.0",
   "targetPrefix": "Interconnect",
-  "offerings": [
-   "AWS Interconnect"
-  ],
   "availability": "d1634218",
   "operations": {
    "AcceptConnectionProposal": "bbbac317",
@@ -12318,11 +12092,6 @@
   "apiVersion": "2015-05-28",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS IoT Core",
-   "AWS IoT Device Defender",
-   "AWS IoT Device Management"
-  ],
   "availability": "1f038de8",
   "operations": {
    "AcceptCertificateTransfer": "df22d924",
@@ -12952,9 +12721,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "AWS IoT SiteWise"
-  ],
   "availability": "fe188bb3",
   "operations": {
    "AssociateAssets": "11cc760c",
@@ -13244,9 +13010,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "TrentService",
-  "offerings": [
-   "AWS Key Management Service (KMS)"
-  ],
   "availability": "275bdf54",
   "operations": {
    "CancelKeyDeletion": "45eaba63",
@@ -13315,9 +13078,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "Amazon Managed Streaming for Apache Kafka (MSK)"
-  ],
   "availability": "73b02085",
   "operations": {
    "BatchAssociateScramSecret": "990d6ec1",
@@ -13458,9 +13218,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.0",
   "targetPrefix": "KeyspacesService",
-  "offerings": [
-   "Amazon Keyspaces (for Apache Cassandra)"
-  ],
   "availability": "2b471b31",
   "operations": {
    "CreateKeyspace": "98ad2712",
@@ -13509,9 +13266,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "Kinesis_20131202",
-  "offerings": [
-   "Amazon Kinesis Data Streams"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AcknowledgeDeadLetterQueueRecords": "102b3f17",
@@ -13615,9 +13369,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "KinesisAnalytics_20180523",
-  "offerings": [
-   "Amazon Managed Service for Apache Flink"
-  ],
   "availability": "ad7342c2",
   "operations": {
    "AddApplicationCloudWatchLoggingOption": "990d6ec1",
@@ -13670,9 +13421,6 @@
   "apiVersion": "2017-09-30",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon Kinesis Video Streams"
-  ],
   "availability": "2351ac56",
   "operations": {
    "CreateSignalingChannel": "1c53297f",
@@ -13773,9 +13521,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "AWS Lake Formation"
-  ],
   "availability": "d253e2e5",
   "operations": {
    "AddLFTagsToResource": "990d6ec1",
@@ -13859,9 +13604,6 @@
   "apiVersion": "2015-03-31",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS Lambda"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AddLayerVersionPermission": "45eaba63",
@@ -14151,9 +13893,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "Amazon Lex"
-  ],
   "availability": "5ee22f83",
   "operations": {
    "BatchCreateCustomVocabularyItem": "91927015",
@@ -14309,9 +14048,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "AWSLicenseManager",
-  "offerings": [
-   "AWS License Manager"
-  ],
   "availability": "80f1dfb9",
   "operations": {
    "AcceptGrant": "990d6ec1",
@@ -14438,9 +14174,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "Lightsail_20161128",
-  "offerings": [
-   "Amazon Lightsail"
-  ],
   "availability": "5aef6ac1",
   "operations": {
    "AllocateStaticIp": "5aef6ac1",
@@ -14619,9 +14352,6 @@
   "apiVersion": "2020-11-19",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon Location Service"
-  ],
   "availability": "616f4f3a",
   "operations": {
    "AssociateTrackerConsumer": "a0e143ee",
@@ -14843,9 +14573,6 @@
   "apiVersion": "2020-07-01",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon Managed Workflows for Apache Airflow (MWAA)"
-  ],
   "availability": "8dc7af67",
   "operations": {
    "CreateCliToken": "3fc7b18a",
@@ -15104,9 +14831,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "Amazon Managed Blockchain (AMB)"
-  ],
   "availability": "303247b9",
   "operations": {
    "CreateAccessor": "af82d00f",
@@ -15349,9 +15073,6 @@
   "apiVersion": "2018-11-14",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS Elemental MediaConnect"
-  ],
   "availability": "d4f2bb45",
   "operations": {
    "AddBridgeOutputs": "ceb2f529",
@@ -15460,9 +15181,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "AWS Elemental MediaConvert"
-  ],
   "availability": "80edf27d",
   "operations": {
    "AssociateCertificate": "d3b8d5eb",
@@ -15509,9 +15227,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "AWS Elemental MediaLive"
-  ],
   "availability": "f5314024",
   "operations": {
    "AcceptInputDeviceTransfer": "5676ace9",
@@ -15647,9 +15362,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "AWS Elemental MediaPackage"
-  ],
   "availability": "ad795946",
   "operations": {
    "ConfigureLogs": "d3e195b2",
@@ -15800,9 +15512,6 @@
   "apiVersion": "2018-04-23",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS Elemental MediaTailor"
-  ],
   "availability": "02f5a443",
   "operations": {
    "ConfigureLogsForChannel": "02f5a443",
@@ -15892,9 +15601,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "AmazonMemoryDB",
-  "offerings": [
-   "Amazon MemoryDB"
-  ],
   "availability": "826e3512",
   "operations": {
    "BatchUpdateCluster": "122127b1",
@@ -16113,9 +15819,6 @@
   "apiVersion": "2014-10-31",
   "signatureVersion": "v4",
   "protocol": "query",
-  "offerings": [
-   "Amazon Neptune"
-  ],
   "availability": "388f654c",
   "operations": {
    "AddRoleToDBCluster": "45eaba63",
@@ -16244,9 +15947,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.0",
   "targetPrefix": "NetworkFirewall_20201112",
-  "offerings": [
-   "AWS Network Firewall"
-  ],
   "availability": "ad7342c2",
   "operations": {
    "AcceptNetworkFirewallTransitGatewayAttachment": "990d6ec1",
@@ -16352,9 +16052,6 @@
   "apiVersion": "2025-10-30",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS Network Security Manager"
-  ],
   "availability": "839ee0b0",
   "operations": {
    "CreateDeployment": "c3d0fb58",
@@ -16968,9 +16665,6 @@
   "apiVersion": "2021-01-01",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon OpenSearch Service"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AcceptInboundConnection": "45eaba63",
@@ -17194,9 +16888,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "AWSOrganizationsV20161128",
-  "offerings": [
-   "AWS Organizations"
-  ],
   "availability": "45eaba63",
   "operations": {
    "AcceptHandshake": "45eaba63",
@@ -17273,9 +16964,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "AWS Outposts"
-  ],
   "availability": "c08157b3",
   "operations": {
    "CancelCapacityTask": "2323cf1f",
@@ -17334,9 +17022,6 @@
   "protocol": "json",
   "jsonVersion": "1.0",
   "targetPrefix": "AWSParallelComputingService",
-  "offerings": [
-   "AWS Parallel Computing Service (PCS)"
-  ],
   "availability": "701868d7",
   "operations": {
    "CreateCluster": "b086cfb8",
@@ -17688,9 +17373,6 @@
   "protocol": "json",
   "jsonVersion": "1.0",
   "targetPrefix": "PaymentCryptographyControlPlane",
-  "offerings": [
-   "AWS Payment Cryptography"
-  ],
   "availability": "e5971a28",
   "operations": {
    "AddKeyReplicationRegions": "78026b8a",
@@ -17836,9 +17518,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "AmazonPersonalize",
-  "offerings": [
-   "Amazon Personalize"
-  ],
   "availability": "63c0cfa8",
   "operations": {
    "CreateBatchInferenceJob": "39d4d1ef",
@@ -18511,9 +18190,6 @@
   "apiVersion": "2023-11-27",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon Q Business"
-  ],
   "availability": "d9b9ee51",
   "operations": {
    "AssociatePermission": "cbc61909",
@@ -19055,9 +18731,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "AWS Resource Access Manager (RAM)"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AcceptResourceShareInvitation": "536d441e",
@@ -19105,20 +18778,6 @@
   "apiVersion": "2014-10-31",
   "signatureVersion": "v4",
   "protocol": "query",
-  "offerings": [
-   "Amazon Aurora",
-   "Amazon Aurora MySQL",
-   "Amazon Aurora PostgreSQL",
-   "Amazon RDS Custom for Oracle",
-   "Amazon RDS Custom for SQL Server",
-   "Amazon RDS for Db2",
-   "Amazon RDS for MariaDB",
-   "Amazon RDS for MySQL",
-   "Amazon RDS for Oracle",
-   "Amazon RDS for PostgreSQL",
-   "Amazon RDS for SQL Server",
-   "Amazon Relational Database Service (RDS)"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AddDBClusterToDBClusterGroup": "8e717dfb",
@@ -19425,9 +19084,6 @@
   "apiVersion": "2012-12-01",
   "signatureVersion": "v4",
   "protocol": "query",
-  "offerings": [
-   "Amazon Redshift"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AcceptReservedNodeExchange": "7127bdfd",
@@ -19694,9 +19350,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "RekognitionService",
-  "offerings": [
-   "Amazon Rekognition"
-  ],
   "availability": "1ddd4ccf",
   "operations": {
    "AssociateFaces": "59080a2c",
@@ -19783,9 +19436,6 @@
   "apiVersion": "2022-07-28",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS Resource Explorer"
-  ],
   "availability": "da5ab1e9",
   "operations": {
    "AssociateDefaultView": "536d441e",
@@ -19829,9 +19479,6 @@
   "apiVersion": "2017-11-27",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS Resource Groups"
-  ],
   "availability": "275bdf54",
   "operations": {
    "CancelTagSyncTask": "880da185",
@@ -19930,12 +19577,6 @@
   "globalEndpoint": "route53.amazonaws.com",
   "signatureVersion": "v4",
   "protocol": "rest-xml",
-  "offerings": [
-   "Amazon Route 53",
-   "Amazon Route 53 Private DNS",
-   "Amazon Route 53 Public DNS",
-   "Route53 EC2 DNS"
-  ],
   "availability": "45eaba63",
   "operations": {
    "ActivateKeySigningKey": "45eaba63",
@@ -20267,9 +19908,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "Route53Resolver",
-  "offerings": [
-   "Route 53 Resolver Endpoints"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AssociateFirewallRuleGroup": "536d441e",
@@ -20355,9 +19993,6 @@
   "globalEndpoint": "s3.amazonaws.com",
   "signatureVersion": "s3",
   "protocol": "rest-xml",
-  "offerings": [
-   "Amazon Simple Storage Service (S3)"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AbortMultipartUpload": "45eaba63",
@@ -20629,9 +20264,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "Amazon S3 on Outposts"
-  ],
   "availability": "268dd2dc",
   "operations": {
    "CreateEndpoint": "921259de",
@@ -20756,9 +20388,6 @@
   "apiVersion": "2010-12-01",
   "signatureVersion": "v4",
   "protocol": "query",
-  "offerings": [
-   "Amazon Simple Email Service (SES)"
-  ],
   "availability": "4f24b1f6",
   "operations": {
    "CloneReceiptRuleSet": "fdda3d97",
@@ -20977,9 +20606,6 @@
   "protocol": "json",
   "jsonVersion": "1.0",
   "targetPrefix": "AWSStepFunctions",
-  "offerings": [
-   "AWS Step Functions"
-  ],
   "availability": "275bdf54",
   "operations": {
    "CreateActivity": "45eaba63",
@@ -21028,9 +20654,6 @@
   "apiVersion": "2010-03-31",
   "signatureVersion": "v4",
   "protocol": "query",
-  "offerings": [
-   "Amazon Simple Notification Service (SNS)"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AddPermission": "536d441e",
@@ -21086,9 +20709,6 @@
   "protocol": "json",
   "jsonVersion": "1.0",
   "targetPrefix": "AmazonSQS",
-  "offerings": [
-   "Amazon Simple Queue Service (SQS)"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AddPermission": "45eaba63",
@@ -21125,10 +20745,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "AmazonSSM",
-  "offerings": [
-   "AWS Systems Manager",
-   "AWS Systems Manager Cloud Extensions"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AddTagsToResource": "536d441e",
@@ -21447,9 +21063,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "SWBExternalService",
-  "offerings": [
-   "AWS IAM Identity Center"
-  ],
   "availability": "da5ab1e9",
   "operations": {
    "AddRegion": "be9e46b7",
@@ -21557,9 +21170,6 @@
   "globalEndpoint": "sts.amazonaws.com",
   "signatureVersion": "v4",
   "protocol": "query",
-  "offerings": [
-   "AWS Security Token Service (STS)"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AssumeRole": "536d441e",
@@ -21588,9 +21198,6 @@
   "protocol": "json",
   "jsonVersion": "1.0",
   "targetPrefix": "SimpleWorkflowService",
-  "offerings": [
-   "Amazon Simple Workflow Service (SWF)"
-  ],
   "availability": "275bdf54",
   "operations": {
    "CountClosedWorkflowExecutions": "536d441e",
@@ -21643,9 +21250,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "SageMaker",
-  "offerings": [
-   "Amazon SageMaker AI"
-  ],
   "availability": "d253e2e5",
   "operations": {
    "AddAssociation": "54059f1f",
@@ -22297,9 +21901,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "secretsmanager",
-  "offerings": [
-   "AWS Secrets Manager"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AssociateCrossAccountReplica": "5f1d9a71",
@@ -22337,9 +21938,6 @@
   "apiVersion": "2018-05-10",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS Security Incident Response"
-  ],
   "availability": "14ecdf6f",
   "operations": {
    "BatchGetMemberAccountDetails": "406eae7f",
@@ -22484,11 +22082,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "AWS Security Hub",
-   "Security Hub",
-   "Security Hub CSPM"
-  ],
   "availability": "6db7e920",
   "operations": {
    "AcceptAdministratorInvitation": "bd44fac0",
@@ -22628,9 +22221,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "Amazon Security Lake"
-  ],
   "availability": "7e521cd8",
   "operations": {
    "CreateAwsLogSource": "7e521cd8",
@@ -22701,9 +22291,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "AWS242ServiceCatalogService",
-  "offerings": [
-   "AWS Service Catalog"
-  ],
   "availability": "dfc67fee",
   "operations": {
    "AcceptPortfolioShare": "2a2473ed",
@@ -22843,9 +22430,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "ServiceQuotasV20190624",
-  "offerings": [
-   "Service Quotas"
-  ],
   "availability": "275bdf54",
   "operations": {
    "AssociateServiceQuotaTemplate": "d5b3a271",
@@ -22885,9 +22469,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "Route53AutoNaming_v20170314",
-  "offerings": [
-   "AWS Cloud Map"
-  ],
   "availability": "275bdf54",
   "operations": {
    "CreateHttpNamespace": "536d441e",
@@ -22931,10 +22512,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "AWSShield_20160616",
-  "offerings": [
-   "AWS Shield",
-   "AWS Shield Advanced"
-  ],
   "availability": "45eaba63",
   "operations": {
    "AssociateDRTLogBucket": "ab4bd800",
@@ -23222,9 +22799,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "StorageGateway_20130630",
-  "offerings": [
-   "AWS Storage Gateway"
-  ],
   "availability": "92475548",
   "operations": {
    "ActivateGateway": "45eaba63",
@@ -23449,9 +23023,6 @@
   "apiVersion": "2018-05-10",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS Sustainability"
-  ],
   "availability": "c5deec64",
   "operations": {
    "GetEstimatedCarbonEmissions": "b3814077",
@@ -23495,9 +23066,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "Textract",
-  "offerings": [
-   "Amazon Textract"
-  ],
   "availability": "08ab5291",
   "operations": {
    "AnalyzeDocument": "edd51375",
@@ -23645,9 +23213,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "Transcribe",
-  "offerings": [
-   "Amazon Transcribe"
-  ],
   "availability": "5d897e32",
   "operations": {
    "CreateCallAnalyticsCategory": "2fcc45fc",
@@ -23706,9 +23271,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "TransferService",
-  "offerings": [
-   "AWS Transfer Family"
-  ],
   "availability": "3eea256b",
   "operations": {
    "CreateAccess": "990d6ec1",
@@ -23793,9 +23355,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "AWSShineFrontendService_20170701",
-  "offerings": [
-   "Amazon Translate"
-  ],
   "availability": "6f3da497",
   "operations": {
    "CreateParallelData": "d4fcd64b",
@@ -23849,9 +23408,6 @@
   "apiVersion": "2022-11-30",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon VPC Lattice"
-  ],
   "availability": "6d2419c9",
   "operations": {
    "BatchUpdateRule": "25860004",
@@ -23938,9 +23494,6 @@
   "protocol": "json",
   "jsonVersion": "1.0",
   "targetPrefix": "VerifiedPermissions",
-  "offerings": [
-   "Amazon Verified Permissions"
-  ],
   "availability": "767043fe",
   "operations": {
    "BatchGetPolicy": "990d6ec1",
@@ -24030,9 +23583,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "AWSWAF_20150824",
-  "offerings": [
-   "AWS WAF"
-  ],
   "availability": "4f24b1f6",
   "operations": {
    "CreateByteMatchSet": "8809b798",
@@ -24415,9 +23965,6 @@
   "apiVersion": "2024-02-01",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS Wickr"
-  ],
   "availability": "1e0f0f43",
   "operations": {
    "BatchCreateUser": "c8a5760d",
@@ -24710,9 +24257,6 @@
   "protocol": "smithy-rpc-v2-cbor",
   "jsonVersion": "1.1",
   "targetPrefix": "WorkspacesService",
-  "offerings": [
-   "Amazon WorkSpaces"
-  ],
   "availability": "d7993ad3",
   "operations": {
    "AcceptAccountLinkInvitation": "cf144e02",
@@ -24991,9 +24535,6 @@
   "apiVersion": "2016-04-12",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS X-Ray"
-  ],
   "availability": "275bdf54",
   "operations": {
    "BatchGetTraces": "536d441e",
@@ -25043,9 +24584,6 @@
   "apiVersion": "2020-08-01",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon Managed Service for Prometheus"
-  ],
   "availability": "8cb935c2",
   "operations": {
    "CreateAlertManagerDefinition": "bd44fac0",
@@ -25103,9 +24641,6 @@
   "protocol": "json",
   "jsonVersion": "1.0",
   "targetPrefix": "B2BI",
-  "offerings": [
-   "AWS B2B Data Interchange"
-  ],
   "availability": "0203ccc3",
   "operations": {
    "CreateCapability": "2d202527",
@@ -25236,9 +24771,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "AWS CodeArtifact"
-  ],
   "availability": "eeb89470",
   "operations": {
    "AssociateExternalConnection": "eeb89470",
@@ -25323,9 +24855,6 @@
   "apiVersion": "2023-10-12",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS Deadline Cloud"
-  ],
   "availability": "f58da636",
   "operations": {
    "AssociateMemberToFarm": "f58da636",
@@ -25464,9 +24993,6 @@
   "apiVersion": "2020-02-26",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS Elastic Disaster Recovery (DRS)"
-  ],
   "availability": "45eaba63",
   "operations": {
    "AssociateSourceNetworkStack": "536d441e",
@@ -25550,9 +25076,6 @@
   "protocol": "json",
   "jsonVersion": "1.0",
   "targetPrefix": "AmazonElasticVMwareService",
-  "offerings": [
-   "Amazon Elastic VMware Service (EVS)"
-  ],
   "availability": "43d55ad8",
   "operations": {
    "AssociateEipToVlan": "86e5e86a",
@@ -25589,9 +25112,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "AWS Fault Injection Service"
-  ],
   "availability": "7996e195",
   "operations": {
    "CreateExperimentTemplate": "8bc7cf37",
@@ -25720,9 +25240,6 @@
   "apiVersion": "2020-08-18",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon Managed Grafana"
-  ],
   "availability": "f501623d",
   "operations": {
    "AssociateLicense": "f58da636",
@@ -25795,9 +25312,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "Amazon EC2 Image Builder"
-  ],
   "availability": "45eaba63",
   "operations": {
    "CancelImageCreation": "536d441e",
@@ -25886,9 +25400,6 @@
   "apiVersion": "2020-07-14",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "Amazon Interactive Video Service (IVS)"
-  ],
   "availability": "8890bb4f",
   "operations": {
    "BatchGetChannel": "8890bb4f",
@@ -25976,9 +25487,6 @@
   "protocol": "json",
   "jsonVersion": "1.1",
   "targetPrefix": "AWSKendraFrontendService",
-  "offerings": [
-   "Amazon Kendra"
-  ],
   "availability": "b01c40b9",
   "operations": {
    "AssociateEntitiesToExperience": "e60eab76",
@@ -26105,9 +25613,6 @@
   "apiVersion": "2020-02-26",
   "signatureVersion": "v4",
   "protocol": "rest-json",
-  "offerings": [
-   "AWS Application Migration Service (MGN)"
-  ],
   "availability": "90c6411a",
   "operations": {
    "ArchiveApplication": "6fe72958",
@@ -26226,9 +25731,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "Amazon MQ"
-  ],
   "availability": "73b02085",
   "operations": {
    "CreateBroker": "bd44fac0",
@@ -26475,9 +25977,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "AWS Resilience Hub"
-  ],
   "availability": "c535c2bc",
   "operations": {
    "AcceptResourceGroupingRecommendations": "c1b61ce2",
@@ -26712,9 +26211,6 @@
   "signatureVersion": "v4",
   "protocol": "rest-json",
   "jsonVersion": "1.1",
-  "offerings": [
-   "AWS Signer"
-  ],
   "availability": "6d495d43",
   "operations": {
    "AddProfilePermission": "39aa603f",

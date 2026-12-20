@@ -143,8 +143,14 @@ func TestOnlyPrimaryOfferingsFeedServiceAvailability(t *testing.T) {
 	out := Merge(in)
 
 	gerald := service(t, out, "Gerald")
-	if len(gerald.Offerings) != 1 || gerald.Offerings[0] != "Arthur Analytics" {
-		t.Fatalf("related offering not linked: %v", gerald.Offerings)
+	var linked []string
+	for _, o := range out.Offerings {
+		if o.Service == "Gerald" {
+			linked = append(linked, o.Name)
+		}
+	}
+	if !reflect.DeepEqual(linked, []string{"Arthur Analytics"}) {
+		t.Fatalf("related offering not linked: %v", linked)
 	}
 	// Gerald's own availability comes from its endpoint, not from the related product.
 	st := out.Availability[gerald.Availability]

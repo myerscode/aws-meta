@@ -24,7 +24,7 @@ var fixture = fstest.MapFS{
 		{"id": "cn-north-1", "name": "China (Beijing)", "partition": "aws-cn"}
 	]`)},
 	"manifests/services.json": {Data: []byte(`[
-		{"id": "Gerald", "name": "AWS Gerald", "endpointPrefix": "gerald", "apiVersion": "2026-01-01", "availability": "aa", "offerings": ["Gerald Cloud"],
+		{"id": "Gerald", "name": "AWS Gerald", "endpointPrefix": "gerald", "apiVersion": "2026-01-01", "availability": "aa",
 		 "operations": {"ListArthur": "", "SendRupert": "aa"}},
 		{"id": "Rupert", "name": "Amazon Rupert", "endpointPrefix": "rupert", "apiVersion": "2026-01-01"}
 	]`)},
@@ -66,6 +66,18 @@ func TestServiceResolvesAvailabilityAndKeepsSDKMetadata(t *testing.T) {
 	}
 	if !reflect.DeepEqual(svc.Offerings, []string{"Gerald Cloud"}) {
 		t.Fatalf("offerings = %v", svc.Offerings)
+	}
+}
+
+func TestServiceOfferingsAreDerivedFromTheOfferingLinks(t *testing.T) {
+	useFixture(t, fixture)
+
+	rupert, err := Service("Rupert")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(rupert.Offerings) != 0 {
+		t.Fatalf("Rupert has no linked offering, got %v", rupert.Offerings)
 	}
 }
 

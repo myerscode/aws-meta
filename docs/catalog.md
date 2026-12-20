@@ -41,7 +41,7 @@ Disagreements are not flagged in the data: the result is the single combined ans
 | Function | Returns |
 |---|---|
 | `Regions()` / `Region(id)` | Regions of every partition, with name, partition, a `Global` flag for pseudo regions such as `aws-global`, and Builder Center flags when covered |
-| `Services()` / `Service(id)` | `ServiceInfo` keyed by botocore ServiceId (`S3`): SDK metadata, offerings and `Availability` |
+| `Services()` / `Service(id)` | `ServiceInfo` keyed by botocore ServiceId (`S3`): SDK metadata, linked offerings (derived from `offerings.json`) and `Availability` |
 | `ServiceAvailability(id)` | Region statuses for a service |
 | `ServicesInRegion(regionID)` | Service ids grouped as available, planned, planning and not available |
 | `Operations(serviceID)` | Operations with their per-region availability where known |
@@ -80,7 +80,7 @@ Written to `pkg/data/manifests/` by `go run . generate` and embedded in the modu
 
 - `partitions.json`: the partitions and their DNS settings.
 - `regions.json`: every region with its partition, `global` and `unreleased` flags, the botocore endpoint keys for the region and the Builder Center flags.
-- `services.json`: every service with its SDK metadata, offerings, availability and operations (each with its availability key).
+- `services.json`: every service with its SDK metadata, availability and operations (each with its availability key). The offerings linked to a service are not stored here; they come from the `service` link in `offerings.json`.
 - `availability.json`: the shared table of region statuses. Entries refer to it with a short content hash, so adding one status does not renumber the others.
 - `offerings.json` and `cloudformation.json`: the Builder Center product trees and the CloudFormation availability trees.
 - `meta.json`: botocore version, generation time, counts, a content hash and the unmapped names.

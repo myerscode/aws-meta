@@ -110,17 +110,16 @@ type RegionCapabilities struct {
 // Service is one AWS service keyed by its botocore ServiceId, with SDK
 // metadata, operations and merged regional availability.
 type Service struct {
-	ID               string   `json:"id"`
-	Name             string   `json:"name"`
-	EndpointPrefix   string   `json:"endpointPrefix"`
-	APIVersion       string   `json:"apiVersion"`
-	GlobalEndpoint   string   `json:"globalEndpoint,omitempty"`
-	SignatureVersion string   `json:"signatureVersion,omitempty"`
-	Protocol         string   `json:"protocol,omitempty"`
-	JSONVersion      string   `json:"jsonVersion,omitempty"`
-	TargetPrefix     string   `json:"targetPrefix,omitempty"`
-	Offerings        []string `json:"offerings,omitempty"`
-	Availability     string   `json:"availability,omitempty"`
+	ID               string `json:"id"`
+	Name             string `json:"name"`
+	EndpointPrefix   string `json:"endpointPrefix"`
+	APIVersion       string `json:"apiVersion"`
+	GlobalEndpoint   string `json:"globalEndpoint,omitempty"`
+	SignatureVersion string `json:"signatureVersion,omitempty"`
+	Protocol         string `json:"protocol,omitempty"`
+	JSONVersion      string `json:"jsonVersion,omitempty"`
+	TargetPrefix     string `json:"targetPrefix,omitempty"`
+	Availability     string `json:"availability,omitempty"`
 	// Operations maps each operation name to its availability key (empty when
 	// the Builder Center does not know the operation).
 	Operations map[string]string `json:"operations,omitempty"`

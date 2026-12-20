@@ -212,7 +212,7 @@ func TestSkipCapabilitiesUpsertsBotocoreAndKeepsBuilderCenterData(t *testing.T) 
 	for _, svc := range crawled.Services {
 		was[svc.ID] = svc
 	}
-	if byID["Rupert"].Availability != was["Rupert"].Availability || len(byID["Rupert"].Offerings) == 0 {
+	if byID["Rupert"].Availability != was["Rupert"].Availability || byID["Rupert"].Availability == "" {
 		t.Fatalf("Builder Center data on Rupert was lost: %+v", byID["Rupert"])
 	}
 	if got.Regions[0].Capabilities == nil {

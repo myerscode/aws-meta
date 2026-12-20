@@ -62,10 +62,9 @@ type merger struct {
 	idsByNorm      map[string]string   // normalised ServiceId -> service id (unique only)
 	endpointRegion map[string]map[string]bool
 
-	offeringNodes   []aws.Node
-	offeringService map[string][]string // service id -> offering names
-	offeringStatus  map[string]statusMap
-	unmapped        aws.UnmappedReport
+	offeringNodes  []aws.Node
+	offeringStatus map[string]statusMap
+	unmapped       aws.UnmappedReport
 }
 
 func (m *merger) index() {
@@ -206,7 +205,6 @@ func (m *merger) regions() ([]aws.Region, []string) {
 // offerings merges Builder Center marketing entries. Entries sharing a name
 // become one, with region statuses combined.
 func (m *merger) offerings() {
-	m.offeringService = map[string][]string{}
 	m.offeringStatus = map[string]statusMap{}
 
 	items := m.in.Capabilities.Services
@@ -240,7 +238,6 @@ func (m *merger) offerings() {
 		node := g.build(m.sets)
 		if id, primary, ok := m.resolveName(name); ok {
 			node.Service = id
-			m.offeringService[id] = append(m.offeringService[id], name)
 			if primary {
 				m.offeringStatus[id] = mergeStatusMaps(m.offeringStatus[id], g.status)
 			}
@@ -272,7 +269,6 @@ func (m *merger) services(ops map[string]serviceOperations) []aws.Service {
 			Protocol:             s.Protocol,
 			JSONVersion:          s.JSONVersion,
 			TargetPrefix:         s.TargetPrefix,
-			Offerings:            sortedStrings(m.offeringService[id]),
 			Operations:           ops[id].SDK,
 			UnreleasedOperations: ops[id].Unreleased,
 		}

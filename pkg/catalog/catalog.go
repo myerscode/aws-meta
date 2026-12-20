@@ -36,7 +36,8 @@ type ServiceInfo struct {
 	Protocol         string
 	JSONVersion      string
 	TargetPrefix     string
-	// Offerings are the names of the Builder Center products linked to the service.
+	// Offerings are the names of the Builder Center products linked to the
+	// service. They are read from the offerings, which hold the link.
 	Offerings    []string
 	Availability aws.RegionStatus
 }
@@ -175,6 +176,10 @@ func Services() ([]ServiceInfo, error) {
 		if err != nil {
 			return nil, err
 		}
+		offered, err := offeringNames()
+		if err != nil {
+			return nil, err
+		}
 		out := make([]ServiceInfo, 0, len(raw))
 		for _, s := range raw {
 			st, err := current.status(s.Availability)
@@ -185,7 +190,7 @@ func Services() ([]ServiceInfo, error) {
 				ID: s.ID, Name: s.Name, EndpointPrefix: s.EndpointPrefix, APIVersion: s.APIVersion,
 				GlobalEndpoint: s.GlobalEndpoint, SignatureVersion: s.SignatureVersion, Protocol: s.Protocol,
 				JSONVersion: s.JSONVersion, TargetPrefix: s.TargetPrefix,
-				Offerings: s.Offerings, Availability: st,
+				Offerings: offered[s.ID], Availability: st,
 			})
 		}
 		sort.Slice(out, func(i, j int) bool { return out[i].ID < out[j].ID })
@@ -278,6 +283,24 @@ func Operations(serviceID string) ([]Operation, error) {
 		return nil, fmt.Errorf("service %q: %w", serviceID, ErrNotFound)
 	}
 	return ops, nil
+}
+
+// offeringNames lists, per service id, the names of the offerings linked to it.
+func offeringNames() (map[string][]string, error) {
+	nodes, err := Offerings()
+	if err != nil {
+		return nil, err
+	}
+	out := map[string][]string{}
+	for _, n := range nodes {
+		if n.Service != "" {
+			out[n.Service] = append(out[n.Service], n.Name)
+		}
+	}
+	for id := range out {
+		sort.Strings(out[id])
+	}
+	return out, nil
 }
 
 // Offerings returns the Builder Center product entries. Each node's children
