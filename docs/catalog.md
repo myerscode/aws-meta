@@ -19,14 +19,29 @@ Every entry carries availability as four lists of region ids:
 
 A region in none of the lists is **unknown**. The Builder Center covers `aws`, `aws-us-gov` and `aws-eusc` only, so for `aws-cn` and the isolated partitions availability comes from botocore endpoints or is unknown. It is never reported as not available just because no source covers it.
 
-Where botocore has an endpoint but the Builder Center says the service is not available, the Builder Center value is kept and the region is listed in the service's `Conflicts`.
+## Sources and which one wins
+
+The dataset is a new source of truth built from two sources that can each be ahead of, or behind, the other:
+
+- **botocore** is the SDK's view. Its endpoint list is complete for the partitions it covers (including `aws-cn` and the isolated partitions), but it only changes when the SDK ships. It can list an endpoint in a region before the service launches there, or keep one after a service is withdrawn.
+- **The AWS Builder Center** states availability and roadmap directly and moves with AWS announcements, so it is usually more current. It covers only `aws`, `aws-us-gov` and `aws-eusc`.
+
+The two are combined per region, never kept side by side:
+
+1. Where the Builder Center has a status for a region (available, not available, planned or planning), that status is used, even if botocore has an endpoint there.
+2. Where it has nothing, a botocore endpoint makes the service available.
+3. Where neither has data, the region is unknown.
+
+The rule prefers the Builder Center where it speaks because it states availability directly. When botocore is the one that is ahead, such as an endpoint in a region the Builder Center has not listed yet, rule 2 applies and botocore fills the gap. Once the Builder Center lists that region, its status replaces botocore's on the next generation.
+
+Disagreements are not flagged in the data: the result is the single combined answer. The raw botocore endpoint keys stay in `regions.json`, because the `partitions`, `regions` and `services` packages return them, so those packages still reflect botocore alone.
 
 ## Functions
 
 | Function | Returns |
 |---|---|
 | `Regions()` / `Region(id)` | Regions of every partition, with name, partition, a `Global` flag for pseudo regions such as `aws-global`, and Builder Center flags when covered |
-| `Services()` / `Service(id)` | `ServiceInfo` keyed by botocore ServiceId (`S3`): SDK metadata, offerings, conflicts and `Availability` |
+| `Services()` / `Service(id)` | `ServiceInfo` keyed by botocore ServiceId (`S3`): SDK metadata, offerings and `Availability` |
 | `ServiceAvailability(id)` | Region statuses for a service |
 | `ServicesInRegion(regionID)` | Service ids grouped as available, planned, planning and not available |
 | `Operations(serviceID)` | Operations with their per-region availability where known |
@@ -65,7 +80,7 @@ Written to `pkg/data/manifests/` by `go run . generate` and embedded in the modu
 
 - `partitions.json`: the partitions and their DNS settings.
 - `regions.json`: every region with its partition, `global` and `unreleased` flags, the botocore endpoint keys for the region and the Builder Center flags.
-- `services.json`: every service with its SDK metadata, offerings, conflicts, availability and operations (each with its availability key).
+- `services.json`: every service with its SDK metadata, offerings, availability and operations (each with its availability key).
 - `availability.json`: the shared table of region statuses. Entries refer to it with a short content hash, so adding one status does not renumber the others.
 - `offerings.json` and `cloudformation.json`: the Builder Center product trees and the CloudFormation availability trees.
 - `meta.json`: botocore version, generation time, counts, a content hash and the unmapped names.
@@ -76,7 +91,7 @@ The raw crawls are not archived. The botocore snapshots in `pkg/data/archive` ar
 
 `generate` upserts into these files by id: a record is updated in place, a new one is inserted, and the files are written in id order, so a night with no change writes identical files and a change shows only the records that changed. The generated timestamp only moves when the data does.
 
-With `--skip-capabilities` botocore still upserts what it owns (partitions, regions, endpoints, SDK service fields and operations). Everything the Builder Center supplied (region flags, offerings, availability, conflicts, CloudFormation) is carried over as it was.
+With `--skip-capabilities` botocore still upserts what it owns (partitions, regions, endpoints, SDK service fields and operations). Everything the Builder Center supplied (region flags, offerings, availability, CloudFormation) is carried over as it was.
 
 ## Generation guards
 

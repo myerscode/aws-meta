@@ -80,5 +80,5 @@ if err != nil {
 - [API Reference](docs/methods.md) - Overview of all packages and functions
 - [Partitions Package](docs/partitions.md) - Partition-related functions
 - [Services Package](docs/services.md) - Service and region functions
-- [Catalog Package](docs/catalog.md) - Merged availability, roadmap and CloudFormation data
+- [Catalog Package](docs/catalog.md) - Merged availability, roadmap and CloudFormation data, and which source wins when they differ
 - [Examples](docs/examples.md) - Usage examples and complete code samples
