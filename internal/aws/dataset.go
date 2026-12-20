@@ -121,9 +121,6 @@ type Service struct {
 	TargetPrefix     string   `json:"targetPrefix,omitempty"`
 	Offerings        []string `json:"offerings,omitempty"`
 	Availability     string   `json:"availability,omitempty"`
-	// Conflicts lists regions where botocore endpoints and the Builder
-	// Center disagree. The Builder Center value is the one kept.
-	Conflicts []string `json:"conflicts,omitempty"`
 	// Operations maps each operation name to its availability key (empty when
 	// the Builder Center does not know the operation).
 	Operations map[string]string `json:"operations,omitempty"`

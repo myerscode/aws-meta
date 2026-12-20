@@ -37,11 +37,7 @@ type ServiceInfo struct {
 	JSONVersion      string
 	TargetPrefix     string
 	// Offerings are the names of the Builder Center products linked to the service.
-	Offerings []string
-	// Conflicts are regions where botocore has an endpoint but the Builder
-	// Center says the service is not available (or not yet). The Builder
-	// Center value is the one kept in Availability.
-	Conflicts    []string
+	Offerings    []string
 	Availability aws.RegionStatus
 }
 
@@ -189,7 +185,7 @@ func Services() ([]ServiceInfo, error) {
 				ID: s.ID, Name: s.Name, EndpointPrefix: s.EndpointPrefix, APIVersion: s.APIVersion,
 				GlobalEndpoint: s.GlobalEndpoint, SignatureVersion: s.SignatureVersion, Protocol: s.Protocol,
 				JSONVersion: s.JSONVersion, TargetPrefix: s.TargetPrefix,
-				Offerings: s.Offerings, Conflicts: s.Conflicts, Availability: st,
+				Offerings: s.Offerings, Availability: st,
 			})
 		}
 		sort.Slice(out, func(i, j int) bool { return out[i].ID < out[j].ID })

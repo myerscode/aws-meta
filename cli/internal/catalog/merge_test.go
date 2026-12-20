@@ -111,17 +111,17 @@ func TestDuplicateOfferingsMergeWithCombinedStatusAndFeatures(t *testing.T) {
 	}
 }
 
-func TestBuilderCenterWinsAndDisagreementIsAConflict(t *testing.T) {
+func TestBuilderCenterWinsWhereItSpeaksAndSourcesAreCombined(t *testing.T) {
 	out := Merge(fixture())
 
-	svc := service(t, out, "Rupert Queue")
-	st := out.Availability[svc.Availability]
+	st := out.Availability[service(t, out, "Rupert Queue").Availability]
 	// The Builder Center says not available; botocore has an endpoint there.
 	if st.Status("us-east-1") != aws.NotAvailable {
 		t.Fatalf("us-east-1 = %s, want not_available", st.Status("us-east-1"))
 	}
-	if !reflect.DeepEqual(svc.Conflicts, []string{"us-east-1"}) {
-		t.Fatalf("conflicts = %v", svc.Conflicts)
+	// botocore alone knows about the endpoint in cn-north-1, so it is used.
+	if st.Status("cn-north-1") != aws.Available {
+		t.Fatalf("cn-north-1 = %s, want available", st.Status("cn-north-1"))
 	}
 }
 

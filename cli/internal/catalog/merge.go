@@ -277,34 +277,27 @@ func (m *merger) services(ops map[string]serviceOperations) []aws.Service {
 			UnreleasedOperations: ops[id].Unreleased,
 		}
 
-		status, conflicts := combineAvailability(m.offeringStatus[id], m.endpointRegion[id])
-		svc.Conflicts = conflicts
-		svc.Availability = m.sets.id(status)
+		svc.Availability = m.sets.id(combineAvailability(m.offeringStatus[id], m.endpointRegion[id]))
 		out = append(out, svc)
 	}
 	return out
 }
 
 // combineAvailability merges Builder Center statuses with botocore endpoint
-// presence. The Builder Center wins where it speaks; endpoints fill the
-// regions it is silent on. A region where they disagree is a conflict.
-func combineAvailability(cap statusMap, endpoints map[string]bool) (aws.RegionStatus, []string) {
+// presence into one answer. Where the Builder Center speaks it is used, since
+// it states availability and roadmap directly; botocore endpoints fill the
+// regions it is silent on. See "Sources and which one wins" in docs/catalog.md.
+func combineAvailability(cap statusMap, endpoints map[string]bool) aws.RegionStatus {
 	merged := statusMap{}
 	for r, a := range cap {
 		merged[r] = a
 	}
-	var conflicts []string
 	for r := range endpoints {
-		switch merged[r] {
-		case "":
+		if merged[r] == "" {
 			merged[r] = aws.Available
-		case aws.Available:
-		default:
-			conflicts = append(conflicts, r)
 		}
 	}
-	sort.Strings(conflicts)
-	return merged.toStatus(), conflicts
+	return merged.toStatus()
 }
 
 // operations returns, per service id, its operations with their availability keys.

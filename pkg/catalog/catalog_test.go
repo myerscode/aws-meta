@@ -10,7 +10,7 @@ import (
 	"github.com/myerscode/aws-meta/pkg/data"
 )
 
-// fixture is a tiny catalog: Gerald has availability and a conflict, Rupert
+// fixture is a tiny catalog: Gerald has availability, Rupert
 // has no region data, and every availability key points into the availability table.
 var fixture = fstest.MapFS{
 	"manifests/availability.json": {Data: []byte(`{
@@ -24,7 +24,7 @@ var fixture = fstest.MapFS{
 		{"id": "cn-north-1", "name": "China (Beijing)", "partition": "aws-cn"}
 	]`)},
 	"manifests/services.json": {Data: []byte(`[
-		{"id": "Gerald", "name": "AWS Gerald", "endpointPrefix": "gerald", "apiVersion": "2026-01-01", "availability": "aa", "conflicts": ["eu-west-3"], "offerings": ["Gerald Cloud"],
+		{"id": "Gerald", "name": "AWS Gerald", "endpointPrefix": "gerald", "apiVersion": "2026-01-01", "availability": "aa", "offerings": ["Gerald Cloud"],
 		 "operations": {"ListArthur": "", "SendRupert": "aa"}},
 		{"id": "Rupert", "name": "Amazon Rupert", "endpointPrefix": "rupert", "apiVersion": "2026-01-01"}
 	]`)},
@@ -64,8 +64,8 @@ func TestServiceResolvesAvailabilityAndKeepsSDKMetadata(t *testing.T) {
 	if svc.Availability.Status("eu-west-2") != aws.Available || svc.Availability.Status("eu-west-3") != aws.Planned {
 		t.Fatalf("availability = %+v", svc.Availability)
 	}
-	if !reflect.DeepEqual(svc.Conflicts, []string{"eu-west-3"}) || !reflect.DeepEqual(svc.Offerings, []string{"Gerald Cloud"}) {
-		t.Fatalf("conflicts/offerings = %v / %v", svc.Conflicts, svc.Offerings)
+	if !reflect.DeepEqual(svc.Offerings, []string{"Gerald Cloud"}) {
+		t.Fatalf("offerings = %v", svc.Offerings)
 	}
 }
 

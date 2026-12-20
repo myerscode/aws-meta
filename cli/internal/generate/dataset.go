@@ -145,7 +145,6 @@ func carryOverCapabilities(existing, next aws.Dataset) aws.Dataset {
 		}
 		next.Services[i].Offerings = old.Offerings
 		next.Services[i].Availability = old.Availability
-		next.Services[i].Conflicts = old.Conflicts
 		// An operation keeps the availability it had, whether it was listed
 		// as SDK or unreleased; one that now ships moves to the SDK list.
 		known := func(op string) string {

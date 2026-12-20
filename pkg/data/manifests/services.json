@@ -7339,25 +7339,6 @@
    "Amazon DataZone"
   ],
   "availability": "41d7145f",
-  "conflicts": [
-   "ap-east-2",
-   "ap-northeast-3",
-   "ap-south-2",
-   "ap-southeast-3",
-   "ap-southeast-4",
-   "ap-southeast-6",
-   "ca-west-1",
-   "eu-south-1",
-   "eusc-de-east-1",
-   "il-central-1",
-   "me-central-1",
-   "me-south-1",
-   "mx-central-1",
-   "sa-west-1",
-   "us-gov-east-1",
-   "us-gov-west-1",
-   "us-west-1"
-  ],
   "operations": {
    "AcceptPredictions": "82083404",
    "AcceptSubscriptionRequest": "82083404",
@@ -8173,11 +8154,6 @@
    "Amazon DocumentDB (with MongoDB compatibility)"
   ],
   "availability": "c89c60f1",
-  "conflicts": [
-   "me-south-1",
-   "sa-west-1",
-   "us-west-1"
-  ],
   "operations": {
    "AddSourceIdentifierToSubscription": "536d441e",
    "AddTagsToResource": "536d441e",
@@ -14179,9 +14155,6 @@
    "Amazon Lex"
   ],
   "availability": "5ee22f83",
-  "conflicts": [
-   "eu-west-1"
-  ],
   "operations": {
    "BatchCreateCustomVocabularyItem": "91927015",
    "BatchDeleteCustomVocabularyItem": "91927015",
@@ -14874,10 +14847,6 @@
    "Amazon Managed Workflows for Apache Airflow (MWAA)"
   ],
   "availability": "8dc7af67",
-  "conflicts": [
-   "us-gov-east-1",
-   "us-gov-west-1"
-  ],
   "operations": {
    "CreateCliToken": "3fc7b18a",
    "CreateEnvironment": "3fc7b18a",
@@ -16148,13 +16117,6 @@
    "Amazon Neptune"
   ],
   "availability": "388f654c",
-  "conflicts": [
-   "ap-east-2",
-   "ap-southeast-6",
-   "eu-south-1",
-   "mx-central-1",
-   "sa-west-1"
-  ],
   "operations": {
    "AddRoleToDBCluster": "45eaba63",
    "AddSourceIdentifierToSubscription": "45eaba63",
@@ -18553,42 +18515,6 @@
    "Amazon Q Business"
   ],
   "availability": "d9b9ee51",
-  "conflicts": [
-   "af-south-1",
-   "ap-east-1",
-   "ap-east-2",
-   "ap-northeast-1",
-   "ap-northeast-2",
-   "ap-northeast-3",
-   "ap-south-1",
-   "ap-south-2",
-   "ap-southeast-1",
-   "ap-southeast-3",
-   "ap-southeast-4",
-   "ap-southeast-5",
-   "ap-southeast-6",
-   "ap-southeast-7",
-   "ca-central-1",
-   "ca-west-1",
-   "eu-central-1",
-   "eu-central-2",
-   "eu-north-1",
-   "eu-south-1",
-   "eu-south-2",
-   "eu-west-2",
-   "eu-west-3",
-   "eusc-de-east-1",
-   "il-central-1",
-   "me-central-1",
-   "me-south-1",
-   "mx-central-1",
-   "sa-east-1",
-   "sa-west-1",
-   "us-east-2",
-   "us-gov-east-1",
-   "us-gov-west-1",
-   "us-west-1"
-  ],
   "operations": {
    "AssociatePermission": "cbc61909",
    "BatchDeleteDocument": "cbc61909",
