@@ -4,7 +4,7 @@
 
 The catalog is the merged view of AWS regions, services, operations and CloudFormation resources. botocore (the SDK) and the [AWS Builder Center capabilities](https://builder.aws.com/build/capabilities/explore) are combined when the data is generated, so each thing appears **once**, with its SDK metadata and its regional availability together.
 
-The `partitions`, `regions` and `services` packages still return the raw botocore data. Use `catalog` when you want one source with everything joined.
+There is one dataset. The `partitions`, `regions` and `services` packages read the same files and return the botocore-shaped results they always have; `catalog` adds the Builder Center data (availability, roadmap, features, CloudFormation).
 
 ## Availability
 
@@ -52,34 +52,43 @@ fmt.Println(len(inRegion.Available), inRegion.Planned)
 
 ## How the data is merged
 
-- A service is keyed by its botocore `ServiceId`. Builder Center names are resolved to it by normalised name, then by a reviewed override file (`cli/internal/catalog/overrides.json`). A name that cannot be resolved is listed in `catalog.meta.json` under `unmapped` and never guessed.
+- A service is keyed by its botocore `ServiceId`. Builder Center names are resolved to it by normalised name, then by a reviewed override file (`cli/internal/catalog/overrides.json`). A name that cannot be resolved is listed in `meta.json` under `unmapped` and never guessed.
 - Products that are part of a service ("Amazon RDS for MySQL", "AWS Verified Access" under EC2) are linked to it as offerings (`related` in the overrides) but do not change its availability. Only the service's own entry (`services` in the overrides) does.
 - botocore endpoint keys that match no service prefix (`data.iot`) are resolved by the `endpoints` overrides.
 - Entries the Builder Center lists more than once are merged into one, with the most useful status per region winning (available, then planned, planning, not available).
-- Operations are the union of botocore's list and the Builder Center's. An operation botocore knows but the Builder Center does not has no region data (unknown).
-- A region only the Builder Center knows about is kept and listed under `newRegions` in the meta file. It usually appears there before an SDK release.
+- A service's operations are botocore's list, each with the Builder Center's availability where it knows the operation (otherwise unknown). Operations only the Builder Center lists are kept apart as unreleased (`Unreleased` on the result), so the SDK list stays what botocore publishes.
+- A region only the Builder Center knows about is kept, marked `unreleased`, and listed under `newRegions` in the meta file. It usually appears there before an SDK release. `partitions` and `regions` leave it out until botocore has it.
 
 ## Data files
 
-Written to `internal/catalogdata/manifests/` by `go run . generate` and embedded in the module. They are embedded separately from the botocore manifests, so programs that only use `partitions`, `regions` or `services` do not carry the catalog:
+Written to `pkg/data/manifests/` by `go run . generate` and embedded in the module. Each file holds one kind of record, once, pretty-printed like the botocore archives:
 
-- `catalog.regions.json`, `catalog.services.json`, `catalog.offerings.json`, `catalog.operations.json`, `catalog.cloudformation.json`
-- `catalog.sets.json`: the shared table of region statuses. Entries refer to it with a short content hash, so adding one status does not renumber the others.
-- `catalog.meta.json`: botocore version, generation time, counts, a content hash and the unmapped names.
+- `partitions.json`: the partitions and their DNS settings.
+- `regions.json`: every region with its partition, `global` and `unreleased` flags, the botocore endpoint keys for the region and the Builder Center flags.
+- `services.json`: every service with its SDK metadata, offerings, conflicts, availability and operations (each with its availability key).
+- `availability.json`: the shared table of region statuses. Entries refer to it with a short content hash, so adding one status does not renumber the others.
+- `offerings.json` and `cloudformation.json`: the Builder Center product trees and the CloudFormation availability trees.
+- `meta.json`: botocore version, generation time, counts, a content hash and the unmapped names.
 
-The raw crawls are not archived. The generated timestamp only changes when the data does, so an unchanged night produces no diff.
+The raw crawls are not archived. The botocore snapshots in `pkg/data/archive` are unchanged.
+
+### Upserts
+
+`generate` upserts into these files by id: a record is updated in place, a new one is inserted, and the files are written in id order, so a night with no change writes identical files and a change shows only the records that changed. The generated timestamp only moves when the data does.
+
+With `--skip-capabilities` botocore still upserts what it owns (partitions, regions, endpoints, SDK service fields and operations). Everything the Builder Center supplied (region flags, offerings, availability, conflicts, CloudFormation) is carried over as it was.
 
 ## Generation guards
 
-`generate` refuses to write the catalog, and exits with an error, when:
+`generate` refuses to write the dataset, and exits with an error, when:
 
 - the Builder Center crawl fails or ends short of its reported total,
-- any entity count falls by more than 5% against the committed catalog,
+- any entity count falls by more than 5% against the committed dataset,
 - a region disappears,
 - more than 2% of the Builder Center SDK services cannot be mapped to botocore.
 
-The committed catalog is left untouched. Files are staged and renamed into place, so a failure part-way never leaves a mix of old and new.
+The committed files are left untouched. Files are staged and renamed into place, so a failure part-way never leaves a mix of old and new.
 
-- `generate --skip-capabilities` updates the botocore data only.
+- `generate --skip-capabilities` updates the botocore data only (see Upserts).
 
 The Builder Center API is public but undocumented, so its shape can change without notice.
