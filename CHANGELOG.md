@@ -2,6 +2,62 @@
 
 All notable changes to this project will be documented in this file.
 
+## v0.116.0 - 2026-12-20
+
+### AWS Metadata v0.116.0
+
+This release contains the latest AWS service, region, and partition data.
+
+#### Go Library Usage
+
+```bash
+go get github.com/myerscode/aws-meta@v0.116.0
+```
+#### Quick Start
+
+```go
+import (
+    "github.com/myerscode/aws-meta/pkg/partitions"
+    "github.com/myerscode/aws-meta/pkg/services"
+)
+
+// Get all partitions
+partitions := partitions.AllPartitionNames()
+
+// Get services in a region
+services, err := services.ServiceMetaForRegion("us-east-1")
+```
+#### CLI Installation
+
+```bash
+go install github.com/myerscode/aws-meta/cli@v0.116.0
+```
+#### Documentation
+
+- [API Reference](https://github.com/myerscode/aws-meta/blob/main/docs/methods.md)
+- [Partitions Package](https://github.com/myerscode/aws-meta/blob/main/docs/partitions.md)
+- [Services Package](https://github.com/myerscode/aws-meta/blob/main/docs/services.md)
+- [pkg.go.dev](https://pkg.go.dev/github.com/myerscode/aws-meta@v0.116.0)
+
+### Changelog
+
+#### Others
+
+* 69bc8f30e767de0879ac95f4bab097c17782b00e: chore(data): ⏳nightly AWS data update (2026-12-15) (#29) (@oniice)
+* d495e49a8819432ce83ae1608ce904a3b8502238: chore(data): ⏳nightly AWS data update (2026-12-16) (#30) (@oniice)
+* 240ea398cd5e5e1e8f4bf4d749c9ed9ea1a219e0: chore(data): ⏳nightly AWS data update (2026-12-17) (#31) (@oniice)
+* c94fe806f0887bd6c514680dcb28aa5ce89d1526: chore(data): ⏳nightly AWS data update (2026-12-18) (#32) (@oniice)
+* 8014f33c1ac60574931a4e8a379e200166b128b7: chore(data): ⏳nightly AWS data update (2026-12-19) (#33) (@oniice)
+* 12f8fea26c906497ddf7e0beafb014760e59d703: docs(readme): add light and dark banner (#34) (@oniice)
+* 7f749c1dc0feb0491373f2ec15c9e70d14cb7a0c: docs(readme): remove title duplicated by banner (#35) (@oniice)
+
+**Full Changelog**: https://github.com/myerscode/aws-meta/compare/v0.115.0...v0.116.0
+
+
+---
+
+This release was automatically generated from the latest AWS data.
+
 ## v0.115.0 - 2026-12-13
 
 ### AWS Metadata v0.115.0
