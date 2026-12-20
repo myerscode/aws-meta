@@ -197,8 +197,8 @@ func (t *tree) absorb(it capabilities.Item, children map[string][]capabilities.I
 	}
 }
 
-func (t *tree) build(sets *setTable) aws.CatalogNode {
-	n := aws.CatalogNode{Name: t.name, Kind: t.kind, URL: t.url, Set: sets.id(t.status.toStatus())}
+func (t *tree) build(sets *setTable) aws.Node {
+	n := aws.Node{Name: t.name, Kind: t.kind, URL: t.url, Availability: sets.id(t.status.toStatus())}
 	keys := make([]string, 0, len(t.kids))
 	for k := range t.kids {
 		keys = append(keys, k)

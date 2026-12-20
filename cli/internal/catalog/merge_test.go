@@ -64,7 +64,7 @@ func fixture() Input {
 	}
 }
 
-func service(t *testing.T, out Output, id string) aws.CatalogService {
+func service(t *testing.T, out Output, id string) aws.Service {
 	t.Helper()
 	for _, s := range out.Services {
 		if s.ID == id {
@@ -72,7 +72,7 @@ func service(t *testing.T, out Output, id string) aws.CatalogService {
 		}
 	}
 	t.Fatalf("service %q missing", id)
-	return aws.CatalogService{}
+	return aws.Service{}
 }
 
 func TestEachServiceAppearsOnce(t *testing.T) {
@@ -90,7 +90,7 @@ func TestEachServiceAppearsOnce(t *testing.T) {
 func TestDuplicateOfferingsMergeWithCombinedStatusAndFeatures(t *testing.T) {
 	out := Merge(fixture())
 
-	var rupert []aws.CatalogNode
+	var rupert []aws.Node
 	for _, o := range out.Offerings {
 		if o.Name == "Amazon Rupert Queue Service" {
 			rupert = append(rupert, o)
@@ -99,7 +99,7 @@ func TestDuplicateOfferingsMergeWithCombinedStatusAndFeatures(t *testing.T) {
 	if len(rupert) != 1 {
 		t.Fatalf("offerings named Rupert = %d, want 1", len(rupert))
 	}
-	st := out.Sets[rupert[0].Set]
+	st := out.Availability[rupert[0].Availability]
 	if st.Status("eu-west-2") != aws.Available || st.Status("eu-future-1") != aws.Planned {
 		t.Fatalf("combined status = %+v", st)
 	}
@@ -115,7 +115,7 @@ func TestBuilderCenterWinsAndDisagreementIsAConflict(t *testing.T) {
 	out := Merge(fixture())
 
 	svc := service(t, out, "Rupert Queue")
-	st := out.Sets[svc.Set]
+	st := out.Availability[svc.Availability]
 	// The Builder Center says not available; botocore has an endpoint there.
 	if st.Status("us-east-1") != aws.NotAvailable {
 		t.Fatalf("us-east-1 = %s, want not_available", st.Status("us-east-1"))
@@ -128,7 +128,7 @@ func TestBuilderCenterWinsAndDisagreementIsAConflict(t *testing.T) {
 func TestBotocoreFillsRegionsTheBuilderCenterDoesNotCover(t *testing.T) {
 	out := Merge(fixture())
 
-	st := out.Sets[service(t, out, "Rupert Queue").Set]
+	st := out.Availability[service(t, out, "Rupert Queue").Availability]
 	if st.Status("cn-north-1") != aws.Available {
 		t.Fatalf("cn-north-1 = %s, want available from the endpoint", st.Status("cn-north-1"))
 	}
@@ -147,30 +147,27 @@ func TestOnlyPrimaryOfferingsFeedServiceAvailability(t *testing.T) {
 		t.Fatalf("related offering not linked: %v", gerald.Offerings)
 	}
 	// Gerald's own availability comes from its endpoint, not from the related product.
-	st := out.Sets[gerald.Set]
+	st := out.Availability[gerald.Availability]
 	if !reflect.DeepEqual(st.Available, []string{"eu-west-2"}) {
 		t.Fatalf("gerald available = %v", st.Available)
 	}
 }
 
-func TestOperationsAreUnionedAndKeepKnownAvailability(t *testing.T) {
+func TestOperationsKeepKnownAvailabilityAndSeparateUnreleasedOnes(t *testing.T) {
 	out := Merge(fixture())
 
-	ops := map[string]aws.CatalogOperation{}
-	for _, o := range out.Operations["Rupert Queue"] {
-		ops[o.Name] = o
+	svc := service(t, out, "Rupert Queue")
+	if len(svc.Operations) != 2 {
+		t.Fatalf("the SDK list must hold only what botocore publishes: %v", svc.Operations)
 	}
-	if len(ops) != 3 {
-		t.Fatalf("operations = %v", ops)
-	}
-	if out.Sets[ops["SendGerald"].Set].Status("eu-west-2") != aws.Available {
+	if out.Availability[svc.Operations["SendGerald"]].Status("eu-west-2") != aws.Available {
 		t.Fatal("SendGerald should be available in eu-west-2")
 	}
-	if out.Sets[ops["NewArthur"].Set].Status("eu-west-2") != aws.Planning {
-		t.Fatal("an operation only the Builder Center knows keeps its planning status")
-	}
-	if ops["ListArthur"].Set != "" {
+	if svc.Operations["ListArthur"] != "" {
 		t.Fatal("an SDK-only operation has no region data and must stay unknown")
+	}
+	if out.Availability[svc.UnreleasedOperations["NewArthur"]].Status("eu-west-2") != aws.Planning {
+		t.Fatal("an operation only the Builder Center knows is kept as unreleased with its planning status")
 	}
 }
 
@@ -196,7 +193,7 @@ func TestEndpointOverrideResolvesAKeyNoPrefixMatches(t *testing.T) {
 	in.Overrides = Overrides{Endpoints: map[string]string{"unknown-key": "Gerald"}}
 	out := Merge(in)
 
-	if got := out.Sets[service(t, out, "Gerald").Set].Status("us-east-1"); got != aws.Available {
+	if got := out.Availability[service(t, out, "Gerald").Availability].Status("us-east-1"); got != aws.Available {
 		t.Fatalf("Gerald in us-east-1 = %s, want available through the override", got)
 	}
 	if len(out.Unmapped.Endpoints) != 0 {
@@ -228,7 +225,7 @@ func TestEveryOverrideTargetsARealService(t *testing.T) {
 func TestRegionsKeepEveryPartitionAndFlagGlobalAndEarlyRegions(t *testing.T) {
 	out := Merge(fixture())
 
-	byID := map[string]aws.CatalogRegion{}
+	byID := map[string]aws.Region{}
 	for _, r := range out.Regions {
 		byID[r.ID] = r
 	}
@@ -246,10 +243,28 @@ func TestRegionsKeepEveryPartitionAndFlagGlobalAndEarlyRegions(t *testing.T) {
 	}
 }
 
+func TestRegionsKeepBotocoreEndpointsAndMarkUnreleasedOnes(t *testing.T) {
+	out := Merge(fixture())
+
+	byID := map[string]aws.Region{}
+	for _, r := range out.Regions {
+		byID[r.ID] = r
+	}
+	if !reflect.DeepEqual(byID["eu-west-2"].Endpoints, []string{"gerald", "rupert"}) {
+		t.Fatalf("eu-west-2 endpoints = %v", byID["eu-west-2"].Endpoints)
+	}
+	if byID["eu-west-2"].Unreleased || !byID["eu-future-1"].Unreleased {
+		t.Fatal("only a region botocore does not list is unreleased")
+	}
+	if len(out.Partitions) != 2 || out.Partitions[0].ID != "aws" {
+		t.Fatalf("partitions = %+v", out.Partitions)
+	}
+}
+
 func TestCloudFormationTreeResolvesService(t *testing.T) {
 	out := Merge(fixture())
 
-	var root aws.CatalogNode
+	var root aws.Node
 	for _, n := range out.CFN {
 		if n.Name == "AWS::RupertQueue" {
 			root = n

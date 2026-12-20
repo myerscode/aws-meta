@@ -1,9 +1,6 @@
 package aws
 
-import (
-	"encoding/json"
-	"sort"
-)
+import "sort"
 
 // Availability is the status of an entity in one region.
 type Availability string
@@ -72,14 +69,33 @@ func sortedUnique(in []string) []string {
 	return out[:n]
 }
 
-// CatalogRegion is one region, merged from botocore partitions and the
-// Builder Center regions list. Capabilities is nil when the Builder Center
-// has no data for the region, which is not the same as "unsupported".
-type CatalogRegion struct {
-	ID           string              `json:"id"`
-	Name         string              `json:"name"`
-	Partition    string              `json:"partition"`
-	Global       bool                `json:"global,omitempty"`
+// The types below are the unified dataset: one record per partition, region
+// and service, each holding what botocore and the Builder Center say about it.
+// Availability fields hold a key into the availability table (empty means no
+// region data at all).
+
+// Partition is one AWS partition. Its regions are in the regions file.
+type Partition struct {
+	ID                   string `json:"id"`
+	RegionRegex          string `json:"regionRegex"`
+	DNSSuffix            string `json:"dnsSuffix"`
+	DualStackDNSSuffix   string `json:"dualStackDnsSuffix"`
+	ImplicitGlobalRegion string `json:"implicitGlobalRegion"`
+}
+
+// Region is one region, merged from botocore and the Builder Center.
+// Capabilities is nil when the Builder Center has no data for the region,
+// which is not the same as "unsupported".
+type Region struct {
+	ID        string `json:"id"`
+	Name      string `json:"name"`
+	Partition string `json:"partition"`
+	// Global marks pseudo regions such as aws-global.
+	Global bool `json:"global,omitempty"`
+	// Unreleased marks a region only the Builder Center knows so far.
+	Unreleased bool `json:"unreleased,omitempty"`
+	// Endpoints are the service keys botocore has an endpoint for in the region.
+	Endpoints    []string            `json:"endpoints,omitempty"`
 	Capabilities *RegionCapabilities `json:"capabilities,omitempty"`
 }
 
@@ -91,10 +107,9 @@ type RegionCapabilities struct {
 	Operations     bool   `json:"operations"`
 }
 
-// CatalogService is one AWS service keyed by its botocore ServiceId, with
-// SDK metadata and merged regional availability. Set is a key into the sets
-// table (empty means no region data at all). Operations live in CatalogOperations.
-type CatalogService struct {
+// Service is one AWS service keyed by its botocore ServiceId, with SDK
+// metadata, operations and merged regional availability.
+type Service struct {
 	ID               string   `json:"id"`
 	Name             string   `json:"name"`
 	EndpointPrefix   string   `json:"endpointPrefix"`
@@ -105,60 +120,36 @@ type CatalogService struct {
 	JSONVersion      string   `json:"jsonVersion,omitempty"`
 	TargetPrefix     string   `json:"targetPrefix,omitempty"`
 	Offerings        []string `json:"offerings,omitempty"`
-	Set              string   `json:"set,omitempty"`
+	Availability     string   `json:"availability,omitempty"`
 	// Conflicts lists regions where botocore endpoints and the Builder
-	// Center disagree. The Builder Center value is the one kept in Set.
+	// Center disagree. The Builder Center value is the one kept.
 	Conflicts []string `json:"conflicts,omitempty"`
+	// Operations maps each operation name to its availability key (empty when
+	// the Builder Center does not know the operation).
+	Operations map[string]string `json:"operations,omitempty"`
+	// UnreleasedOperations are operations only the Builder Center lists so
+	// far, with their availability keys.
+	UnreleasedOperations map[string]string `json:"unreleasedOperations,omitempty"`
 }
 
-// CatalogNode is one entry of a tree: an offering feature, or a
-// CloudFormation service, resource type, config or property.
-type CatalogNode struct {
-	Name     string        `json:"name"`
-	Kind     string        `json:"kind,omitempty"`
-	URL      string        `json:"url,omitempty"`
-	Service  string        `json:"service,omitempty"`
-	Set      string        `json:"set,omitempty"`
-	Children []CatalogNode `json:"children,omitempty"`
+// Node is one entry of a tree: an offering and its features, or a
+// CloudFormation service, resource type, config or property. For an offering
+// Kind is the Builder Center type (SERVICE, SPECIALIZED, APPLICATION) and
+// Service the botocore ServiceId it resolved to, if any.
+type Node struct {
+	Name         string `json:"name"`
+	Kind         string `json:"kind,omitempty"`
+	URL          string `json:"url,omitempty"`
+	Service      string `json:"service,omitempty"`
+	Availability string `json:"availability,omitempty"`
+	Children     []Node `json:"children,omitempty"`
 }
 
-// Offerings are CatalogNodes with Kind set to the Builder Center type
-// (SERVICE, SPECIALIZED, APPLICATION). Service is the botocore ServiceId when
-// it could be resolved, otherwise empty. Features are the children.
-
-// CatalogOperation is a service operation. An empty Set means no region data.
-type CatalogOperation struct {
-	Name string
-	Set  string
-}
-
-// MarshalJSON writes the operation as a [name, set] pair.
-func (o CatalogOperation) MarshalJSON() ([]byte, error) {
-	return json.Marshal([]any{o.Name, o.Set})
-}
-
-// UnmarshalJSON reads a [name, set] pair.
-func (o *CatalogOperation) UnmarshalJSON(b []byte) error {
-	var pair [2]json.RawMessage
-	if err := json.Unmarshal(b, &pair); err != nil {
-		return err
-	}
-	if err := json.Unmarshal(pair[0], &o.Name); err != nil {
-		return err
-	}
-	return json.Unmarshal(pair[1], &o.Set)
-}
-
-// CatalogOperations maps ServiceId to its operations, sorted by name. On disk
-// each operation is a [name, set] pair to keep the manifest small.
-type CatalogOperations map[string][]CatalogOperation
-
-// CatalogMeta is provenance for the generated catalog.
-type CatalogMeta struct {
+// Meta is provenance for the generated dataset.
+type Meta struct {
 	DataHash        string         `json:"dataHash"`
 	GeneratedAt     string         `json:"generatedAt"`
 	BotocoreVersion string         `json:"botocoreVersion"`
-	Stale           bool           `json:"stale,omitempty"`
 	Counts          map[string]int `json:"counts"`
 	Unmapped        UnmappedReport `json:"unmapped"`
 	NewRegions      []string       `json:"newRegions,omitempty"`
@@ -170,4 +161,15 @@ type UnmappedReport struct {
 	Offerings      []string `json:"offerings,omitempty"`
 	CloudFormation []string `json:"cloudFormation,omitempty"`
 	Endpoints      []string `json:"endpoints,omitempty"`
+}
+
+// Dataset is everything the manifests hold.
+type Dataset struct {
+	Partitions     []Partition
+	Regions        []Region
+	Services       []Service
+	Availability   map[string]RegionStatus
+	Offerings      []Node
+	CloudFormation []Node
+	Meta           Meta
 }

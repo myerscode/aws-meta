@@ -19,7 +19,7 @@ import (
 	"time"
 
 	"github.com/myerscode/aws-meta/internal/aws"
-	"github.com/myerscode/aws-meta/internal/catalogdata"
+	"github.com/myerscode/aws-meta/pkg/data"
 )
 
 // ErrNotFound is returned when an id is not in the catalog.
@@ -63,6 +63,8 @@ type Operation struct {
 	Name string
 	// Availability has data only when the Builder Center knows the operation.
 	Availability aws.RegionStatus
+	// Unreleased marks an operation only the Builder Center lists so far.
+	Unreleased bool
 }
 
 // RegionServices lists service ids by their status in one region.
@@ -88,23 +90,24 @@ func (l *loaded[T]) get(read func() (T, error)) (T, error) {
 
 // store holds the caches for one manifest source. Tests swap in a fixture.
 type store struct {
-	reader     catalogdata.Reader
-	regions    loaded[[]aws.CatalogRegion]
+	reader     data.Reader
+	regions    loaded[[]aws.Region]
+	raw        loaded[[]aws.Service]
 	sets       loaded[map[string]aws.RegionStatus]
 	services   loaded[[]ServiceInfo]
 	offerings  loaded[[]Node]
 	cfn        loaded[[]Node]
 	operations loaded[map[string][]Operation]
-	meta       loaded[aws.CatalogMeta]
+	meta       loaded[aws.Meta]
 }
 
-var current = &store{reader: catalogdata.Embedded()}
+var current = &store{reader: data.Embedded()}
 
 func (s *store) status(set string) (aws.RegionStatus, error) {
 	if set == "" {
 		return aws.RegionStatus{}, nil
 	}
-	table, err := s.sets.get(s.reader.Sets)
+	table, err := s.sets.get(s.reader.Availability)
 	if err != nil {
 		return aws.RegionStatus{}, err
 	}
@@ -115,10 +118,10 @@ func (s *store) status(set string) (aws.RegionStatus, error) {
 	return st, nil
 }
 
-func (s *store) nodes(raw []aws.CatalogNode) ([]Node, error) {
+func (s *store) nodes(raw []aws.Node) ([]Node, error) {
 	out := make([]Node, 0, len(raw))
 	for _, n := range raw {
-		st, err := s.status(n.Set)
+		st, err := s.status(n.Availability)
 		if err != nil {
 			return nil, err
 		}
@@ -135,7 +138,7 @@ func (s *store) nodes(raw []aws.CatalogNode) ([]Node, error) {
 }
 
 // Meta returns the provenance of the catalog.
-func Meta() (aws.CatalogMeta, error) { return current.meta.get(current.reader.Meta) }
+func Meta() (aws.Meta, error) { return current.meta.get(current.reader.Meta) }
 
 // DataVersion is the botocore release the catalog was generated against.
 func DataVersion() (string, error) {
@@ -153,32 +156,32 @@ func GeneratedAt() (time.Time, error) {
 }
 
 // Regions returns every region of every partition, sorted by partition then id.
-func Regions() ([]aws.CatalogRegion, error) { return current.regions.get(current.reader.Regions) }
+func Regions() ([]aws.Region, error) { return current.regions.get(current.reader.Regions) }
 
 // Region returns one region by id.
-func Region(id string) (aws.CatalogRegion, error) {
+func Region(id string) (aws.Region, error) {
 	all, err := Regions()
 	if err != nil {
-		return aws.CatalogRegion{}, err
+		return aws.Region{}, err
 	}
 	for _, r := range all {
 		if r.ID == id {
 			return r, nil
 		}
 	}
-	return aws.CatalogRegion{}, fmt.Errorf("region %q: %w", id, ErrNotFound)
+	return aws.Region{}, fmt.Errorf("region %q: %w", id, ErrNotFound)
 }
 
 // Services returns every service, sorted by id (the botocore ServiceId).
 func Services() ([]ServiceInfo, error) {
 	return current.services.get(func() ([]ServiceInfo, error) {
-		raw, err := current.reader.Services()
+		raw, err := current.raw.get(current.reader.Services)
 		if err != nil {
 			return nil, err
 		}
 		out := make([]ServiceInfo, 0, len(raw))
 		for _, s := range raw {
-			st, err := current.status(s.Set)
+			st, err := current.status(s.Availability)
 			if err != nil {
 				return nil, err
 			}
@@ -245,21 +248,29 @@ func ServicesInRegion(regionID string) (RegionServices, error) {
 // Operations returns a service's operations, sorted by name.
 func Operations(serviceID string) ([]Operation, error) {
 	all, err := current.operations.get(func() (map[string][]Operation, error) {
-		raw, err := current.reader.Operations()
+		raw, err := current.raw.get(current.reader.Services)
 		if err != nil {
 			return nil, err
 		}
 		out := make(map[string][]Operation, len(raw))
-		for id, ops := range raw {
-			list := make([]Operation, 0, len(ops))
-			for _, o := range ops {
-				st, err := current.status(o.Set)
+		for _, svc := range raw {
+			list := make([]Operation, 0, len(svc.Operations)+len(svc.UnreleasedOperations))
+			for name, key := range svc.Operations {
+				st, err := current.status(key)
 				if err != nil {
 					return nil, err
 				}
-				list = append(list, Operation{Name: o.Name, Availability: st})
+				list = append(list, Operation{Name: name, Availability: st})
 			}
-			out[id] = list
+			for name, key := range svc.UnreleasedOperations {
+				st, err := current.status(key)
+				if err != nil {
+					return nil, err
+				}
+				list = append(list, Operation{Name: name, Availability: st, Unreleased: true})
+			}
+			sort.Slice(list, func(i, j int) bool { return list[i].Name < list[j].Name })
+			out[svc.ID] = list
 		}
 		return out, nil
 	})

@@ -21,33 +21,34 @@ type Input struct {
 	Overrides    Overrides
 }
 
-// Output is the merged catalog. Sets is the shared table of region statuses
-// that Set keys point into; the empty key means "no data".
+// Output is the merged dataset. Availability is the shared table of region
+// statuses that the availability keys point into; the empty key means "no data".
 type Output struct {
-	Regions    []aws.CatalogRegion
-	Services   []aws.CatalogService
-	Offerings  []aws.CatalogNode
-	Operations aws.CatalogOperations
-	CFN        []aws.CatalogNode
-	Sets       map[string]aws.RegionStatus
-	Unmapped   aws.UnmappedReport
-	NewRegions []string
+	Partitions   []aws.Partition
+	Regions      []aws.Region
+	Services     []aws.Service
+	Offerings    []aws.Node
+	CFN          []aws.Node
+	Availability map[string]aws.RegionStatus
+	Unmapped     aws.UnmappedReport
+	NewRegions   []string
 }
 
-// Merge builds the catalog. It is deterministic: the same input always yields
+// Merge builds the dataset. It is deterministic: the same input always yields
 // the same output, so an unchanged night produces no diff.
 func Merge(in Input) Output {
 	m := &merger{in: in, sets: newSetTable()}
 	m.index()
 
-	out := Output{Operations: aws.CatalogOperations{}}
+	var out Output
+	out.Partitions = m.partitions()
 	out.Regions, out.NewRegions = m.regions()
 	m.offerings()
 	out.Offerings = m.offeringNodes
-	out.Services = m.services()
-	out.Operations = m.operations()
+	ops := m.operations()
+	out.Services = m.services(ops)
 	out.CFN = m.cloudFormation()
-	out.Sets = m.sets.table
+	out.Availability = m.sets.table
 	out.Unmapped = m.unmapped
 	return out
 }
@@ -61,7 +62,7 @@ type merger struct {
 	idsByNorm      map[string]string   // normalised ServiceId -> service id (unique only)
 	endpointRegion map[string]map[string]bool
 
-	offeringNodes   []aws.CatalogNode
+	offeringNodes   []aws.Node
 	offeringService map[string][]string // service id -> offering names
 	offeringStatus  map[string]statusMap
 	unmapped        aws.UnmappedReport
@@ -136,21 +137,40 @@ func (m *merger) resolveName(name string) (id string, primary, ok bool) {
 	return "", false, false
 }
 
-func (m *merger) regions() ([]aws.CatalogRegion, []string) {
-	known := map[string]*aws.CatalogRegion{}
-	var out []aws.CatalogRegion
+func (m *merger) partitions() []aws.Partition {
+	out := make([]aws.Partition, 0, len(m.in.Partitions))
+	for _, p := range m.in.Partitions {
+		out = append(out, aws.Partition{
+			ID: p.ID, RegionRegex: p.RegionRegex, DNSSuffix: p.DNSSuffix,
+			DualStackDNSSuffix: p.DualStackDNSSuffix, ImplicitGlobalRegion: p.ImplicitGlobalRegion,
+		})
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].ID < out[j].ID })
+	return out
+}
+
+func (m *merger) regions() ([]aws.Region, []string) {
+	// botocore endpoint keys per region.
+	endpoints := map[string][]string{}
+	for _, p := range m.in.Endpoints {
+		for _, r := range p.Regions {
+			endpoints[p.PartitionID+"/"+r.RegionName] = r.Services
+		}
+	}
+
+	byID := map[string]int{}
+	var out []aws.Region
 	for _, p := range m.in.Partitions {
 		for _, r := range p.Regions {
-			out = append(out, aws.CatalogRegion{
+			byID[r.RegionId] = len(out)
+			out = append(out, aws.Region{
 				ID:        r.RegionId,
 				Name:      r.RegionName,
 				Partition: p.ID,
 				Global:    strings.HasSuffix(r.RegionId, "-global"),
+				Endpoints: sortedStrings(endpoints[p.ID+"/"+r.RegionId]),
 			})
 		}
-	}
-	for i := range out {
-		known[out[i].ID] = &out[i]
 	}
 
 	var added []string
@@ -161,17 +181,17 @@ func (m *merger) regions() ([]aws.CatalogRegion, []string) {
 			Features:       r.Feature,
 			Operations:     r.Operation,
 		}
-		if existing, ok := known[r.RegionName]; ok {
-			existing.Capabilities = caps
-			if existing.Name == "" {
-				existing.Name = r.LongName
+		if i, ok := byID[r.RegionName]; ok {
+			out[i].Capabilities = caps
+			if out[i].Name == "" {
+				out[i].Name = r.LongName
 			}
 			continue
 		}
 		// A region botocore has not shipped yet: an early signal worth keeping.
-		out = append(out, aws.CatalogRegion{ID: r.RegionName, Name: r.LongName, Partition: r.Partition, Capabilities: caps})
+		byID[r.RegionName] = len(out)
+		out = append(out, aws.Region{ID: r.RegionName, Name: r.LongName, Partition: r.Partition, Unreleased: true, Capabilities: caps})
 		added = append(added, r.RegionName)
-		known[r.RegionName] = &out[len(out)-1]
 	}
 	sort.Slice(out, func(i, j int) bool {
 		if out[i].Partition != out[j].Partition {
@@ -232,32 +252,34 @@ func (m *merger) offerings() {
 	m.unmapped.Offerings = sortedKeys(unmapped)
 }
 
-func (m *merger) services() []aws.CatalogService {
+func (m *merger) services(ops map[string]serviceOperations) []aws.Service {
 	ids := make([]string, 0, len(m.in.Services))
 	for id := range m.in.Services {
 		ids = append(ids, id)
 	}
 	sort.Strings(ids)
 
-	out := make([]aws.CatalogService, 0, len(ids))
+	out := make([]aws.Service, 0, len(ids))
 	for _, id := range ids {
 		s := m.in.Services[id]
-		svc := aws.CatalogService{
-			ID:               id,
-			Name:             s.ServiceFullName,
-			EndpointPrefix:   s.EndpointPrefix,
-			APIVersion:       s.APIVersion,
-			GlobalEndpoint:   s.GlobalEndpoint,
-			SignatureVersion: s.SignatureVersion,
-			Protocol:         s.Protocol,
-			JSONVersion:      s.JSONVersion,
-			TargetPrefix:     s.TargetPrefix,
-			Offerings:        sortedStrings(m.offeringService[id]),
+		svc := aws.Service{
+			ID:                   id,
+			Name:                 s.ServiceFullName,
+			EndpointPrefix:       s.EndpointPrefix,
+			APIVersion:           s.APIVersion,
+			GlobalEndpoint:       s.GlobalEndpoint,
+			SignatureVersion:     s.SignatureVersion,
+			Protocol:             s.Protocol,
+			JSONVersion:          s.JSONVersion,
+			TargetPrefix:         s.TargetPrefix,
+			Offerings:            sortedStrings(m.offeringService[id]),
+			Operations:           ops[id].SDK,
+			UnreleasedOperations: ops[id].Unreleased,
 		}
 
 		status, conflicts := combineAvailability(m.offeringStatus[id], m.endpointRegion[id])
 		svc.Conflicts = conflicts
-		svc.Set = m.sets.id(status)
+		svc.Availability = m.sets.id(status)
 		out = append(out, svc)
 	}
 	return out
@@ -285,7 +307,8 @@ func combineAvailability(cap statusMap, endpoints map[string]bool) (aws.RegionSt
 	return merged.toStatus(), conflicts
 }
 
-func (m *merger) operations() aws.CatalogOperations {
+// operations returns, per service id, its operations with their availability keys.
+func (m *merger) operations() map[string]serviceOperations {
 	// Builder Center service ids are botocore ServiceIds, up to punctuation.
 	capStatus := map[string]map[string]statusMap{}
 	svcOfItem := map[string]string{}
@@ -324,24 +347,46 @@ func (m *merger) operations() aws.CatalogOperations {
 	}
 	sort.Strings(ids)
 
-	out := aws.CatalogOperations{}
+	out := map[string]serviceOperations{}
 	for _, id := range ids {
-		names := map[string]bool{}
+		var ops serviceOperations
+		sdk := map[string]bool{}
 		for _, op := range m.in.Services[id].Operations {
-			names[op] = true
+			sdk[op] = true
 		}
-		for op := range capStatus[id] {
-			names[op] = true
-		}
-		for _, op := range sortedKeys(names) {
-			entry := aws.CatalogOperation{Name: op}
+		key := func(op string) string {
 			if st, ok := capStatus[id][op]; ok {
-				entry.Set = m.sets.id(st.toStatus())
+				return m.sets.id(st.toStatus())
 			}
-			out[id] = append(out[id], entry)
+			return ""
 		}
+		for op := range sdk {
+			if ops.SDK == nil {
+				ops.SDK = map[string]string{}
+			}
+			ops.SDK[op] = key(op)
+		}
+		// Operations only the Builder Center lists: early signal, kept apart so
+		// the SDK list stays what botocore publishes.
+		for op := range capStatus[id] {
+			if !sdk[op] {
+				if ops.Unreleased == nil {
+					ops.Unreleased = map[string]string{}
+				}
+				ops.Unreleased[op] = key(op)
+			}
+		}
+		out[id] = ops
 	}
 	return out
+}
+
+// serviceOperations are one service's operations with their availability keys.
+type serviceOperations struct {
+	// SDK operations are in botocore.
+	SDK map[string]string
+	// Unreleased operations are only in the Builder Center so far.
+	Unreleased map[string]string
 }
 
 func (m *merger) resolveSDK(name string) (string, bool) {
@@ -353,7 +398,7 @@ func (m *merger) resolveSDK(name string) (string, bool) {
 	return id, ok
 }
 
-func (m *merger) cloudFormation() []aws.CatalogNode {
+func (m *merger) cloudFormation() []aws.Node {
 	items := m.in.Capabilities.CloudFormation
 	children := map[string][]capabilities.Item{}
 	var roots []capabilities.Item
@@ -367,7 +412,7 @@ func (m *merger) cloudFormation() []aws.CatalogNode {
 	sort.Slice(roots, func(i, j int) bool { return roots[i].ID < roots[j].ID })
 
 	unmapped := map[string]bool{}
-	var out []aws.CatalogNode
+	var out []aws.Node
 	for _, root := range roots {
 		t := newTree(root, true)
 		t.absorb(root, children)

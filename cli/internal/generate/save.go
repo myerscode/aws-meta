@@ -12,11 +12,6 @@ func SaveArchiveFile(outputDir string, jsonData any, fileName string) error {
 	return SaveData(jsonData, filepath.Join(outputDir, "pkg", "data", "archive", fileName))
 }
 
-// SaveManifestFile writes a manifest data file beneath outputDir/pkg/data/manifests.
-func SaveManifestFile(outputDir string, jsonData any, fileName string) error {
-	return SaveData(jsonData, filepath.Join(outputDir, "pkg", "data", "manifests", fileName))
-}
-
 func SaveData(jsonData any, fileName string) error {
 	dir := filepath.Dir(fileName)
 	if err := os.MkdirAll(dir, 0755); err != nil {

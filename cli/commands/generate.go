@@ -60,14 +60,9 @@ var generateCmd = &cobra.Command{
 			util.LogInfo(fmt.Sprintf("Generating Region Service List for Tag: %s", tag.Name))
 			endpoints := botocore.GenerateRegionServicesList(tag, files)
 
-			if skipCapabilities {
-				util.LogInfo("Skipping the capabilities catalog")
-				continue
-			}
-
-			util.LogInfo("Generating the merged catalog from botocore and the Builder Center capabilities")
-			catalog := generate.Catalog{OutputDir: outputDir, Client: capabilities.NewClient()}
-			if err := catalog.Generate(context.Background(), tag.Name, partitions, services, endpoints); err != nil {
+			util.LogInfo("Upserting the dataset from botocore and the Builder Center capabilities")
+			dataset := generate.Dataset{OutputDir: outputDir, Client: capabilities.NewClient(), SkipCapabilities: skipCapabilities}
+			if err := dataset.Generate(context.Background(), tag.Name, partitions, services, endpoints); err != nil {
 				util.PrintErrorAndExit(err)
 			}
 		}
@@ -77,5 +72,5 @@ var generateCmd = &cobra.Command{
 func init() {
 	rootCmd.AddCommand(generateCmd)
 	generateCmd.Flags().StringP("output", "o", ".", "directory the generated pkg/data files are written beneath (the repository root)")
-	generateCmd.Flags().Bool("skip-capabilities", false, "skip the Builder Center crawl and leave the merged catalog as it is")
+	generateCmd.Flags().Bool("skip-capabilities", false, "skip the Builder Center crawl: botocore data is still upserted and the Builder Center data already on disk is kept")
 }

@@ -7,40 +7,37 @@ import (
 	"testing/fstest"
 
 	"github.com/myerscode/aws-meta/internal/aws"
-	"github.com/myerscode/aws-meta/internal/catalogdata"
 	"github.com/myerscode/aws-meta/pkg/data"
 )
 
 // fixture is a tiny catalog: Gerald has availability and a conflict, Rupert
-// has no region data, and every Set key points into the sets table.
+// has no region data, and every availability key points into the availability table.
 var fixture = fstest.MapFS{
-	"manifests/catalog.sets.json": {Data: []byte(`{
+	"manifests/availability.json": {Data: []byte(`{
 		"aa": {"available": ["eu-west-2"], "planned": ["eu-west-3"]},
 		"bb": {"notAvailable": ["eu-west-2"]}
 	}`)},
-	"manifests/catalog.regions.json": {Data: []byte(`[
+	"manifests/regions.json": {Data: []byte(`[
 		{"id": "aws-global", "name": "aws global region", "partition": "aws", "global": true},
-		{"id": "eu-west-2", "name": "Europe (London)", "partition": "aws"},
+		{"id": "eu-west-2", "name": "Europe (London)", "partition": "aws", "endpoints": ["gerald"]},
 		{"id": "eu-west-3", "name": "Europe (Paris)", "partition": "aws"},
 		{"id": "cn-north-1", "name": "China (Beijing)", "partition": "aws-cn"}
 	]`)},
-	"manifests/catalog.services.json": {Data: []byte(`[
-		{"id": "Gerald", "name": "AWS Gerald", "endpointPrefix": "gerald", "apiVersion": "2026-01-01", "set": "aa", "conflicts": ["eu-west-3"], "offerings": ["Gerald Cloud"]},
+	"manifests/services.json": {Data: []byte(`[
+		{"id": "Gerald", "name": "AWS Gerald", "endpointPrefix": "gerald", "apiVersion": "2026-01-01", "availability": "aa", "conflicts": ["eu-west-3"], "offerings": ["Gerald Cloud"],
+		 "operations": {"ListArthur": "", "SendRupert": "aa"}},
 		{"id": "Rupert", "name": "Amazon Rupert", "endpointPrefix": "rupert", "apiVersion": "2026-01-01"}
 	]`)},
-	"manifests/catalog.operations.json": {Data: []byte(`{
-		"Gerald": [["ListArthur", ""], ["SendRupert", "aa"]]
-	}`)},
-	"manifests/catalog.offerings.json": {Data: []byte(`[
-		{"name": "Gerald Cloud", "kind": "SERVICE", "service": "Gerald", "set": "aa",
-		 "children": [{"name": "Dead Letters", "set": "bb"}]}
+	"manifests/offerings.json": {Data: []byte(`[
+		{"name": "Gerald Cloud", "kind": "SERVICE", "service": "Gerald", "availability": "aa",
+		 "children": [{"name": "Dead Letters", "availability": "bb"}]}
 	]`)},
-	"manifests/catalog.cloudformation.json": {Data: []byte(`[
-		{"name": "AWS::Gerald", "kind": "Service", "service": "Gerald", "set": "aa", "children": [
-			{"name": "AWS::Gerald::Queue", "kind": "type", "set": "aa", "children": [
-				{"name": "AWS::Gerald::Queue::Mode::FIFO", "kind": "config", "set": "bb"}]}]}
+	"manifests/cloudformation.json": {Data: []byte(`[
+		{"name": "AWS::Gerald", "kind": "Service", "service": "Gerald", "availability": "aa", "children": [
+			{"name": "AWS::Gerald::Queue", "kind": "type", "availability": "aa", "children": [
+				{"name": "AWS::Gerald::Queue::Mode::FIFO", "kind": "config", "availability": "bb"}]}]}
 	]`)},
-	"manifests/catalog.meta.json": {Data: []byte(`{
+	"manifests/meta.json": {Data: []byte(`{
 		"dataHash": "abc", "generatedAt": "2026-12-01T10:00:00Z", "botocoreVersion": "1.2.3",
 		"counts": {}, "unmapped": {}
 	}`)},
@@ -50,7 +47,7 @@ var fixture = fstest.MapFS{
 func useFixture(t *testing.T, fx fstest.MapFS) {
 	t.Helper()
 	saved := current
-	current = &store{reader: catalogdata.Reader{FS: fx}}
+	current = &store{reader: data.Reader{FS: fx}}
 	t.Cleanup(func() { current = saved })
 }
 
@@ -181,11 +178,11 @@ func TestDanglingStatusKeyIsAnError(t *testing.T) {
 	for k, v := range fixture {
 		broken[k] = v
 	}
-	broken["manifests/catalog.sets.json"] = &fstest.MapFile{Data: []byte(`{"bb": {}}`)}
+	broken["manifests/availability.json"] = &fstest.MapFile{Data: []byte(`{"bb": {}}`)}
 	useFixture(t, broken)
 
 	if _, err := Service("Gerald"); err == nil {
-		t.Fatal("a Set key missing from the sets table must not be silently ignored")
+		t.Fatal("an availability key missing from the table must not be silently ignored")
 	}
 }
 

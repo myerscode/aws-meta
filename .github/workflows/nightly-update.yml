@@ -64,7 +64,7 @@ jobs:
           - Updated partition data
           - Updated region data
           - Updated service data
-          - Updated merged catalog (botocore and AWS Builder Center capabilities)
+          - Upserted the dataset (botocore and AWS Builder Center capabilities)
           
           Generated on: $current_date
           EOF
