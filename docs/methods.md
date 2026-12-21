@@ -35,6 +35,18 @@ Functions for working with AWS services and regions:
 - `ServiceOperationsByServiceName()` - Get operations by service name
 - `ServiceOperations()` - Alias for ServiceOperationsByServiceId
 
+### [Catalog Package](catalog.md)
+**Import:** `github.com/myerscode/aws-meta/pkg/catalog`
+
+The merged view of botocore and the AWS Builder Center capabilities, with each region, service, operation and CloudFormation resource once and its availability (available, planned, planning, not available):
+- `Regions()` / `Region()` - Regions of every partition
+- `Services()` / `Service()` - Services with SDK metadata
+- `ServiceAvailability()` - Where a service is available or coming
+- `ServicesInRegion()` - Services grouped by status in a region
+- `Operations()` - Operations with per-region availability
+- `Offerings()`, `CloudFormation()`, `CloudFormationResource()` - Products, features and CloudFormation availability
+- `DataVersion()` / `GeneratedAt()` - Provenance
+
 ## Quick Start Examples
 
 ### Working with Partitions

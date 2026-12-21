@@ -1,0 +1,67 @@
+{
+ "dataHash": "fcc8e0ed7e70aa20314f84bfe249996cc51685308da871591446d8b77a990be1",
+ "generatedAt": "2026-12-20T17:51:42Z",
+ "botocoreVersion": "1.45.5",
+ "counts": {
+  "cloudformation": 5626,
+  "offerings": 203,
+  "operations": 20934,
+  "regions": 55,
+  "services": 458
+ },
+ "unmapped": {
+  "sdkServices": [
+   "IoT Events",
+   "IoT Events Data",
+   "Panorama",
+   "SimSpaceWeaver",
+   "finspace",
+   "tnb"
+  ],
+  "offerings": [
+   "AD Connector",
+   "AWS Cloud WAN",
+   "AWS CloudShell",
+   "AWS Emulator",
+   "AWS Managed Services (AMS)",
+   "AWS Quick",
+   "Amazon Application Recovery Controller",
+   "Amazon Bedrock AgentCore Registry",
+   "Amazon Q Developer",
+   "Amazon SageMaker Ground Truth",
+   "Kiro",
+   "Oracle Database@AWS",
+   "Web Answer on Amazon Bedrock AgentCore"
+  ],
+  "cloudFormation": [
+   "AMZN::SDC",
+   "AWS::AWSExternalAnthropic",
+   "AWS::AppTest",
+   "AWS::BedrockMantle",
+   "AWS::CDK",
+   "AWS::ElasticLoadBalancingProxy",
+   "AWS::Evidently",
+   "AWS::FinSpace",
+   "AWS::GammaDilithium",
+   "AWS::HealthAgent",
+   "AWS::IoTAnalytics",
+   "AWS::IoTEvents",
+   "AWS::LookoutVision",
+   "AWS::NimbleStudio",
+   "AWS::OpsWorks",
+   "AWS::Panorama",
+   "AWS::PartnerCentral",
+   "AWS::QLDB",
+   "AWS::RoboMaker",
+   "AWS::Route53RecoveryControl",
+   "AWS::S30bjectLambda",
+   "AWS::SDB",
+   "AWS::SimSpaceWeaver",
+   "AWS::SystemsManagerSAP",
+   "Alexa::ASK"
+  ],
+  "endpoints": [
+   "mobileanalytics"
+  ]
+ }
+}

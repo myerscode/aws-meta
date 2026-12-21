@@ -1,0 +1,58 @@
+[
+ {
+  "id": "aws",
+  "regionRegex": "^(us|eu|ap|sa|ca|me|af|il|mx)\\-\\w+\\-\\d+$",
+  "dnsSuffix": "amazonaws.com",
+  "dualStackDnsSuffix": "api.aws",
+  "implicitGlobalRegion": "us-east-1"
+ },
+ {
+  "id": "aws-cn",
+  "regionRegex": "^cn\\-\\w+\\-\\d+$",
+  "dnsSuffix": "amazonaws.com.cn",
+  "dualStackDnsSuffix": "api.amazonwebservices.com.cn",
+  "implicitGlobalRegion": "cn-northwest-1"
+ },
+ {
+  "id": "aws-eusc",
+  "regionRegex": "^eusc\\-(de)\\-\\w+\\-\\d+$",
+  "dnsSuffix": "amazonaws.eu",
+  "dualStackDnsSuffix": "api.amazonwebservices.eu",
+  "implicitGlobalRegion": "eusc-de-east-1"
+ },
+ {
+  "id": "aws-iso",
+  "regionRegex": "^us\\-iso\\-\\w+\\-\\d+$",
+  "dnsSuffix": "c2s.ic.gov",
+  "dualStackDnsSuffix": "api.aws.ic.gov",
+  "implicitGlobalRegion": "us-iso-east-1"
+ },
+ {
+  "id": "aws-iso-b",
+  "regionRegex": "^us\\-isob\\-\\w+\\-\\d+$",
+  "dnsSuffix": "sc2s.sgov.gov",
+  "dualStackDnsSuffix": "api.aws.scloud",
+  "implicitGlobalRegion": "us-isob-east-1"
+ },
+ {
+  "id": "aws-iso-e",
+  "regionRegex": "^eu\\-isoe\\-\\w+\\-\\d+$",
+  "dnsSuffix": "cloud.adc-e.uk",
+  "dualStackDnsSuffix": "api.cloud-aws.adc-e.uk",
+  "implicitGlobalRegion": "eu-isoe-west-1"
+ },
+ {
+  "id": "aws-iso-f",
+  "regionRegex": "^us\\-isof\\-\\w+\\-\\d+$",
+  "dnsSuffix": "csp.hci.ic.gov",
+  "dualStackDnsSuffix": "api.aws.hci.ic.gov",
+  "implicitGlobalRegion": "us-isof-south-1"
+ },
+ {
+  "id": "aws-us-gov",
+  "regionRegex": "^us\\-gov\\-\\w+\\-\\d+$",
+  "dnsSuffix": "amazonaws.com",
+  "dualStackDnsSuffix": "api.aws",
+  "implicitGlobalRegion": "us-gov-west-1"
+ }
+]

@@ -21,10 +21,14 @@ go run examples/service-operations/main.go
 
 # Show services available in specific regions
 go run examples/services-in-region/main.go
+
+# Look up a service in the merged catalog
+go run examples/catalog/main.go
 ```
 
 ## Examples Overview
 
+- **catalog**: Looks up one service in the merged catalog, with its availability and roadmap
 - **list-all**: Basic usage showing how to get all service names, region names, and partition names
 - **list-partitions**: Detailed information about AWS partitions including regions and DNS suffixes
 - **partition-types**: Demonstrates categorization of partitions into commercial, sovereign, and isolated types

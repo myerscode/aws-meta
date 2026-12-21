@@ -145,11 +145,6 @@ func (bc Botocore) GeneratePartitionList(tag github.RepoTag, files github.Tarbal
 		util.PrintErrorAndExit(err)
 	}
 
-	err = SaveManifestFile(bc.OutputDir, partitionSchemas, "botocore.partitions.json")
-	if err != nil {
-		util.PrintErrorAndExit(err)
-	}
-
 	err = SaveArchiveFile(bc.OutputDir, partitionSchemas, fmt.Sprintf("botocore.partitions.%s.json", tag.Name))
 	if err != nil {
 		util.PrintErrorAndExit(err)
@@ -217,12 +212,7 @@ func (bc Botocore) GenerateServiceList(tag github.RepoTag, files github.TarballF
 		serviceSchemas[serviceSchema.ServiceId] = serviceSchema
 	}
 
-	err := SaveManifestFile(bc.OutputDir, serviceSchemas, "botocore.services.json")
-	if err != nil {
-		util.PrintErrorAndExit(err)
-	}
-
-	err = SaveArchiveFile(bc.OutputDir, serviceSchemas, fmt.Sprintf("botocore.services.%s.json", tag.Name))
+	err := SaveArchiveFile(bc.OutputDir, serviceSchemas, fmt.Sprintf("botocore.services.%s.json", tag.Name))
 	if err != nil {
 		util.PrintErrorAndExit(err)
 	}
@@ -292,12 +282,7 @@ func (bc Botocore) GenerateRegionServicesList(tag github.RepoTag, files github.T
 
 	sortRegionSchemas(summaries)
 
-	err := SaveManifestFile(bc.OutputDir, summaries, "botocore.regions.json")
-	if err != nil {
-		util.PrintErrorAndExit(err)
-	}
-
-	err = SaveArchiveFile(bc.OutputDir, summaries, fmt.Sprintf("botocore.regions.%s.json", tag.Name))
+	err := SaveArchiveFile(bc.OutputDir, summaries, fmt.Sprintf("botocore.regions.%s.json", tag.Name))
 	if err != nil {
 		util.PrintErrorAndExit(err)
 	}

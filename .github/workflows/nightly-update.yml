@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '0 0 * * *'
   workflow_dispatch:
+    inputs:
+      skip_capabilities:
+        description: 'Skip the AWS Builder Center crawl and update botocore data only'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -31,7 +36,7 @@ jobs:
           go-version-file: 'go.mod'
 
       - name: Run generate command
-        run: go run . generate --output ..
+        run: go run . generate --output .. ${{ inputs.skip_capabilities && '--skip-capabilities' || '' }}
         working-directory: cli
         env:
           AWSMETA_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -59,6 +64,7 @@ jobs:
           - Updated partition data
           - Updated region data
           - Updated service data
+          - Upserted the dataset (botocore and AWS Builder Center capabilities)
           
           Generated on: $current_date
           EOF
