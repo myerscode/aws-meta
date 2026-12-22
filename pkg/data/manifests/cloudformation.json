@@ -747,12 +747,12 @@
    {
     "name": "AWS::AppConfig::ExperimentDefinition",
     "kind": "type",
-    "availability": "03345fc2"
+    "availability": "2be2fadc"
    },
    {
     "name": "AWS::AppConfig::ExperimentRun",
     "kind": "type",
-    "availability": "03345fc2"
+    "availability": "2be2fadc"
    },
    {
     "name": "AWS::AppConfig::Extension",
@@ -2539,7 +2539,7 @@
    {
     "name": "AWS::Bedrock::FoundationModel",
     "kind": "type",
-    "availability": "a35114a2"
+    "availability": "59b331f0"
    },
    {
     "name": "AWS::Bedrock::Guardrail",
@@ -2681,12 +2681,12 @@
    {
     "name": "AWS::BedrockAgentCore::GatewayRateLimit",
     "kind": "type",
-    "availability": "9094880a"
+    "availability": "a77f61a5"
    },
    {
     "name": "AWS::BedrockAgentCore::GatewayRule",
     "kind": "type",
-    "availability": "9094880a"
+    "availability": "a77f61a5"
    },
    {
     "name": "AWS::BedrockAgentCore::GatewayTarget",
@@ -2876,7 +2876,7 @@
    {
     "name": "AWS::CDK::Metadata",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "44b52d5e"
    }
   ]
  },
@@ -3110,7 +3110,7 @@
    {
     "name": "AWS::Chime::VoiceConnector",
     "kind": "type",
-    "availability": "e844f458"
+    "availability": "8b816680"
    }
   ]
  },
@@ -3270,12 +3270,12 @@
    {
     "name": "AWS::CloudFormation::GeneratedTemplate",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    },
    {
     "name": "AWS::CloudFormation::GuardHook",
     "kind": "type",
-    "availability": "bb5b0501"
+    "availability": "727e16d0"
    },
    {
     "name": "AWS::CloudFormation::HookDefaultVersion",
@@ -3295,7 +3295,7 @@
    {
     "name": "AWS::CloudFormation::LambdaHook",
     "kind": "type",
-    "availability": "bb5b0501"
+    "availability": "727e16d0"
    },
    {
     "name": "AWS::CloudFormation::Macro",
@@ -3330,7 +3330,7 @@
    {
     "name": "AWS::CloudFormation::ResourceScan",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    },
    {
     "name": "AWS::CloudFormation::ResourceVersion",
@@ -3694,12 +3694,12 @@
    {
     "name": "AWS::CodeBuild::Build",
     "kind": "type",
-    "availability": "d19e881e"
+    "availability": "994b6bca"
    },
    {
     "name": "AWS::CodeBuild::BuildBatch",
     "kind": "type",
-    "availability": "d19e881e"
+    "availability": "994b6bca"
    },
    {
     "name": "AWS::CodeBuild::Fleet",
@@ -3714,7 +3714,7 @@
    {
     "name": "AWS::CodeBuild::Report",
     "kind": "type",
-    "availability": "d19e881e"
+    "availability": "994b6bca"
    },
    {
     "name": "AWS::CodeBuild::ReportGroup",
@@ -3724,7 +3724,7 @@
    {
     "name": "AWS::CodeBuild::Sandbox",
     "kind": "type",
-    "availability": "d19e881e"
+    "availability": "994b6bca"
    },
    {
     "name": "AWS::CodeBuild::SourceCredential",
@@ -3826,7 +3826,7 @@
    {
     "name": "AWS::CodePipeline::Webhook",
     "kind": "type",
-    "availability": "97b7e6ab"
+    "availability": "68934f41"
    }
   ]
  },
@@ -4023,7 +4023,7 @@
    {
     "name": "AWS::Comprehend::DominantLanguageDetectionJob",
     "kind": "type",
-    "availability": "52171261"
+    "availability": "a46c941b"
    },
    {
     "name": "AWS::Comprehend::EntitiesDetectionJob",
@@ -4033,7 +4033,7 @@
    {
     "name": "AWS::Comprehend::EntityRecognizer",
     "kind": "type",
-    "availability": "52171261"
+    "availability": "a46c941b"
    },
    {
     "name": "AWS::Comprehend::EntityRecognizerEndpoint",
@@ -4053,7 +4053,7 @@
    {
     "name": "AWS::Comprehend::PiiEntitiesDetectionJob",
     "kind": "type",
-    "availability": "52171261"
+    "availability": "a46c941b"
    },
    {
     "name": "AWS::Comprehend::SentimentDetectionJob",
@@ -4063,7 +4063,7 @@
    {
     "name": "AWS::Comprehend::TargetedSentimentDetectionJob",
     "kind": "type",
-    "availability": "52171261"
+    "availability": "a46c941b"
    }
   ]
  },
@@ -4486,7 +4486,7 @@
    {
     "name": "AWS::CustomerProfiles::IntentDefinition",
     "kind": "type",
-    "availability": "48e83cd7"
+    "availability": "ffb3f247"
    },
    {
     "name": "AWS::CustomerProfiles::ObjectType",
@@ -4779,7 +4779,7 @@
    {
     "name": "AWS::DataSync::LocationEFS",
     "kind": "type",
-    "availability": "990d6ec1"
+    "availability": "45eaba63"
    },
    {
     "name": "AWS::DataSync::LocationFSxLustre",
@@ -5345,7 +5345,7 @@
    {
     "name": "AWS::DynamoDB::Export",
     "kind": "type",
-    "availability": "dd22b6f4"
+    "availability": "2be2fadc"
    },
    {
     "name": "AWS::DynamoDB::GlobalTable",
@@ -5355,7 +5355,7 @@
    {
     "name": "AWS::DynamoDB::Stream",
     "kind": "type",
-    "availability": "dd22b6f4"
+    "availability": "2be2fadc"
    },
    {
     "name": "AWS::DynamoDB::Table",
@@ -5452,7 +5452,7 @@
    {
     "name": "AWS::EC2::EnclaveCertificateIamRoleAssociation",
     "kind": "type",
-    "availability": "bbb958a3"
+    "availability": "3ce22d71"
    },
    {
     "name": "AWS::EC2::ExportImageTask",
@@ -5577,7 +5577,7 @@
    {
     "name": "AWS::EC2::Instance",
     "kind": "type",
-    "availability": "990d6ec1",
+    "availability": "45eaba63",
     "children": [
      {
       "name": "AWS::EC2::Instance::InstanceType",
@@ -7137,112 +7137,112 @@
        {
         "name": "AWS::EC2::Instance::InstanceType::c9g.12xlarge",
         "kind": "config",
-        "availability": "9af31159"
+        "availability": "750fdd5a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9g.16xlarge",
         "kind": "config",
-        "availability": "9af31159"
+        "availability": "750fdd5a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9g.24xlarge",
         "kind": "config",
-        "availability": "9af31159"
+        "availability": "750fdd5a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9g.2xlarge",
         "kind": "config",
-        "availability": "9af31159"
+        "availability": "750fdd5a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9g.48xlarge",
         "kind": "config",
-        "availability": "9af31159"
+        "availability": "750fdd5a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9g.4xlarge",
         "kind": "config",
-        "availability": "9af31159"
+        "availability": "750fdd5a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9g.8xlarge",
         "kind": "config",
-        "availability": "9af31159"
+        "availability": "750fdd5a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9g.large",
         "kind": "config",
-        "availability": "9af31159"
+        "availability": "750fdd5a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9g.medium",
         "kind": "config",
-        "availability": "9af31159"
+        "availability": "750fdd5a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9g.metal-48xl",
         "kind": "config",
-        "availability": "9af31159"
+        "availability": "750fdd5a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9g.xlarge",
         "kind": "config",
-        "availability": "9af31159"
+        "availability": "750fdd5a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9gd.12xlarge",
         "kind": "config",
-        "availability": "4755e274"
+        "availability": "291e7d1d"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9gd.16xlarge",
         "kind": "config",
-        "availability": "4755e274"
+        "availability": "291e7d1d"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9gd.24xlarge",
         "kind": "config",
-        "availability": "4755e274"
+        "availability": "291e7d1d"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9gd.2xlarge",
         "kind": "config",
-        "availability": "4755e274"
+        "availability": "291e7d1d"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9gd.48xlarge",
         "kind": "config",
-        "availability": "4755e274"
+        "availability": "291e7d1d"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9gd.4xlarge",
         "kind": "config",
-        "availability": "4755e274"
+        "availability": "291e7d1d"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9gd.8xlarge",
         "kind": "config",
-        "availability": "4755e274"
+        "availability": "291e7d1d"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9gd.large",
         "kind": "config",
-        "availability": "4755e274"
+        "availability": "291e7d1d"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9gd.medium",
         "kind": "config",
-        "availability": "4755e274"
+        "availability": "291e7d1d"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9gd.metal-48xl",
         "kind": "config",
-        "availability": "4755e274"
+        "availability": "291e7d1d"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::c9gd.xlarge",
         "kind": "config",
-        "availability": "4755e274"
+        "availability": "291e7d1d"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::d2.2xlarge",
@@ -7572,37 +7572,37 @@
        {
         "name": "AWS::EC2::Instance::InstanceType::g7.12xlarge",
         "kind": "config",
-        "availability": "8d6832fa"
+        "availability": "4c430aff"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::g7.24xlarge",
         "kind": "config",
-        "availability": "8d6832fa"
+        "availability": "4c430aff"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::g7.2xlarge",
         "kind": "config",
-        "availability": "8d6832fa"
+        "availability": "4c430aff"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::g7.48xlarge",
         "kind": "config",
-        "availability": "8d6832fa"
+        "availability": "4c430aff"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::g7.4xlarge",
         "kind": "config",
-        "availability": "8d6832fa"
+        "availability": "4c430aff"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::g7.8xlarge",
         "kind": "config",
-        "availability": "8d6832fa"
+        "availability": "4c430aff"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::g7.metal",
         "kind": "config",
-        "availability": "6e8c6707"
+        "availability": "767d5075"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::g7e.12xlarge",
@@ -9042,62 +9042,62 @@
        {
         "name": "AWS::EC2::Instance::InstanceType::m7a.12xlarge",
         "kind": "config",
-        "availability": "24a93eea"
+        "availability": "68b801a9"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m7a.16xlarge",
         "kind": "config",
-        "availability": "24a93eea"
+        "availability": "68b801a9"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m7a.24xlarge",
         "kind": "config",
-        "availability": "24a93eea"
+        "availability": "68b801a9"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m7a.2xlarge",
         "kind": "config",
-        "availability": "24a93eea"
+        "availability": "68b801a9"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m7a.32xlarge",
         "kind": "config",
-        "availability": "24a93eea"
+        "availability": "68b801a9"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m7a.48xlarge",
         "kind": "config",
-        "availability": "24a93eea"
+        "availability": "68b801a9"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m7a.4xlarge",
         "kind": "config",
-        "availability": "24a93eea"
+        "availability": "68b801a9"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m7a.8xlarge",
         "kind": "config",
-        "availability": "24a93eea"
+        "availability": "68b801a9"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m7a.large",
         "kind": "config",
-        "availability": "24a93eea"
+        "availability": "68b801a9"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m7a.medium",
         "kind": "config",
-        "availability": "24a93eea"
+        "availability": "68b801a9"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m7a.metal-48xl",
         "kind": "config",
-        "availability": "24a93eea"
+        "availability": "68b801a9"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m7a.xlarge",
         "kind": "config",
-        "availability": "24a93eea"
+        "availability": "68b801a9"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m7g.12xlarge",
@@ -9292,62 +9292,62 @@
        {
         "name": "AWS::EC2::Instance::InstanceType::m8a.12xlarge",
         "kind": "config",
-        "availability": "547ee6cd"
+        "availability": "f43e4376"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m8a.16xlarge",
         "kind": "config",
-        "availability": "547ee6cd"
+        "availability": "f43e4376"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m8a.24xlarge",
         "kind": "config",
-        "availability": "547ee6cd"
+        "availability": "f43e4376"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m8a.2xlarge",
         "kind": "config",
-        "availability": "547ee6cd"
+        "availability": "f43e4376"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m8a.48xlarge",
         "kind": "config",
-        "availability": "547ee6cd"
+        "availability": "f43e4376"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m8a.4xlarge",
         "kind": "config",
-        "availability": "547ee6cd"
+        "availability": "f43e4376"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m8a.8xlarge",
         "kind": "config",
-        "availability": "547ee6cd"
+        "availability": "f43e4376"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m8a.large",
         "kind": "config",
-        "availability": "547ee6cd"
+        "availability": "f43e4376"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m8a.medium",
         "kind": "config",
-        "availability": "547ee6cd"
+        "availability": "f43e4376"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m8a.metal-24xl",
         "kind": "config",
-        "availability": "547ee6cd"
+        "availability": "f43e4376"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m8a.metal-48xl",
         "kind": "config",
-        "availability": "547ee6cd"
+        "availability": "f43e4376"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m8a.xlarge",
         "kind": "config",
-        "availability": "547ee6cd"
+        "availability": "f43e4376"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m8azn.12xlarge",
@@ -10092,112 +10092,112 @@
        {
         "name": "AWS::EC2::Instance::InstanceType::m9g.12xlarge",
         "kind": "config",
-        "availability": "60e2d127"
+        "availability": "20f2e72a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9g.16xlarge",
         "kind": "config",
-        "availability": "60e2d127"
+        "availability": "20f2e72a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9g.24xlarge",
         "kind": "config",
-        "availability": "60e2d127"
+        "availability": "20f2e72a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9g.2xlarge",
         "kind": "config",
-        "availability": "60e2d127"
+        "availability": "20f2e72a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9g.48xlarge",
         "kind": "config",
-        "availability": "60e2d127"
+        "availability": "20f2e72a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9g.4xlarge",
         "kind": "config",
-        "availability": "60e2d127"
+        "availability": "20f2e72a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9g.8xlarge",
         "kind": "config",
-        "availability": "60e2d127"
+        "availability": "20f2e72a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9g.large",
         "kind": "config",
-        "availability": "60e2d127"
+        "availability": "20f2e72a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9g.medium",
         "kind": "config",
-        "availability": "60e2d127"
+        "availability": "20f2e72a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9g.metal-48xl",
         "kind": "config",
-        "availability": "60e2d127"
+        "availability": "20f2e72a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9g.xlarge",
         "kind": "config",
-        "availability": "60e2d127"
+        "availability": "20f2e72a"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9gd.12xlarge",
         "kind": "config",
-        "availability": "ff0d5697"
+        "availability": "2c0b0650"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9gd.16xlarge",
         "kind": "config",
-        "availability": "ff0d5697"
+        "availability": "2c0b0650"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9gd.24xlarge",
         "kind": "config",
-        "availability": "ff0d5697"
+        "availability": "2c0b0650"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9gd.2xlarge",
         "kind": "config",
-        "availability": "ff0d5697"
+        "availability": "2c0b0650"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9gd.48xlarge",
         "kind": "config",
-        "availability": "ff0d5697"
+        "availability": "2c0b0650"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9gd.4xlarge",
         "kind": "config",
-        "availability": "ff0d5697"
+        "availability": "2c0b0650"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9gd.8xlarge",
         "kind": "config",
-        "availability": "ff0d5697"
+        "availability": "2c0b0650"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9gd.large",
         "kind": "config",
-        "availability": "ff0d5697"
+        "availability": "2c0b0650"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9gd.medium",
         "kind": "config",
-        "availability": "ff0d5697"
+        "availability": "2c0b0650"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9gd.metal-48xl",
         "kind": "config",
-        "availability": "ff0d5697"
+        "availability": "2c0b0650"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::m9gd.xlarge",
         "kind": "config",
-        "availability": "ff0d5697"
+        "availability": "2c0b0650"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::mac-m3ultra.metal",
@@ -10267,7 +10267,7 @@
        {
         "name": "AWS::EC2::Instance::InstanceType::p5.4xlarge",
         "kind": "config",
-        "availability": "3303411a"
+        "availability": "5cd37d19"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::p5e.48xlarge",
@@ -12352,7 +12352,7 @@
        {
         "name": "AWS::EC2::Instance::InstanceType::u7i-8tb.112xlarge",
         "kind": "config",
-        "availability": "67ad6eb2"
+        "availability": "17bdced9"
        },
        {
         "name": "AWS::EC2::Instance::InstanceType::u7in-16tb.224xlarge",
@@ -12926,12 +12926,12 @@
    {
     "name": "AWS::EC2::LocalGatewayVirtualInterface",
     "kind": "type",
-    "availability": "ffec0913"
+    "availability": "d884b131"
    },
    {
     "name": "AWS::EC2::LocalGatewayVirtualInterfaceGroup",
     "kind": "type",
-    "availability": "ffec0913"
+    "availability": "d884b131"
    },
    {
     "name": "AWS::EC2::MacModificationTask",
@@ -13081,7 +13081,7 @@
    {
     "name": "AWS::EC2::Snapshot",
     "kind": "type",
-    "availability": "d19e881e"
+    "availability": "994b6bca"
    },
    {
     "name": "AWS::EC2::SnapshotBlockPublicAccess",
@@ -13381,7 +13381,7 @@
    {
     "name": "AWS::EC2::VpnConnectionDeviceType",
     "kind": "type",
-    "availability": "dd22b6f4"
+    "availability": "2be2fadc"
    }
   ]
  },
@@ -13477,7 +13477,7 @@
    {
     "name": "AWS::ECS::ContainerInstance",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    },
    {
     "name": "AWS::ECS::Daemon",
@@ -13492,7 +13492,7 @@
    {
     "name": "AWS::ECS::DaemonRevision",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    },
    {
     "name": "AWS::ECS::DaemonTaskDefinition",
@@ -13537,7 +13537,7 @@
    {
     "name": "AWS::ECS::Task",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    },
    {
     "name": "AWS::ECS::TaskDefinition",
@@ -13732,12 +13732,12 @@
    {
     "name": "AWS::EMRServerless::JobRun",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    },
    {
     "name": "AWS::EMRServerless::Session",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    }
   ]
  },
@@ -13806,37 +13806,37 @@
        {
         "name": "AWS::ElastiCache::CacheCluster::CacheNodeType::cache.c8gn.12xlarge",
         "kind": "config",
-        "availability": "b63d2bc1"
+        "availability": "ca4dce6e"
        },
        {
         "name": "AWS::ElastiCache::CacheCluster::CacheNodeType::cache.c8gn.16xlarge",
         "kind": "config",
-        "availability": "b63d2bc1"
+        "availability": "ca4dce6e"
        },
        {
         "name": "AWS::ElastiCache::CacheCluster::CacheNodeType::cache.c8gn.2xlarge",
         "kind": "config",
-        "availability": "b63d2bc1"
+        "availability": "ca4dce6e"
        },
        {
         "name": "AWS::ElastiCache::CacheCluster::CacheNodeType::cache.c8gn.4xlarge",
         "kind": "config",
-        "availability": "b63d2bc1"
+        "availability": "ca4dce6e"
        },
        {
         "name": "AWS::ElastiCache::CacheCluster::CacheNodeType::cache.c8gn.8xlarge",
         "kind": "config",
-        "availability": "b63d2bc1"
+        "availability": "ca4dce6e"
        },
        {
         "name": "AWS::ElastiCache::CacheCluster::CacheNodeType::cache.c8gn.large",
         "kind": "config",
-        "availability": "b63d2bc1"
+        "availability": "ca4dce6e"
        },
        {
         "name": "AWS::ElastiCache::CacheCluster::CacheNodeType::cache.c8gn.xlarge",
         "kind": "config",
-        "availability": "b63d2bc1"
+        "availability": "ca4dce6e"
        },
        {
         "name": "AWS::ElastiCache::CacheCluster::CacheNodeType::cache.i8ge.48xlarge",
@@ -14434,6 +14434,11 @@
         "name": "AWS::ElastiCache::CacheCluster::EngineVersion::valkey-9.1",
         "kind": "config",
         "availability": "2be2fadc"
+       },
+       {
+        "name": "AWS::ElastiCache::CacheCluster::EngineVersion::valkey-9.2",
+        "kind": "config",
+        "availability": "2be2fadc"
        }
       ]
      }
@@ -14457,7 +14462,7 @@
    {
     "name": "AWS::ElastiCache::ReservedCacheNode",
     "kind": "type",
-    "availability": "84d9a653"
+    "availability": "be48ecb8"
    },
    {
     "name": "AWS::ElastiCache::SecurityGroup",
@@ -14477,12 +14482,12 @@
    {
     "name": "AWS::ElastiCache::ServerlessCacheSnapshot",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    },
    {
     "name": "AWS::ElastiCache::Snapshot",
     "kind": "type",
-    "availability": "d19e881e"
+    "availability": "994b6bca"
    },
    {
     "name": "AWS::ElastiCache::SubnetGroup",
@@ -14729,7 +14734,7 @@
    {
     "name": "AWS::Events::Replay",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    },
    {
     "name": "AWS::Events::Rule",
@@ -15242,7 +15247,7 @@
    {
     "name": "AWS::Glue::Session",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "f508d344"
    },
    {
     "name": "AWS::Glue::Table",
@@ -15252,7 +15257,7 @@
    {
     "name": "AWS::Glue::TableOptimizer",
     "kind": "type",
-    "availability": "87b746a1"
+    "availability": "7156d258"
    },
    {
     "name": "AWS::Glue::TableVersion",
@@ -15635,6 +15640,16 @@
     "name": "AWS::IAM::VirtualMFADevice",
     "kind": "type",
     "availability": "bbb958a3"
+   },
+   {
+    "name": "AWS::IAM::WorkloadIdentityProvider",
+    "kind": "type",
+    "availability": "0bad9913"
+   },
+   {
+    "name": "AWS::IAM::WorkloadIdentityTemplate",
+    "kind": "type",
+    "availability": "0bad9913"
    }
   ]
  },
@@ -15730,7 +15745,7 @@
    {
     "name": "AWS::IdentityStore::AllGroupMemberships",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    },
    {
     "name": "AWS::IdentityStore::Group",
@@ -16564,7 +16579,7 @@
    {
     "name": "AWS::Kinesis::Queue",
     "kind": "type",
-    "availability": "15f94813"
+    "availability": "80ed19b0"
    },
    {
     "name": "AWS::Kinesis::ResourcePolicy",
@@ -18091,7 +18106,7 @@
    {
     "name": "AWS::NetworkFirewall::ContainerAssociation",
     "kind": "type",
-    "availability": "d19e881e"
+    "availability": "994b6bca"
    },
    {
     "name": "AWS::NetworkFirewall::Firewall",
@@ -18689,7 +18704,7 @@
    {
     "name": "AWS::OpenSearchService::ReplicationPeer",
     "kind": "type",
-    "availability": "db1111c1"
+    "availability": "7c44cd61"
    }
   ]
  },
@@ -18784,12 +18799,12 @@
    {
     "name": "AWS::Outposts::Outpost",
     "kind": "type",
-    "availability": "b72b1f7a"
+    "availability": "a6349919"
    },
    {
     "name": "AWS::Outposts::Site",
     "kind": "type",
-    "availability": "b72b1f7a"
+    "availability": "a6349919"
    }
   ]
  },
@@ -18872,7 +18887,7 @@
    {
     "name": "AWS::PI::PerfReports",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    }
   ]
  },
@@ -19459,7 +19474,7 @@
    {
     "name": "AWS::RDS::ClusterSnapshot",
     "kind": "type",
-    "availability": "dd22b6f4"
+    "availability": "2be2fadc"
    },
    {
     "name": "AWS::RDS::CustomDBEngineVersion",
@@ -19474,7 +19489,7 @@
    {
     "name": "AWS::RDS::DBClusterAutomatedBackup",
     "kind": "type",
-    "availability": "dd22b6f4"
+    "availability": "2be2fadc"
    },
    {
     "name": "AWS::RDS::DBClusterEndpoint",
@@ -19874,7 +19889,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-postgresql-14.25",
         "kind": "config",
-        "availability": "64739aa5"
+        "availability": "3c1cca10"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-postgresql-14.6",
@@ -19934,7 +19949,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-postgresql-15.20",
         "kind": "config",
-        "availability": "8fa87d09"
+        "availability": "ae9d1d3c"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-postgresql-15.3",
@@ -20014,7 +20029,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-postgresql-16.16",
         "kind": "config",
-        "availability": "64739aa5"
+        "availability": "3c1cca10"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-postgresql-16.2",
@@ -20079,7 +20094,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-postgresql-17.12",
         "kind": "config",
-        "availability": "64739aa5"
+        "availability": "3c1cca10"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-postgresql-17.4",
@@ -20124,7 +20139,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-postgresql-18.7",
         "kind": "config",
-        "availability": "8fa87d09"
+        "availability": "ae9d1d3c"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::custom-sqlserver-ee-15.00.4073.23.v1",
@@ -20229,7 +20244,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::custom-sqlserver-ee-15.00.4510.2.v1",
         "kind": "config",
-        "availability": "64ce682c"
+        "availability": "0970cc0c"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::custom-sqlserver-ee-16.00.4085.2.v1",
@@ -20339,7 +20354,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::custom-sqlserver-ee-16.00.4315.2.v1",
         "kind": "config",
-        "availability": "64ce682c"
+        "availability": "0970cc0c"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::custom-sqlserver-se-15.00.4073.23.v1",
@@ -20444,7 +20459,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::custom-sqlserver-se-15.00.4510.2.v1",
         "kind": "config",
-        "availability": "64ce682c"
+        "availability": "0970cc0c"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::custom-sqlserver-se-16.00.4085.2.v1",
@@ -20554,7 +20569,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::custom-sqlserver-se-16.00.4315.2.v1",
         "kind": "config",
-        "availability": "64ce682c"
+        "availability": "0970cc0c"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::custom-sqlserver-web-15.00.4073.23.v1",
@@ -20659,7 +20674,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::custom-sqlserver-web-15.00.4510.2.v1",
         "kind": "config",
-        "availability": "64ce682c"
+        "availability": "0970cc0c"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::custom-sqlserver-web-16.00.4085.2.v1",
@@ -20769,7 +20784,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::custom-sqlserver-web-16.00.4315.2.v1",
         "kind": "config",
-        "availability": "64ce682c"
+        "availability": "0970cc0c"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-ae-11.5.9.0.sb00000000.r1",
@@ -21094,7 +21109,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::mariadb-10.11.20",
         "kind": "config",
-        "availability": "214bc07a"
+        "availability": "5f1d9a71"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::mariadb-10.11.6",
@@ -21214,7 +21229,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::mariadb-11.4.14",
         "kind": "config",
-        "availability": "214bc07a"
+        "availability": "5f1d9a71"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::mariadb-11.4.3",
@@ -21249,7 +21264,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::mariadb-11.8.10",
         "kind": "config",
-        "availability": "214bc07a"
+        "availability": "5f1d9a71"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::mariadb-11.8.3",
@@ -21289,7 +21304,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::mariadb-12.3.4",
         "kind": "config",
-        "availability": "fb1028eb"
+        "availability": "5f1d9a71"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::mysql-5.7.44",
@@ -21864,7 +21879,12 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::oracle-ee-19.0.0.0.ru-2026-10.mrp-2026-11.r1",
         "kind": "config",
-        "availability": "4f98ac3e"
+        "availability": "5f1d9a71"
+       },
+       {
+        "name": "AWS::RDS::DBInstance::EngineVersion::oracle-ee-19.0.0.0.ru-2026-10.mrp-2026-12.r1",
+        "kind": "config",
+        "availability": "5f1d9a71"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::oracle-ee-19.0.0.0.ru-2026-10.spb-1.r1",
@@ -22064,7 +22084,12 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::oracle-ee-cdb-19.0.0.0.ru-2026-10.mrp-2026-11.r1",
         "kind": "config",
-        "availability": "4f98ac3e"
+        "availability": "5f1d9a71"
+       },
+       {
+        "name": "AWS::RDS::DBInstance::EngineVersion::oracle-ee-cdb-19.0.0.0.ru-2026-10.mrp-2026-12.r1",
+        "kind": "config",
+        "availability": "5f1d9a71"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::oracle-ee-cdb-19.0.0.0.ru-2026-10.spb-1.r1",
@@ -22162,6 +22187,11 @@
         "availability": "5f1d9a71"
        },
        {
+        "name": "AWS::RDS::DBInstance::EngineVersion::oracle-ee-cdb-21.0.0.0.ru-2026-10.rur-2026-10.r2",
+        "kind": "config",
+        "availability": "5f1d9a71"
+       },
+       {
         "name": "AWS::RDS::DBInstance::EngineVersion::oracle-ee-cdb-26.0.0.0.ru-2026-01.mrp-2026-01.r1",
         "kind": "config",
         "availability": "5f1d9a71"
@@ -22199,7 +22229,12 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::oracle-ee-cdb-26.0.0.0.ru-2026-10.mrp-2026-11.r1",
         "kind": "config",
-        "availability": "4f98ac3e"
+        "availability": "5f1d9a71"
+       },
+       {
+        "name": "AWS::RDS::DBInstance::EngineVersion::oracle-ee-cdb-26.0.0.0.ru-2026-10.mrp-2026-12.r1",
+        "kind": "config",
+        "availability": "5f1d9a71"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::oracle-ee-cdb-26.0.0.0.ru-2026-10.spb-1.r1",
@@ -22424,7 +22459,12 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::oracle-se2-19.0.0.0.ru-2026-10.mrp-2026-11.r1",
         "kind": "config",
-        "availability": "4f98ac3e"
+        "availability": "fc6c5566"
+       },
+       {
+        "name": "AWS::RDS::DBInstance::EngineVersion::oracle-se2-19.0.0.0.ru-2026-10.mrp-2026-12.r1",
+        "kind": "config",
+        "availability": "fc6c5566"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::oracle-se2-19.0.0.0.ru-2026-10.spb-1.r1",
@@ -22624,7 +22664,12 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::oracle-se2-cdb-19.0.0.0.ru-2026-10.mrp-2026-11.r1",
         "kind": "config",
-        "availability": "4f98ac3e"
+        "availability": "fc6c5566"
+       },
+       {
+        "name": "AWS::RDS::DBInstance::EngineVersion::oracle-se2-cdb-19.0.0.0.ru-2026-10.mrp-2026-12.r1",
+        "kind": "config",
+        "availability": "fc6c5566"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::oracle-se2-cdb-19.0.0.0.ru-2026-10.spb-1.r1",
@@ -22718,6 +22763,11 @@
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::oracle-se2-cdb-21.0.0.0.ru-2026-10.rur-2026-10.r1",
+        "kind": "config",
+        "availability": "fc6c5566"
+       },
+       {
+        "name": "AWS::RDS::DBInstance::EngineVersion::oracle-se2-cdb-21.0.0.0.ru-2026-10.rur-2026-10.r2",
         "kind": "config",
         "availability": "fc6c5566"
        },
@@ -22864,7 +22914,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::postgres-12.22-rds.20260820",
         "kind": "config",
-        "availability": "c63e8020"
+        "availability": "1ace1a21"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::postgres-13.10",
@@ -23359,7 +23409,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-dev-ee-15.00.4510.2.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "be9e46b7"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-dev-ee-16.00.4215.2.v1",
@@ -23389,7 +23439,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-dev-ee-16.00.4325.4.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "be9e46b7"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-dev-ee-17.00.4045.5.v1",
@@ -23424,7 +23474,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-dev-ee-17.00.5065.9.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "be9e46b7"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-dev-se-17.00.4045.5.v1",
@@ -23459,7 +23509,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-dev-se-17.00.5065.9.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "11c4c802"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ee-13.00.6300.2.v1",
@@ -23664,7 +23714,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ee-14.00.3570.2.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "be9e46b7"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ee-15.00.4043.16.v1",
@@ -23824,7 +23874,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ee-15.00.4510.2.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "be9e46b7"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ee-16.00.4085.2.v1",
@@ -23959,7 +24009,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ee-16.00.4325.4.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "be9e46b7"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ee-17.00.4045.5.v1",
@@ -23994,7 +24044,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ee-17.00.5065.9.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "be9e46b7"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ex-13.00.6300.2.v1",
@@ -24194,7 +24244,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ex-14.00.3570.2.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "be9e46b7"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ex-15.00.4043.16.v1",
@@ -24354,7 +24404,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ex-15.00.4510.2.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "be9e46b7"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ex-16.00.4085.2.v1",
@@ -24489,7 +24539,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ex-16.00.4325.4.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "be9e46b7"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ex-17.00.4045.5.v1",
@@ -24524,7 +24574,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ex-17.00.5065.9.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "be9e46b7"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-se-13.00.6300.2.v1",
@@ -24729,7 +24779,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-se-14.00.3570.2.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "be9e46b7"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-se-15.00.4043.16.v1",
@@ -24889,7 +24939,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-se-15.00.4510.2.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "be9e46b7"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-se-16.00.4085.2.v1",
@@ -25024,7 +25074,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-se-16.00.4325.4.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "be9e46b7"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-se-17.00.4045.5.v1",
@@ -25059,7 +25109,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-se-17.00.5065.9.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "be9e46b7"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-web-13.00.6300.2.v1",
@@ -25259,7 +25309,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-web-14.00.3570.2.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "be9e46b7"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-web-15.00.4043.16.v1",
@@ -25419,7 +25469,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-web-15.00.4510.2.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "be9e46b7"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-web-16.00.4085.2.v1",
@@ -25554,7 +25604,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-web-16.00.4325.4.v1",
         "kind": "config",
-        "availability": "fd294378"
+        "availability": "be9e46b7"
        }
       ]
      }
@@ -25563,7 +25613,7 @@
    {
     "name": "AWS::RDS::DBInstanceAutomatedBackup",
     "kind": "type",
-    "availability": "dd22b6f4"
+    "availability": "2be2fadc"
    },
    {
     "name": "AWS::RDS::DBParameterGroup",
@@ -25603,7 +25653,7 @@
    {
     "name": "AWS::RDS::DBSnapshot",
     "kind": "type",
-    "availability": "dd22b6f4"
+    "availability": "2be2fadc"
    },
    {
     "name": "AWS::RDS::DBSubnetGroup",
@@ -25613,7 +25663,7 @@
    {
     "name": "AWS::RDS::Deployment",
     "kind": "type",
-    "availability": "dd22b6f4"
+    "availability": "2be2fadc"
    },
    {
     "name": "AWS::RDS::EventSubscription",
@@ -25628,7 +25678,7 @@
    {
     "name": "AWS::RDS::Integration",
     "kind": "type",
-    "availability": "938f5e4e"
+    "availability": "195641b8"
    },
    {
     "name": "AWS::RDS::OptionGroup",
@@ -25638,7 +25688,7 @@
    {
     "name": "AWS::RDS::ReservedDBInstance",
     "kind": "type",
-    "availability": "dd22b6f4"
+    "availability": "2be2fadc"
    }
   ]
  },
@@ -25835,7 +25885,7 @@
    {
     "name": "AWS::Redshift::SnapshotSchedule",
     "kind": "type",
-    "availability": "dd22b6f4"
+    "availability": "2be2fadc"
    },
    {
     "name": "AWS::Redshift::UsageLimit",
@@ -25988,6 +26038,11 @@
     "availability": "7f4797e0"
    },
    {
+    "name": "AWS::ResilienceHubV2::TestTemplate",
+    "kind": "type",
+    "availability": "4e8d148c"
+   },
+   {
     "name": "AWS::ResilienceHubV2::UserJourney",
     "kind": "type",
     "availability": "7f4797e0"
@@ -26114,7 +26169,7 @@
    {
     "name": "AWS::Route53::DelegationSet",
     "kind": "type",
-    "availability": "dd22b6f4"
+    "availability": "2be2fadc"
    },
    {
     "name": "AWS::Route53::HealthCheck",
@@ -26139,7 +26194,7 @@
    {
     "name": "AWS::Route53::QueryLoggingConfig",
     "kind": "type",
-    "availability": "dd22b6f4"
+    "availability": "2be2fadc"
    },
    {
     "name": "AWS::Route53::RecordSet",
@@ -26159,12 +26214,12 @@
    {
     "name": "AWS::Route53::TrafficPolicy",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    },
    {
     "name": "AWS::Route53::TrafficPolicyInstance",
     "kind": "type",
-    "availability": "dd22b6f4"
+    "availability": "2be2fadc"
    }
   ]
  },
@@ -26298,7 +26353,7 @@
    {
     "name": "AWS::Route53Resolver::FirewallConfig",
     "kind": "type",
-    "availability": "dd22b6f4"
+    "availability": "2be2fadc"
    },
    {
     "name": "AWS::Route53Resolver::FirewallDomainList",
@@ -26871,7 +26926,7 @@
    {
     "name": "AWS::SSM::AutomationExecution",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    },
    {
     "name": "AWS::SSM::CloudConnector",
@@ -26906,12 +26961,12 @@
    {
     "name": "AWS::SSM::ManagedInstance",
     "kind": "type",
-    "availability": "dd22b6f4"
+    "availability": "2be2fadc"
    },
    {
     "name": "AWS::SSM::OpsItem",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    },
    {
     "name": "AWS::SSM::Parameter",
@@ -26936,12 +26991,12 @@
    {
     "name": "AWS::SSM::ServiceSetting",
     "kind": "type",
-    "availability": "dd22b6f4"
+    "availability": "2be2fadc"
    },
    {
     "name": "AWS::SSM::Session",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    }
   ]
  },
@@ -27009,7 +27064,7 @@
    {
     "name": "AWS::SSMQuickSetup::ConfigurationManager",
     "kind": "type",
-    "availability": "e83c97b2"
+    "availability": "4aa1a06b"
    },
    {
     "name": "AWS::SSMQuickSetup::LifecycleAutomation",
@@ -27026,37 +27081,37 @@
    {
     "name": "AWS::SSO::Application",
     "kind": "type",
-    "availability": "990d6ec1"
+    "availability": "45eaba63"
    },
    {
     "name": "AWS::SSO::ApplicationAssignment",
     "kind": "type",
-    "availability": "990d6ec1"
+    "availability": "45eaba63"
    },
    {
     "name": "AWS::SSO::ApplicationProvider",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "dd22b6f4"
    },
    {
     "name": "AWS::SSO::Assignment",
     "kind": "type",
-    "availability": "990d6ec1"
+    "availability": "45eaba63"
    },
    {
     "name": "AWS::SSO::Instance",
     "kind": "type",
-    "availability": "990d6ec1"
+    "availability": "45eaba63"
    },
    {
     "name": "AWS::SSO::InstanceAccessControlAttributeConfiguration",
     "kind": "type",
-    "availability": "990d6ec1"
+    "availability": "45eaba63"
    },
    {
     "name": "AWS::SSO::PermissionSet",
     "kind": "type",
-    "availability": "990d6ec1"
+    "availability": "45eaba63"
    },
    {
     "name": "AWS::SSO::TrustedTokenIssuer",
@@ -27105,7 +27160,7 @@
    {
     "name": "AWS::SageMaker::Algorithm",
     "kind": "type",
-    "availability": "d19e881e"
+    "availability": "994b6bca"
    },
    {
     "name": "AWS::SageMaker::App",
@@ -27210,12 +27265,12 @@
    {
     "name": "AWS::SageMaker::Hub",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    },
    {
     "name": "AWS::SageMaker::HubContentVersion",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    },
    {
     "name": "AWS::SageMaker::HumanTaskUi",
@@ -27240,7 +27295,7 @@
    {
     "name": "AWS::SageMaker::InferenceComponent",
     "kind": "type",
-    "availability": "ba5b8381"
+    "availability": "3d94343c"
    },
    {
     "name": "AWS::SageMaker::InferenceExperiment",
@@ -27275,12 +27330,12 @@
    {
     "name": "AWS::SageMaker::ModelCard",
     "kind": "type",
-    "availability": "ea684e58"
+    "availability": "1ea33e33"
    },
    {
     "name": "AWS::SageMaker::ModelCardExportJob",
     "kind": "type",
-    "availability": "5bb72ad5"
+    "availability": "099c4a91"
    },
    {
     "name": "AWS::SageMaker::ModelExplainabilityJobDefinition",
@@ -27340,7 +27395,7 @@
    {
     "name": "AWS::SageMaker::PipelineExecution",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    },
    {
     "name": "AWS::SageMaker::ProcessingJob",
@@ -27525,7 +27580,7 @@
    {
     "name": "AWS::SecurityHub::ActionTarget",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    },
    {
     "name": "AWS::SecurityHub::AggregatorV2",
@@ -27802,7 +27857,7 @@
    {
     "name": "AWS::ServiceQuotas::Quota",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    }
   ]
  },
@@ -27874,7 +27929,7 @@
    {
     "name": "AWS::States::Execution",
     "kind": "type",
-    "availability": "dd22b6f4"
+    "availability": "2be2fadc"
    }
   ]
  },
@@ -27891,7 +27946,7 @@
    {
     "name": "AWS::StepFunctions::MapRun",
     "kind": "type",
-    "availability": "dd22b6f4"
+    "availability": "2be2fadc"
    },
    {
     "name": "AWS::StepFunctions::StateMachine",
@@ -27948,12 +28003,12 @@
    {
     "name": "AWS::StorageGateway::TapePool",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    },
    {
     "name": "AWS::StorageGateway::Volume",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "be9e46b7"
    }
   ]
  },
@@ -28061,12 +28116,12 @@
    {
     "name": "AWS::Timestream::InfluxDBCluster",
     "kind": "type",
-    "availability": "4fa6e9fc"
+    "availability": "05f1bff4"
    },
    {
     "name": "AWS::Timestream::InfluxDBInstance",
     "kind": "type",
-    "availability": "4fa6e9fc"
+    "availability": "20289970"
    },
    {
     "name": "AWS::Timestream::InfluxDBParameterGroup",
@@ -28113,7 +28168,7 @@
    {
     "name": "AWS::Transcribe::MedicalTranscriptionJob",
     "kind": "type",
-    "availability": "97e8afab"
+    "availability": "a4ecfadc"
    },
    {
     "name": "AWS::Transcribe::MedicalVocabulary",
@@ -28123,7 +28178,7 @@
    {
     "name": "AWS::Transcribe::TranscriptionJob",
     "kind": "type",
-    "availability": "a113db20"
+    "availability": "1e4e2c9c"
    },
    {
     "name": "AWS::Transcribe::Vocabulary",
@@ -28133,7 +28188,7 @@
    {
     "name": "AWS::Transcribe::VocabularyFilter",
     "kind": "type",
-    "availability": "a113db20"
+    "availability": "1e4e2c9c"
    }
   ]
  },
@@ -28202,7 +28257,7 @@
    {
     "name": "AWS::Translate::Terminology",
     "kind": "type",
-    "availability": "cf451e3c"
+    "availability": "5d05921a"
    }
   ]
  },
@@ -28214,7 +28269,7 @@
    {
     "name": "AWS::UXC::AccountCustomization",
     "kind": "type",
-    "availability": "2be2fadc"
+    "availability": "5f1d9a71"
    }
   ]
  },
@@ -28562,7 +28617,7 @@
    {
     "name": "AWS::Wickr::Network",
     "kind": "type",
-    "availability": "cf361204"
+    "availability": "d86571d5"
    }
   ]
  },
@@ -28666,7 +28721,7 @@
    {
     "name": "AWS::WorkSpaces::WorkSpaceApplication",
     "kind": "type",
-    "availability": "cf144e02"
+    "availability": "4790e4c7"
    },
    {
     "name": "AWS::WorkSpaces::Workspace",
@@ -28686,7 +28741,7 @@
    {
     "name": "AWS::WorkSpaces::WorkspaceIpGroup",
     "kind": "type",
-    "availability": "cf144e02"
+    "availability": "4790e4c7"
    },
    {
     "name": "AWS::WorkSpaces::WorkspacesPool",
