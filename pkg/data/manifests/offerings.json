@@ -599,7 +599,7 @@
    {
     "name": "AWS CloudFormation Hooks",
     "kind": "FEATURE",
-    "availability": "12dd064c"
+    "availability": "45eaba63"
    },
    {
     "name": "AWS CloudFormation IAC Generator",
@@ -1476,52 +1476,52 @@
   "kind": "SERVICE",
   "url": "https://aws.amazon.com/firewall-manager/",
   "service": "FMS",
-  "availability": "90c6411a",
+  "availability": "c67d5277",
   "children": [
    {
     "name": "AWS Network Firewall Integration",
     "kind": "FEATURE",
-    "availability": "076eeac5"
+    "availability": "50c7d531"
    },
    {
     "name": "FMS Security Policy for Fortigate CNF",
     "kind": "FEATURE",
-    "availability": "65a2ceae"
+    "availability": "8e29a6ad"
    },
    {
     "name": "FMS Security Policy for Import Network Firewall",
     "kind": "FEATURE",
-    "availability": "076eeac5"
+    "availability": "50c7d531"
    },
    {
     "name": "FMS Security Policy for Network ACL Common",
     "kind": "FEATURE",
-    "availability": "076eeac5"
+    "availability": "50c7d531"
    },
    {
     "name": "FMS Security Policy for SG Common",
     "kind": "FEATURE",
-    "availability": "076eeac5"
+    "availability": "50c7d531"
    },
    {
     "name": "FMS Security Policy for SG Content Audit",
     "kind": "FEATURE",
-    "availability": "076eeac5"
+    "availability": "50c7d531"
    },
    {
     "name": "FMS Security Policy for SG Usage Audit",
     "kind": "FEATURE",
-    "availability": "076eeac5"
+    "availability": "50c7d531"
    },
    {
     "name": "FMS Security Policy for WAF",
     "kind": "FEATURE",
-    "availability": "076eeac5"
+    "availability": "50c7d531"
    },
    {
     "name": "FMS Security Policy for WAF Classic",
     "kind": "FEATURE",
-    "availability": "84599cc3"
+    "availability": "072351c8"
    },
    {
     "name": "PrivateLink Support",
@@ -1531,7 +1531,7 @@
    {
     "name": "Support for Palo Alto Networks Cloud NGFW",
     "kind": "FEATURE",
-    "availability": "d83452a5"
+    "availability": "046fc4ca"
    }
   ]
  },
@@ -2273,7 +2273,7 @@
   "kind": "SERVICE",
   "url": "https://aws.amazon.com/network-security-manager/",
   "service": "Network Security Manager",
-  "availability": "839ee0b0"
+  "availability": "e7822a8d"
  },
  {
   "name": "AWS Organizations",
@@ -2591,7 +2591,7 @@
    {
     "name": "Amazon Quick Flows",
     "kind": "FEATURE",
-    "availability": "8b5ddfb7"
+    "availability": "edbbe255"
    },
    {
     "name": "Amazon Quick Research",
@@ -3279,7 +3279,7 @@
    {
     "name": "Quick Setup",
     "kind": "FEATURE",
-    "availability": "fb8c7574"
+    "availability": "3cfc3497"
    },
    {
     "name": "Run Command",
@@ -6221,7 +6221,7 @@
   "kind": "SERVICE",
   "url": "https://aws.amazon.com/managed-workflows-for-apache-airflow/",
   "service": "MWAA",
-  "availability": "992cfaeb",
+  "availability": "d206b1c7",
   "children": [
    {
     "name": "PrivateLink Support",
@@ -6526,7 +6526,7 @@
    {
     "name": "direct query for Security Lake",
     "kind": "FEATURE",
-    "availability": "45ccb5e1"
+    "availability": "cfa57152"
    },
    {
     "name": "trace analytics",
@@ -7307,7 +7307,7 @@
    {
     "name": "Amazon SageMaker Model Registry",
     "kind": "FEATURE",
-    "availability": "98379414"
+    "availability": "a7c2765b"
    },
    {
     "name": "Amazon SageMaker Neo",
@@ -8388,7 +8388,7 @@
    {
     "name": "CSPM Standard - CIS AWS Foundations Benchmark v1.2.0",
     "kind": "FEATURE",
-    "availability": "0c154fcb"
+    "availability": "12dd064c"
    },
    {
     "name": "CSPM Standard - CIS AWS Foundations Benchmark v1.4.0",
