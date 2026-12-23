@@ -1,11 +1,11 @@
 {
- "dataHash": "986562e41a6465a92fda1c730d8b316871252d9d03c88e89896ebbb45f49b1dc",
- "generatedAt": "2026-12-22T06:21:59Z",
- "botocoreVersion": "1.45.6",
+ "dataHash": "f6acdea880500c3d037e5f42689c47573abd01c87da3e0470448b468e4323275",
+ "generatedAt": "2026-12-23T05:41:54Z",
+ "botocoreVersion": "1.45.7",
  "counts": {
   "cloudformation": 5637,
   "offerings": 203,
-  "operations": 20946,
+  "operations": 20963,
   "regions": 55,
   "services": 458
  },

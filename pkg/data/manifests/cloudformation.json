@@ -57,7 +57,7 @@
    {
     "name": "AWS::APIPortal::DiscoveryConfiguration",
     "kind": "type",
-    "availability": "22b8d92e"
+    "availability": "fca5bb4d"
    },
    {
     "name": "AWS::APIPortal::DiscoveryEnablement",
@@ -67,52 +67,52 @@
    {
     "name": "AWS::APIPortal::ManagedApi",
     "kind": "type",
-    "availability": "22b8d92e"
+    "availability": "fca5bb4d"
    },
    {
     "name": "AWS::APIPortal::OrganizationDiscoveryConfiguration",
     "kind": "type",
-    "availability": "22b8d92e"
+    "availability": "fca5bb4d"
    },
    {
     "name": "AWS::APIPortal::Portal",
     "kind": "type",
-    "availability": "22b8d92e"
+    "availability": "fca5bb4d"
    },
    {
     "name": "AWS::APIPortal::PortalPublication",
     "kind": "type",
-    "availability": "22b8d92e"
+    "availability": "fca5bb4d"
    },
    {
     "name": "AWS::APIPortal::Product",
     "kind": "type",
-    "availability": "22b8d92e"
+    "availability": "fca5bb4d"
    },
    {
     "name": "AWS::APIPortal::ProductApiPage",
     "kind": "type",
-    "availability": "22b8d92e"
+    "availability": "fca5bb4d"
    },
    {
     "name": "AWS::APIPortal::ProductDisplayOrder",
     "kind": "type",
-    "availability": "22b8d92e"
+    "availability": "fca5bb4d"
    },
    {
     "name": "AWS::APIPortal::ProductManagedApiAssociation",
     "kind": "type",
-    "availability": "22b8d92e"
+    "availability": "fca5bb4d"
    },
    {
     "name": "AWS::APIPortal::ProductPage",
     "kind": "type",
-    "availability": "22b8d92e"
+    "availability": "fca5bb4d"
    },
    {
     "name": "AWS::APIPortal::ProductSharingPolicy",
     "kind": "type",
-    "availability": "22b8d92e"
+    "availability": "fca5bb4d"
    }
   ]
  },
@@ -2876,7 +2876,7 @@
    {
     "name": "AWS::CDK::Metadata",
     "kind": "type",
-    "availability": "44b52d5e"
+    "availability": "09f86767"
    }
   ]
  },
@@ -13482,7 +13482,7 @@
    {
     "name": "AWS::ECS::Daemon",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "dd22b6f4"
    },
    {
     "name": "AWS::ECS::DaemonDeployment",
@@ -13497,7 +13497,7 @@
    {
     "name": "AWS::ECS::DaemonTaskDefinition",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "dd22b6f4"
    },
    {
     "name": "AWS::ECS::ExpressGatewayService",
@@ -15644,12 +15644,12 @@
    {
     "name": "AWS::IAM::WorkloadIdentityProvider",
     "kind": "type",
-    "availability": "0bad9913"
+    "availability": "c8fc7318"
    },
    {
     "name": "AWS::IAM::WorkloadIdentityTemplate",
     "kind": "type",
-    "availability": "0bad9913"
+    "availability": "c8fc7318"
    }
   ]
  },
@@ -18413,12 +18413,12 @@
    {
     "name": "AWS::ODB::AutonomousDatabase",
     "kind": "type",
-    "availability": "f0002c0c"
+    "availability": "0c226823"
    },
    {
     "name": "AWS::ODB::AutonomousDatabaseBackup",
     "kind": "type",
-    "availability": "f0002c0c"
+    "availability": "0c226823"
    },
    {
     "name": "AWS::ODB::CloudAutonomousVmCluster",
@@ -18704,7 +18704,7 @@
    {
     "name": "AWS::OpenSearchService::ReplicationPeer",
     "kind": "type",
-    "availability": "7c44cd61"
+    "availability": "1183e0ef"
    }
   ]
  },
@@ -25678,7 +25678,7 @@
    {
     "name": "AWS::RDS::Integration",
     "kind": "type",
-    "availability": "195641b8"
+    "availability": "09914333"
    },
    {
     "name": "AWS::RDS::OptionGroup",
@@ -26040,7 +26040,7 @@
    {
     "name": "AWS::ResilienceHubV2::TestTemplate",
     "kind": "type",
-    "availability": "4e8d148c"
+    "availability": "aa80b11a"
    },
    {
     "name": "AWS::ResilienceHubV2::UserJourney",
@@ -28116,7 +28116,7 @@
    {
     "name": "AWS::Timestream::InfluxDBCluster",
     "kind": "type",
-    "availability": "05f1bff4"
+    "availability": "20289970"
    },
    {
     "name": "AWS::Timestream::InfluxDBInstance",
