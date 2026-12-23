@@ -3279,7 +3279,7 @@
    {
     "name": "Quick Setup",
     "kind": "FEATURE",
-    "availability": "3cfc3497"
+    "availability": "69e1c19a"
    },
    {
     "name": "Run Command",
@@ -3328,7 +3328,7 @@
   "kind": "SERVICE",
   "url": "https://aws.amazon.com/systems-manager/cloudextensions/",
   "service": "SSM",
-  "availability": "839fb107"
+  "availability": "8a5ae8a6"
  },
  {
   "name": "AWS Transfer Family",
@@ -3956,7 +3956,7 @@
     "name": "Amazon Bedrock AgentCore Registry",
     "kind": "SERVICE",
     "url": "https://docs.aws.amazon.com/agent-registry/",
-    "availability": "61d71a15"
+    "availability": "adf3b1be"
    },
    {
     "name": "Amazon Bedrock AgentCore Runtime",
@@ -3980,7 +3980,7 @@
   "name": "Amazon Bedrock AgentCore Registry",
   "kind": "SERVICE",
   "url": "https://docs.aws.amazon.com/agent-registry/",
-  "availability": "61d71a15"
+  "availability": "adf3b1be"
  },
  {
   "name": "Amazon Braket",
@@ -7307,7 +7307,7 @@
    {
     "name": "Amazon SageMaker Model Registry",
     "kind": "FEATURE",
-    "availability": "a7c2765b"
+    "availability": "12dd064c"
    },
    {
     "name": "Amazon SageMaker Neo",
@@ -7616,7 +7616,7 @@
    {
     "name": "Amazon S3 Files",
     "kind": "FEATURE",
-    "availability": "9efa3af1"
+    "availability": "144a85df"
    },
    {
     "name": "Amazon S3 Select",
