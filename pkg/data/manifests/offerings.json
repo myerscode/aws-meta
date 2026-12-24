@@ -3279,7 +3279,7 @@
    {
     "name": "Quick Setup",
     "kind": "FEATURE",
-    "availability": "69e1c19a"
+    "availability": "d968cd1c"
    },
    {
     "name": "Run Command",
@@ -3328,7 +3328,7 @@
   "kind": "SERVICE",
   "url": "https://aws.amazon.com/systems-manager/cloudextensions/",
   "service": "SSM",
-  "availability": "8a5ae8a6"
+  "availability": "dba22ac2"
  },
  {
   "name": "AWS Transfer Family",
@@ -3956,7 +3956,7 @@
     "name": "Amazon Bedrock AgentCore Registry",
     "kind": "SERVICE",
     "url": "https://docs.aws.amazon.com/agent-registry/",
-    "availability": "adf3b1be"
+    "availability": "2608c070"
    },
    {
     "name": "Amazon Bedrock AgentCore Runtime",
@@ -3980,7 +3980,7 @@
   "name": "Amazon Bedrock AgentCore Registry",
   "kind": "SERVICE",
   "url": "https://docs.aws.amazon.com/agent-registry/",
-  "availability": "adf3b1be"
+  "availability": "2608c070"
  },
  {
   "name": "Amazon Braket",
@@ -4225,7 +4225,7 @@
    {
     "name": "Amazon CloudWatch Logs Live Tail",
     "kind": "FEATURE",
-    "availability": "fa4be7a2"
+    "availability": "7d99a7f2"
    },
    {
     "name": "Amazon CloudWatch Logs Metric Filter",
