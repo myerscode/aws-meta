@@ -1833,6 +1833,11 @@
         "availability": "59b331f0"
        },
        {
+        "name": "AWS::Bedrock::Agent::FoundationModel::anthropic.claude-opus-5-6",
+        "kind": "config",
+        "availability": "a35114a2"
+       },
+       {
         "name": "AWS::Bedrock::Agent::FoundationModel::anthropic.claude-sonnet-4-20250514-v1:0",
         "kind": "config",
         "availability": "51b22806"
@@ -1864,6 +1869,11 @@
        },
        {
         "name": "AWS::Bedrock::Agent::FoundationModel::anthropic.claude-sonnet-5-5",
+        "kind": "config",
+        "availability": "59b331f0"
+       },
+       {
+        "name": "AWS::Bedrock::Agent::FoundationModel::anthropic.claude-sonnet-5-6",
         "kind": "config",
         "availability": "59b331f0"
        },
@@ -15644,12 +15654,12 @@
    {
     "name": "AWS::IAM::WorkloadIdentityProvider",
     "kind": "type",
-    "availability": "c8fc7318"
+    "availability": "dd22b6f4"
    },
    {
     "name": "AWS::IAM::WorkloadIdentityTemplate",
     "kind": "type",
-    "availability": "c8fc7318"
+    "availability": "dd22b6f4"
    }
   ]
  },
@@ -19702,6 +19712,11 @@
         "availability": "5f1d9a71"
        },
        {
+        "name": "AWS::RDS::DBInstance::EngineVersion::aurora-mysql-8.0.mysql_aurora.3.10.7",
+        "kind": "config",
+        "availability": "72f73c29"
+       },
+       {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-mysql-8.0.mysql_aurora.3.11.0",
         "kind": "config",
         "availability": "1bd5591f"
@@ -19725,6 +19740,11 @@
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-mysql-8.0.mysql_aurora.3.14.0",
         "kind": "config",
         "availability": "5f1d9a71"
+       },
+       {
+        "name": "AWS::RDS::DBInstance::EngineVersion::aurora-mysql-8.0.mysql_aurora.3.14.1",
+        "kind": "config",
+        "availability": "72f73c29"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-mysql-8.4.mysql_aurora.8.4.10",
@@ -19889,7 +19909,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-postgresql-14.25",
         "kind": "config",
-        "availability": "3c1cca10"
+        "availability": "076db81e"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-postgresql-14.6",
@@ -19949,7 +19969,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-postgresql-15.20",
         "kind": "config",
-        "availability": "ae9d1d3c"
+        "availability": "3c1cca10"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-postgresql-15.3",
@@ -20029,7 +20049,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-postgresql-16.16",
         "kind": "config",
-        "availability": "3c1cca10"
+        "availability": "076db81e"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-postgresql-16.2",
@@ -20094,7 +20114,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-postgresql-17.12",
         "kind": "config",
-        "availability": "3c1cca10"
+        "availability": "076db81e"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-postgresql-17.4",
@@ -20139,7 +20159,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::aurora-postgresql-18.7",
         "kind": "config",
-        "availability": "ae9d1d3c"
+        "availability": "3c1cca10"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::custom-sqlserver-ee-15.00.4073.23.v1",
@@ -20867,6 +20887,11 @@
         "availability": "90fee1e6"
        },
        {
+        "name": "AWS::RDS::DBInstance::EngineVersion::db2-ae-11.5.9.0.sb00097645.r1",
+        "kind": "config",
+        "availability": "8fa87d09"
+       },
+       {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-ae-12.1.4.0.sb00080714.r1",
         "kind": "config",
         "availability": "95222957"
@@ -20882,6 +20907,11 @@
         "availability": "be9e46b7"
        },
        {
+        "name": "AWS::RDS::DBInstance::EngineVersion::db2-ae-12.1.4.0.sb00097999.r1",
+        "kind": "config",
+        "availability": "8fa87d09"
+       },
+       {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-ae-12.1.5.0.sb00088454.r1",
         "kind": "config",
         "availability": "be9e46b7"
@@ -20890,6 +20920,11 @@
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-ae-12.1.5.0.sb00094858.r1",
         "kind": "config",
         "availability": "be9e46b7"
+       },
+       {
+        "name": "AWS::RDS::DBInstance::EngineVersion::db2-ae-12.1.5.0.sb00098000.r1",
+        "kind": "config",
+        "availability": "8fa87d09"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-ce-12.1.4.0.sb00080714.r1",
@@ -20907,6 +20942,11 @@
         "availability": "be9e46b7"
        },
        {
+        "name": "AWS::RDS::DBInstance::EngineVersion::db2-ce-12.1.4.0.sb00097999.r1",
+        "kind": "config",
+        "availability": "8fa87d09"
+       },
+       {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-ce-12.1.5.0.sb00088454.r1",
         "kind": "config",
         "availability": "be9e46b7"
@@ -20915,6 +20955,11 @@
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-ce-12.1.5.0.sb00094858.r1",
         "kind": "config",
         "availability": "be9e46b7"
+       },
+       {
+        "name": "AWS::RDS::DBInstance::EngineVersion::db2-ce-12.1.5.0.sb00098000.r1",
+        "kind": "config",
+        "availability": "8fa87d09"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-se-11.5.9.0.sb00000000.r1",
@@ -20997,6 +21042,11 @@
         "availability": "90fee1e6"
        },
        {
+        "name": "AWS::RDS::DBInstance::EngineVersion::db2-se-11.5.9.0.sb00097645.r1",
+        "kind": "config",
+        "availability": "8fa87d09"
+       },
+       {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-se-12.1.4.0.sb00080714.r1",
         "kind": "config",
         "availability": "95222957"
@@ -21012,6 +21062,11 @@
         "availability": "be9e46b7"
        },
        {
+        "name": "AWS::RDS::DBInstance::EngineVersion::db2-se-12.1.4.0.sb00097999.r1",
+        "kind": "config",
+        "availability": "8fa87d09"
+       },
+       {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-se-12.1.5.0.sb00088454.r1",
         "kind": "config",
         "availability": "be9e46b7"
@@ -21020,6 +21075,11 @@
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-se-12.1.5.0.sb00094858.r1",
         "kind": "config",
         "availability": "be9e46b7"
+       },
+       {
+        "name": "AWS::RDS::DBInstance::EngineVersion::db2-se-12.1.5.0.sb00098000.r1",
+        "kind": "config",
+        "availability": "8fa87d09"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::docdb-3.6.0",
@@ -22827,6 +22887,11 @@
         "availability": "269265d3"
        },
        {
+        "name": "AWS::RDS::DBInstance::EngineVersion::postgres-11.22-rds.20261202",
+        "kind": "config",
+        "availability": "206146dc"
+       },
+       {
         "name": "AWS::RDS::DBInstance::EngineVersion::postgres-12.12",
         "kind": "config",
         "availability": "149d1f55"
@@ -22917,6 +22982,11 @@
         "availability": "1ace1a21"
        },
        {
+        "name": "AWS::RDS::DBInstance::EngineVersion::postgres-12.22-rds.20261113",
+        "kind": "config",
+        "availability": "f3d50eb2"
+       },
+       {
         "name": "AWS::RDS::DBInstance::EngineVersion::postgres-13.10",
         "kind": "config",
         "availability": "149d1f55"
@@ -23000,6 +23070,11 @@
         "name": "AWS::RDS::DBInstance::EngineVersion::postgres-13.23-rds.20260819",
         "kind": "config",
         "availability": "bd44fac0"
+       },
+       {
+        "name": "AWS::RDS::DBInstance::EngineVersion::postgres-13.23-rds.20261112",
+        "kind": "config",
+        "availability": "40c3c35b"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::postgres-13.8",
@@ -23714,7 +23789,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ee-14.00.3570.2.v1",
         "kind": "config",
-        "availability": "be9e46b7"
+        "availability": "fc6c5566"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ee-15.00.4043.16.v1",
@@ -23874,7 +23949,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ee-15.00.4510.2.v1",
         "kind": "config",
-        "availability": "be9e46b7"
+        "availability": "fc6c5566"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ee-16.00.4085.2.v1",
@@ -24009,7 +24084,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ee-16.00.4325.4.v1",
         "kind": "config",
-        "availability": "be9e46b7"
+        "availability": "fc6c5566"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ee-17.00.4045.5.v1",
@@ -24244,7 +24319,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ex-14.00.3570.2.v1",
         "kind": "config",
-        "availability": "be9e46b7"
+        "availability": "fc6c5566"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ex-15.00.4043.16.v1",
@@ -24404,7 +24479,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ex-15.00.4510.2.v1",
         "kind": "config",
-        "availability": "be9e46b7"
+        "availability": "fc6c5566"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ex-16.00.4085.2.v1",
@@ -24539,7 +24614,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ex-16.00.4325.4.v1",
         "kind": "config",
-        "availability": "be9e46b7"
+        "availability": "fc6c5566"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-ex-17.00.4045.5.v1",
@@ -24779,7 +24854,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-se-14.00.3570.2.v1",
         "kind": "config",
-        "availability": "be9e46b7"
+        "availability": "fc6c5566"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-se-15.00.4043.16.v1",
@@ -24939,7 +25014,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-se-15.00.4510.2.v1",
         "kind": "config",
-        "availability": "be9e46b7"
+        "availability": "fc6c5566"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-se-16.00.4085.2.v1",
@@ -25074,7 +25149,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-se-16.00.4325.4.v1",
         "kind": "config",
-        "availability": "be9e46b7"
+        "availability": "fc6c5566"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-se-17.00.4045.5.v1",
@@ -25309,7 +25384,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-web-14.00.3570.2.v1",
         "kind": "config",
-        "availability": "be9e46b7"
+        "availability": "fc6c5566"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-web-15.00.4043.16.v1",
@@ -25469,7 +25544,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-web-15.00.4510.2.v1",
         "kind": "config",
-        "availability": "be9e46b7"
+        "availability": "fc6c5566"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-web-16.00.4085.2.v1",
@@ -25604,7 +25679,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::sqlserver-web-16.00.4325.4.v1",
         "kind": "config",
-        "availability": "be9e46b7"
+        "availability": "fc6c5566"
        }
       ]
      }
@@ -25678,7 +25753,7 @@
    {
     "name": "AWS::RDS::Integration",
     "kind": "type",
-    "availability": "09914333"
+    "availability": "1c26916f"
    },
    {
     "name": "AWS::RDS::OptionGroup",
@@ -26020,32 +26095,37 @@
    {
     "name": "AWS::ResilienceHubV2::Policy",
     "kind": "type",
-    "availability": "7f4797e0"
+    "availability": "e0208f16"
+   },
+   {
+    "name": "AWS::ResilienceHubV2::ScoringConfiguration",
+    "kind": "type",
+    "availability": "e0208f16"
    },
    {
     "name": "AWS::ResilienceHubV2::Service",
     "kind": "type",
-    "availability": "7f4797e0"
+    "availability": "e0208f16"
    },
    {
     "name": "AWS::ResilienceHubV2::ServiceFunction",
     "kind": "type",
-    "availability": "7f4797e0"
+    "availability": "e0208f16"
    },
    {
     "name": "AWS::ResilienceHubV2::System",
     "kind": "type",
-    "availability": "7f4797e0"
+    "availability": "e0208f16"
    },
    {
     "name": "AWS::ResilienceHubV2::TestTemplate",
     "kind": "type",
-    "availability": "aa80b11a"
+    "availability": "e0208f16"
    },
    {
     "name": "AWS::ResilienceHubV2::UserJourney",
     "kind": "type",
-    "availability": "7f4797e0"
+    "availability": "e0208f16"
    }
   ]
  },
