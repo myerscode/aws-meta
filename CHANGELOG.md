@@ -2,6 +2,64 @@
 
 All notable changes to this project will be documented in this file.
 
+## v0.117.0 - 2026-12-27
+
+### AWS Metadata v0.117.0
+
+This release contains the latest AWS service, region, and partition data.
+
+#### Go Library Usage
+
+```bash
+go get github.com/myerscode/aws-meta@v0.117.0
+```
+#### Quick Start
+
+```go
+import (
+    "github.com/myerscode/aws-meta/pkg/partitions"
+    "github.com/myerscode/aws-meta/pkg/services"
+)
+
+// Get all partitions
+partitions := partitions.AllPartitionNames()
+
+// Get services in a region
+services, err := services.ServiceMetaForRegion("us-east-1")
+```
+#### CLI Installation
+
+```bash
+go install github.com/myerscode/aws-meta/cli@v0.117.0
+```
+#### Documentation
+
+- [API Reference](https://github.com/myerscode/aws-meta/blob/main/docs/methods.md)
+- [Partitions Package](https://github.com/myerscode/aws-meta/blob/main/docs/partitions.md)
+- [Services Package](https://github.com/myerscode/aws-meta/blob/main/docs/services.md)
+- [pkg.go.dev](https://pkg.go.dev/github.com/myerscode/aws-meta@v0.117.0)
+
+### Changelog
+
+#### Features
+
+* 63c86759ed48abb92bf63914d0d18ec313d2fde3: feat(catalog): merge Builder Center capabilities into one dataset (#37) (@oniice)
+
+#### Others
+
+* 7f7f50e28991860fdca13288f3e7c2096b0ba6a5: chore(data): ⏳nightly AWS data update (2026-12-22) (#38) (@oniice)
+* a7c3f927aff9c8885c480f6d439c0e3bd26b4399: chore(data): ⏳nightly AWS data update (2026-12-23) (#39) (@oniice)
+* a1615f66cce74060b4ea1c97e483074665c99fdb: chore(data): ⏳nightly AWS data update (2026-12-24) (#40) (@oniice)
+* 751c29b84593f13a24b30ea2f3c1d3b98236c159: chore(data): ⏳nightly AWS data update (2026-12-25) (#41) (@oniice)
+* 62935e63fa32c6996be7450de162b16a391a64ab: chore(data): ⏳nightly AWS data update (2026-12-26) (#42) (@oniice)
+
+**Full Changelog**: https://github.com/myerscode/aws-meta/compare/v0.116.0...v0.117.0
+
+
+---
+
+This release was automatically generated from the latest AWS data.
+
 ## v0.116.0 - 2026-12-20
 
 ### AWS Metadata v0.116.0

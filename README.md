@@ -24,7 +24,7 @@ this package aims to keep an up to date reference for the available endpoints fo
 ## Installation
 
 ```bash
-go get github.com/myerscode/aws-meta@v0.116.0
+go get github.com/myerscode/aws-meta@v0.117.0
 ```
 
 ## Quick Start
