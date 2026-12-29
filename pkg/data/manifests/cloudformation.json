@@ -57,7 +57,7 @@
    {
     "name": "AWS::APIPortal::DiscoveryConfiguration",
     "kind": "type",
-    "availability": "bcca40d8"
+    "availability": "1e69e49b"
    },
    {
     "name": "AWS::APIPortal::DiscoveryEnablement",
@@ -67,52 +67,52 @@
    {
     "name": "AWS::APIPortal::ManagedApi",
     "kind": "type",
-    "availability": "bcca40d8"
+    "availability": "1e69e49b"
    },
    {
     "name": "AWS::APIPortal::OrganizationDiscoveryConfiguration",
     "kind": "type",
-    "availability": "bcca40d8"
+    "availability": "1e69e49b"
    },
    {
     "name": "AWS::APIPortal::Portal",
     "kind": "type",
-    "availability": "bcca40d8"
+    "availability": "1e69e49b"
    },
    {
     "name": "AWS::APIPortal::PortalPublication",
     "kind": "type",
-    "availability": "bcca40d8"
+    "availability": "1e69e49b"
    },
    {
     "name": "AWS::APIPortal::Product",
     "kind": "type",
-    "availability": "bcca40d8"
+    "availability": "1e69e49b"
    },
    {
     "name": "AWS::APIPortal::ProductApiPage",
     "kind": "type",
-    "availability": "bcca40d8"
+    "availability": "1e69e49b"
    },
    {
     "name": "AWS::APIPortal::ProductDisplayOrder",
     "kind": "type",
-    "availability": "bcca40d8"
+    "availability": "1e69e49b"
    },
    {
     "name": "AWS::APIPortal::ProductManagedApiAssociation",
     "kind": "type",
-    "availability": "bcca40d8"
+    "availability": "1e69e49b"
    },
    {
     "name": "AWS::APIPortal::ProductPage",
     "kind": "type",
-    "availability": "bcca40d8"
+    "availability": "1e69e49b"
    },
    {
     "name": "AWS::APIPortal::ProductSharingPolicy",
     "kind": "type",
-    "availability": "bcca40d8"
+    "availability": "1e69e49b"
    }
   ]
  },
@@ -225,12 +225,12 @@
    {
     "name": "AWS::AccountAccess::Application",
     "kind": "type",
-    "availability": "38f19f3f"
+    "availability": "e8f498c9"
    },
    {
     "name": "AWS::AccountAccess::Entitlement",
     "kind": "type",
-    "availability": "38f19f3f"
+    "availability": "e8f498c9"
    }
   ]
  },
@@ -1838,6 +1838,11 @@
         "availability": "a35114a2"
        },
        {
+        "name": "AWS::Bedrock::Agent::FoundationModel::anthropic.claude-opus-5-gov",
+        "kind": "config",
+        "availability": "44b52d5e"
+       },
+       {
         "name": "AWS::Bedrock::Agent::FoundationModel::anthropic.claude-sonnet-4-20250514-v1:0",
         "kind": "config",
         "availability": "51b22806"
@@ -1871,6 +1876,11 @@
         "name": "AWS::Bedrock::Agent::FoundationModel::anthropic.claude-sonnet-5-5",
         "kind": "config",
         "availability": "59b331f0"
+       },
+       {
+        "name": "AWS::Bedrock::Agent::FoundationModel::anthropic.claude-sonnet-5-5-gov",
+        "kind": "config",
+        "availability": "44b52d5e"
        },
        {
         "name": "AWS::Bedrock::Agent::FoundationModel::anthropic.claude-sonnet-5-6",
@@ -2198,6 +2208,16 @@
         "availability": "59b331f0"
        },
        {
+        "name": "AWS::Bedrock::Agent::FoundationModel::openai.gpt-5.4-gov-dow",
+        "kind": "config",
+        "availability": "44b52d5e"
+       },
+       {
+        "name": "AWS::Bedrock::Agent::FoundationModel::openai.gpt-5.4-gov-ic",
+        "kind": "config",
+        "availability": "44b52d5e"
+       },
+       {
         "name": "AWS::Bedrock::Agent::FoundationModel::openai.gpt-5.5",
         "kind": "config",
         "availability": "a35114a2"
@@ -2206,6 +2226,16 @@
         "name": "AWS::Bedrock::Agent::FoundationModel::openai.gpt-5.6-luna",
         "kind": "config",
         "availability": "58077972"
+       },
+       {
+        "name": "AWS::Bedrock::Agent::FoundationModel::openai.gpt-5.6-luna-gov-dow",
+        "kind": "config",
+        "availability": "44b52d5e"
+       },
+       {
+        "name": "AWS::Bedrock::Agent::FoundationModel::openai.gpt-5.6-luna-gov-ic",
+        "kind": "config",
+        "availability": "44b52d5e"
        },
        {
         "name": "AWS::Bedrock::Agent::FoundationModel::openai.gpt-5.6-sol",
@@ -2666,7 +2696,7 @@
    {
     "name": "AWS::BedrockAgentCore::ConfigurationBundleVersion",
     "kind": "type",
-    "availability": "9094880a"
+    "availability": "a77f61a5"
    },
    {
     "name": "AWS::BedrockAgentCore::ConsentPortal",
@@ -4122,7 +4152,7 @@
    {
     "name": "AWS::Config::Connector",
     "kind": "type",
-    "availability": "e5e597da"
+    "availability": "dd22b6f4"
    },
    {
     "name": "AWS::Config::DeliveryChannel",
@@ -4175,6 +4205,11 @@
     "name": "AWS::Connect::ContactFlow",
     "kind": "type",
     "availability": "829292a0"
+   },
+   {
+    "name": "AWS::Connect::ContactFlowAlias",
+    "kind": "type",
+    "availability": "38f3ee02"
    },
    {
     "name": "AWS::Connect::ContactFlowModule",
@@ -4533,7 +4568,7 @@
    {
     "name": "AWS::DAX::Cluster",
     "kind": "type",
-    "availability": "be9e46b7"
+    "availability": "2be2fadc"
    },
    {
     "name": "AWS::DAX::ParameterGroup",
@@ -17184,7 +17219,6 @@
  {
   "name": "AWS::LookoutEquipment",
   "kind": "Service",
-  "service": "LookoutEquipment",
   "children": [
    {
     "name": "AWS::LookoutEquipment::InferenceScheduler",
@@ -18423,12 +18457,12 @@
    {
     "name": "AWS::ODB::AutonomousDatabase",
     "kind": "type",
-    "availability": "0c226823"
+    "availability": "ebf314eb"
    },
    {
     "name": "AWS::ODB::AutonomousDatabaseBackup",
     "kind": "type",
-    "availability": "0c226823"
+    "availability": "ebf314eb"
    },
    {
     "name": "AWS::ODB::CloudAutonomousVmCluster",
@@ -19205,7 +19239,6 @@
  {
   "name": "AWS::Proton",
   "kind": "Service",
-  "service": "Proton",
   "children": [
    {
     "name": "AWS::Proton::EnvironmentAccountConnection",
@@ -19315,7 +19348,7 @@
    {
     "name": "AWS::QuickSight::ApprovalPolicy",
     "kind": "type",
-    "availability": "e507a0d3"
+    "availability": "0319f454"
    },
    {
     "name": "AWS::QuickSight::AssetBundleExportJob",
@@ -20889,7 +20922,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-ae-11.5.9.0.sb00097645.r1",
         "kind": "config",
-        "availability": "d5e015ee"
+        "availability": "ba174da8"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-ae-12.1.4.0.sb00080714.r1",
@@ -20909,7 +20942,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-ae-12.1.4.0.sb00097999.r1",
         "kind": "config",
-        "availability": "d5e015ee"
+        "availability": "ba174da8"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-ae-12.1.5.0.sb00088454.r1",
@@ -20924,7 +20957,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-ae-12.1.5.0.sb00098000.r1",
         "kind": "config",
-        "availability": "d5e015ee"
+        "availability": "ba174da8"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-ce-12.1.4.0.sb00080714.r1",
@@ -20944,7 +20977,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-ce-12.1.4.0.sb00097999.r1",
         "kind": "config",
-        "availability": "d913f794"
+        "availability": "e005d91a"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-ce-12.1.5.0.sb00088454.r1",
@@ -20959,7 +20992,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-ce-12.1.5.0.sb00098000.r1",
         "kind": "config",
-        "availability": "d913f794"
+        "availability": "e005d91a"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-se-11.5.9.0.sb00000000.r1",
@@ -21044,7 +21077,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-se-11.5.9.0.sb00097645.r1",
         "kind": "config",
-        "availability": "d5e015ee"
+        "availability": "ba174da8"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-se-12.1.4.0.sb00080714.r1",
@@ -21064,7 +21097,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-se-12.1.4.0.sb00097999.r1",
         "kind": "config",
-        "availability": "d5e015ee"
+        "availability": "ba174da8"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-se-12.1.5.0.sb00088454.r1",
@@ -21079,7 +21112,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::db2-se-12.1.5.0.sb00098000.r1",
         "kind": "config",
-        "availability": "d5e015ee"
+        "availability": "ba174da8"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::docdb-3.6.0",
@@ -25753,7 +25786,7 @@
    {
     "name": "AWS::RDS::Integration",
     "kind": "type",
-    "availability": "1c26916f"
+    "availability": "386cdb42"
    },
    {
     "name": "AWS::RDS::OptionGroup",
@@ -26500,7 +26533,7 @@
    {
     "name": "AWS::S3::AccessGrant",
     "kind": "type",
-    "availability": "990d6ec1"
+    "availability": "45eaba63"
    },
    {
     "name": "AWS::S3::AccessGrantsInstance",
@@ -26510,7 +26543,7 @@
    {
     "name": "AWS::S3::AccessGrantsLocation",
     "kind": "type",
-    "availability": "990d6ec1"
+    "availability": "45eaba63"
    },
    {
     "name": "AWS::S3::AccessPoint",
@@ -27613,7 +27646,7 @@
    {
     "name": "AWS::SecurityAgent::Artifact",
     "kind": "type",
-    "availability": "4469f896"
+    "availability": "7f4797e0"
    },
    {
     "name": "AWS::SecurityAgent::Integration",
