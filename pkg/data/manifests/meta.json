@@ -1,18 +1,19 @@
 {
- "dataHash": "d1c0955f709a366c5b902c1eaa99a1d076d921d34cf1942e1db7fe4de2e51aec",
- "generatedAt": "2026-12-26T05:30:25Z",
- "botocoreVersion": "1.45.8",
+ "dataHash": "6164b5be28eafcc659fbafe032bcb52c120918539cceaf715355b777f9cd2bc1",
+ "generatedAt": "2026-12-29T06:49:03Z",
+ "botocoreVersion": "1.45.9",
  "counts": {
-  "cloudformation": 5653,
+  "cloudformation": 5660,
   "offerings": 203,
-  "operations": 20970,
+  "operations": 20851,
   "regions": 55,
-  "services": 458
+  "services": 457
  },
  "unmapped": {
   "sdkServices": [
    "IoT Events",
    "IoT Events Data",
+   "LookoutEquipment",
    "Panorama",
    "SimSpaceWeaver",
    "finspace",
@@ -46,11 +47,13 @@
    "AWS::HealthAgent",
    "AWS::IoTAnalytics",
    "AWS::IoTEvents",
+   "AWS::LookoutEquipment",
    "AWS::LookoutVision",
    "AWS::NimbleStudio",
    "AWS::OpsWorks",
    "AWS::Panorama",
    "AWS::PartnerCentral",
+   "AWS::Proton",
    "AWS::QLDB",
    "AWS::RoboMaker",
    "AWS::Route53RecoveryControl",
