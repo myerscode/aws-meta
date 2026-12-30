@@ -3463,50 +3463,6 @@
    "us-west-1"
   ]
  },
- "0d968c02": {
-  "available": [
-   "ap-northeast-1",
-   "ap-northeast-2",
-   "ap-south-1",
-   "ap-southeast-2",
-   "ca-central-1",
-   "eu-central-1",
-   "eu-west-1",
-   "eu-west-2",
-   "eu-west-3",
-   "us-east-1",
-   "us-east-2",
-   "us-gov-west-1",
-   "us-west-2"
-  ],
-  "notAvailable": [
-   "af-south-1",
-   "ap-east-1",
-   "ap-east-2",
-   "ap-northeast-3",
-   "ap-south-2",
-   "ap-southeast-1",
-   "ap-southeast-3",
-   "ap-southeast-4",
-   "ap-southeast-5",
-   "ap-southeast-6",
-   "ap-southeast-7",
-   "ca-west-1",
-   "eu-central-2",
-   "eu-north-1",
-   "eu-south-1",
-   "eu-south-2",
-   "eusc-de-east-1",
-   "il-central-1",
-   "me-central-1",
-   "me-south-1",
-   "mx-central-1",
-   "sa-east-1",
-   "sa-west-1",
-   "us-gov-east-1",
-   "us-west-1"
-  ]
- },
  "0daea5cb": {
   "available": [
    "af-south-1",
@@ -3549,50 +3505,6 @@
    "eu-south-2",
    "mx-central-1",
    "sa-west-1"
-  ]
- },
- "0db437fc": {
-  "available": [
-   "af-south-1",
-   "ap-east-1",
-   "ap-east-2",
-   "ap-northeast-1",
-   "ap-northeast-2",
-   "ap-northeast-3",
-   "ap-south-1",
-   "ap-south-2",
-   "ap-southeast-1",
-   "ap-southeast-2",
-   "ap-southeast-3",
-   "ap-southeast-4",
-   "ap-southeast-5",
-   "ap-southeast-6",
-   "ap-southeast-7",
-   "ca-central-1",
-   "ca-west-1",
-   "eu-central-1",
-   "eu-central-2",
-   "eu-south-1",
-   "eu-south-2",
-   "eu-west-1",
-   "eu-west-2",
-   "eu-west-3",
-   "sa-east-1",
-   "us-east-1",
-   "us-east-2",
-   "us-west-1",
-   "us-west-2"
-  ],
-  "notAvailable": [
-   "eu-north-1",
-   "eusc-de-east-1",
-   "il-central-1",
-   "me-central-1",
-   "me-south-1",
-   "mx-central-1",
-   "sa-west-1",
-   "us-gov-east-1",
-   "us-gov-west-1"
   ]
  },
  "0db53a0e": {
@@ -6559,6 +6471,50 @@
    "sa-west-1"
   ]
  },
+ "17899fed": {
+  "available": [
+   "af-south-1",
+   "ap-northeast-1",
+   "ap-northeast-2",
+   "ap-northeast-3",
+   "ap-south-1",
+   "ap-south-2",
+   "ap-southeast-1",
+   "ap-southeast-2",
+   "ap-southeast-4",
+   "ap-southeast-5",
+   "ap-southeast-6",
+   "ap-southeast-7",
+   "ca-central-1",
+   "ca-west-1",
+   "eu-central-1",
+   "eu-central-2",
+   "eu-north-1",
+   "eu-south-1",
+   "eu-south-2",
+   "eu-west-1",
+   "eu-west-2",
+   "eu-west-3",
+   "eusc-de-east-1",
+   "il-central-1",
+   "mx-central-1",
+   "sa-east-1",
+   "us-east-1",
+   "us-east-2",
+   "us-gov-east-1",
+   "us-gov-west-1",
+   "us-west-1",
+   "us-west-2"
+  ],
+  "notAvailable": [
+   "ap-east-1",
+   "ap-east-2",
+   "ap-southeast-3",
+   "me-central-1",
+   "me-south-1",
+   "sa-west-1"
+  ]
+ },
  "17bdced9": {
   "available": [
    "ap-northeast-2",
@@ -8382,50 +8338,6 @@
    "sa-west-1",
    "us-gov-east-1",
    "us-gov-west-1"
-  ]
- },
- "1e866bab": {
-  "available": [
-   "af-south-1",
-   "ap-northeast-1",
-   "ap-northeast-2",
-   "ap-northeast-3",
-   "ap-south-1",
-   "ap-south-2",
-   "ap-southeast-1",
-   "ap-southeast-2",
-   "ap-southeast-5",
-   "ap-southeast-6",
-   "ap-southeast-7",
-   "ca-central-1",
-   "ca-west-1",
-   "eu-central-1",
-   "eu-central-2",
-   "eu-north-1",
-   "eu-south-1",
-   "eu-south-2",
-   "eu-west-1",
-   "eu-west-2",
-   "eu-west-3",
-   "eusc-de-east-1",
-   "il-central-1",
-   "mx-central-1",
-   "sa-east-1",
-   "us-east-1",
-   "us-east-2",
-   "us-gov-east-1",
-   "us-gov-west-1",
-   "us-west-1",
-   "us-west-2"
-  ],
-  "notAvailable": [
-   "ap-east-1",
-   "ap-east-2",
-   "ap-southeast-3",
-   "ap-southeast-4",
-   "me-central-1",
-   "me-south-1",
-   "sa-west-1"
   ]
  },
  "1e8aefd0": {
@@ -10921,54 +10833,6 @@
    "us-gov-east-1",
    "us-gov-west-1",
    "us-west-1"
-  ]
- },
- "268dd2dc": {
-  "available": [
-   "af-south-1",
-   "ap-east-1",
-   "ap-northeast-1",
-   "ap-northeast-2",
-   "ap-northeast-3",
-   "ap-south-1",
-   "ap-southeast-1",
-   "ap-southeast-2",
-   "ap-southeast-3",
-   "ca-central-1",
-   "eu-central-1",
-   "eu-north-1",
-   "eu-south-1",
-   "eu-west-1",
-   "eu-west-2",
-   "eu-west-3",
-   "il-central-1",
-   "me-south-1",
-   "sa-east-1",
-   "us-east-1",
-   "us-east-2",
-   "us-gov-east-1",
-   "us-gov-west-1",
-   "us-iso-east-1",
-   "us-isob-east-1",
-   "us-west-1",
-   "us-west-2"
-  ],
-  "notAvailable": [
-   "ap-east-2",
-   "ap-south-2",
-   "ap-southeast-4",
-   "ap-southeast-5",
-   "ap-southeast-6",
-   "ap-southeast-7",
-   "ca-west-1",
-   "eu-central-2",
-   "eusc-de-east-1",
-   "me-central-1",
-   "mx-central-1",
-   "sa-west-1"
-  ],
-  "planned": [
-   "eu-south-2"
   ]
  },
  "269265d3": {
@@ -25516,6 +25380,50 @@
    "us-west-1"
   ]
  },
+ "58e807a2": {
+  "available": [
+   "ap-northeast-1",
+   "ap-northeast-2",
+   "ap-south-1",
+   "ap-southeast-1",
+   "ap-southeast-2",
+   "ca-central-1",
+   "eu-central-1",
+   "eu-west-1",
+   "eu-west-2",
+   "eu-west-3",
+   "us-east-1",
+   "us-east-2",
+   "us-west-2"
+  ],
+  "notAvailable": [
+   "af-south-1",
+   "ap-east-1",
+   "ap-east-2",
+   "ap-northeast-3",
+   "ap-south-2",
+   "ap-southeast-3",
+   "ap-southeast-4",
+   "ap-southeast-5",
+   "ap-southeast-6",
+   "ap-southeast-7",
+   "ca-west-1",
+   "eu-central-2",
+   "eu-north-1",
+   "eu-south-1",
+   "eu-south-2",
+   "eusc-de-east-1",
+   "il-central-1",
+   "me-central-1",
+   "me-south-1",
+   "mx-central-1",
+   "sa-east-1",
+   "sa-west-1",
+   "us-gov-east-1",
+   "us-gov-west-1",
+   "us-west-1"
+  ]
+ },
  "59080a2c": {
   "available": [
    "ap-northeast-1",
@@ -27505,6 +27413,52 @@
   "notAvailable": [
    "me-central-1",
    "me-south-1"
+  ]
+ },
+ "5f32fc1f": {
+  "available": [
+   "af-south-1",
+   "ap-east-1",
+   "ap-northeast-1",
+   "ap-northeast-2",
+   "ap-northeast-3",
+   "ap-south-1",
+   "ap-southeast-1",
+   "ap-southeast-2",
+   "ap-southeast-3",
+   "ca-central-1",
+   "eu-central-1",
+   "eu-north-1",
+   "eu-south-1",
+   "eu-south-2",
+   "eu-west-1",
+   "eu-west-2",
+   "eu-west-3",
+   "il-central-1",
+   "me-south-1",
+   "sa-east-1",
+   "us-east-1",
+   "us-east-2",
+   "us-gov-east-1",
+   "us-gov-west-1",
+   "us-iso-east-1",
+   "us-isob-east-1",
+   "us-west-1",
+   "us-west-2"
+  ],
+  "notAvailable": [
+   "ap-east-2",
+   "ap-south-2",
+   "ap-southeast-4",
+   "ap-southeast-5",
+   "ap-southeast-6",
+   "ap-southeast-7",
+   "ca-west-1",
+   "eu-central-2",
+   "eusc-de-east-1",
+   "me-central-1",
+   "mx-central-1",
+   "sa-west-1"
   ]
  },
  "5f97e09f": {
@@ -32470,50 +32424,6 @@
    "sa-west-1"
   ]
  },
- "71a5a9ff": {
-  "available": [
-   "ap-northeast-1",
-   "ap-northeast-2",
-   "ap-northeast-3",
-   "ap-south-2",
-   "ap-southeast-1",
-   "ap-southeast-2",
-   "ap-southeast-4",
-   "ca-central-1",
-   "eu-central-1",
-   "eu-central-2",
-   "eu-north-1",
-   "eu-south-1",
-   "eu-south-2",
-   "eu-west-1",
-   "eu-west-2",
-   "eu-west-3",
-   "sa-east-1",
-   "us-east-1",
-   "us-east-2",
-   "us-west-1",
-   "us-west-2"
-  ],
-  "notAvailable": [
-   "af-south-1",
-   "ap-east-1",
-   "ap-east-2",
-   "ap-south-1",
-   "ap-southeast-3",
-   "ap-southeast-5",
-   "ap-southeast-6",
-   "ap-southeast-7",
-   "ca-west-1",
-   "eusc-de-east-1",
-   "il-central-1",
-   "me-central-1",
-   "me-south-1",
-   "mx-central-1",
-   "sa-west-1",
-   "us-gov-east-1",
-   "us-gov-west-1"
-  ]
- },
  "724052af": {
   "available": [
    "af-south-1",
@@ -35623,50 +35533,6 @@
    "sa-west-1",
    "us-gov-east-1",
    "us-gov-west-1"
-  ]
- },
- "7b15edb4": {
-  "available": [
-   "af-south-1",
-   "ap-northeast-1",
-   "ap-northeast-3",
-   "ap-south-1",
-   "ap-south-2",
-   "ap-southeast-1",
-   "ap-southeast-2",
-   "ca-central-1",
-   "eu-central-1",
-   "eu-west-1",
-   "eu-west-2",
-   "eu-west-3",
-   "sa-east-1",
-   "us-east-1",
-   "us-east-2",
-   "us-west-2"
-  ],
-  "notAvailable": [
-   "ap-east-1",
-   "ap-east-2",
-   "ap-northeast-2",
-   "ap-southeast-3",
-   "ap-southeast-4",
-   "ap-southeast-5",
-   "ap-southeast-6",
-   "ap-southeast-7",
-   "ca-west-1",
-   "eu-central-2",
-   "eu-north-1",
-   "eu-south-1",
-   "eu-south-2",
-   "eusc-de-east-1",
-   "il-central-1",
-   "me-central-1",
-   "me-south-1",
-   "mx-central-1",
-   "sa-west-1",
-   "us-gov-east-1",
-   "us-gov-west-1",
-   "us-west-1"
   ]
  },
  "7b18a3f1": {
@@ -40274,50 +40140,6 @@
    "us-west-1"
   ]
  },
- "8a590499": {
-  "available": [
-   "ap-east-1",
-   "ap-northeast-1",
-   "ap-northeast-2",
-   "ap-northeast-3",
-   "ap-south-1",
-   "ap-southeast-1",
-   "ap-southeast-2",
-   "ap-southeast-5",
-   "ap-southeast-7",
-   "ca-central-1",
-   "eu-central-1",
-   "eu-north-1",
-   "eu-south-2",
-   "eu-west-1",
-   "eu-west-2",
-   "eu-west-3",
-   "us-east-1",
-   "us-east-2",
-   "us-west-1",
-   "us-west-2"
-  ],
-  "notAvailable": [
-   "af-south-1",
-   "ap-east-2",
-   "ap-south-2",
-   "ap-southeast-3",
-   "ap-southeast-4",
-   "ap-southeast-6",
-   "ca-west-1",
-   "eu-central-2",
-   "eu-south-1",
-   "eusc-de-east-1",
-   "il-central-1",
-   "me-central-1",
-   "me-south-1",
-   "mx-central-1",
-   "sa-east-1",
-   "sa-west-1",
-   "us-gov-east-1",
-   "us-gov-west-1"
-  ]
- },
  "8a6af111": {
   "available": [
    "ap-northeast-1",
@@ -42013,50 +41835,6 @@
    "us-gov-east-1"
   ]
  },
- "8f360540": {
-  "available": [
-   "ap-northeast-1",
-   "ap-northeast-2",
-   "ap-south-1",
-   "ap-southeast-1",
-   "ap-southeast-2",
-   "eu-central-1",
-   "eu-west-1",
-   "eu-west-2",
-   "eu-west-3",
-   "us-east-1",
-   "us-east-2",
-   "us-west-2"
-  ],
-  "notAvailable": [
-   "af-south-1",
-   "ap-east-1",
-   "ap-east-2",
-   "ap-northeast-3",
-   "ap-south-2",
-   "ap-southeast-3",
-   "ap-southeast-4",
-   "ap-southeast-5",
-   "ap-southeast-6",
-   "ap-southeast-7",
-   "ca-central-1",
-   "ca-west-1",
-   "eu-central-2",
-   "eu-north-1",
-   "eu-south-1",
-   "eu-south-2",
-   "eusc-de-east-1",
-   "il-central-1",
-   "me-central-1",
-   "me-south-1",
-   "mx-central-1",
-   "sa-east-1",
-   "sa-west-1",
-   "us-gov-east-1",
-   "us-gov-west-1",
-   "us-west-1"
-  ]
- },
  "8f3b9e09": {
   "available": [
    "af-south-1",
@@ -42933,6 +42711,50 @@
   "available": [
    "cn-north-1",
    "cn-northwest-1"
+  ]
+ },
+ "918c98d9": {
+  "available": [
+   "af-south-1",
+   "ap-east-1",
+   "ap-east-2",
+   "ap-northeast-1",
+   "ap-northeast-2",
+   "ap-northeast-3",
+   "ap-south-1",
+   "ap-south-2",
+   "ap-southeast-1",
+   "ap-southeast-2",
+   "ap-southeast-3",
+   "ap-southeast-4",
+   "ap-southeast-5",
+   "ap-southeast-6",
+   "ap-southeast-7",
+   "ca-central-1",
+   "ca-west-1",
+   "eu-central-1",
+   "eu-central-2",
+   "eu-south-1",
+   "eu-south-2",
+   "eu-west-1",
+   "eu-west-2",
+   "eu-west-3",
+   "mx-central-1",
+   "sa-east-1",
+   "us-east-1",
+   "us-east-2",
+   "us-west-1",
+   "us-west-2"
+  ],
+  "notAvailable": [
+   "eu-north-1",
+   "eusc-de-east-1",
+   "il-central-1",
+   "me-central-1",
+   "me-south-1",
+   "sa-west-1",
+   "us-gov-east-1",
+   "us-gov-west-1"
   ]
  },
  "91927015": {
@@ -49030,52 +48852,6 @@
    "sa-west-1"
   ]
  },
- "a8716fef": {
-  "available": [
-   "af-south-1",
-   "ap-east-1",
-   "ap-northeast-1",
-   "ap-northeast-2",
-   "ap-northeast-3",
-   "ap-south-1",
-   "ap-southeast-1",
-   "ap-southeast-2",
-   "ap-southeast-3",
-   "ca-central-1",
-   "eu-central-1",
-   "eu-north-1",
-   "eu-south-1",
-   "eu-west-1",
-   "eu-west-2",
-   "eu-west-3",
-   "il-central-1",
-   "me-south-1",
-   "sa-east-1",
-   "us-east-1",
-   "us-east-2",
-   "us-gov-east-1",
-   "us-gov-west-1",
-   "us-west-1",
-   "us-west-2"
-  ],
-  "notAvailable": [
-   "ap-east-2",
-   "ap-south-2",
-   "ap-southeast-4",
-   "ap-southeast-5",
-   "ap-southeast-6",
-   "ap-southeast-7",
-   "ca-west-1",
-   "eu-central-2",
-   "eusc-de-east-1",
-   "me-central-1",
-   "mx-central-1",
-   "sa-west-1"
-  ],
-  "planned": [
-   "eu-south-2"
-  ]
- },
  "a88b2204": {
   "available": [
    "ap-northeast-1",
@@ -50862,6 +50638,50 @@
    "sa-west-1"
   ]
  },
+ "ad2d418c": {
+  "available": [
+   "af-south-1",
+   "ap-east-1",
+   "ap-northeast-1",
+   "ap-northeast-2",
+   "ap-northeast-3",
+   "ap-south-1",
+   "ap-southeast-1",
+   "ap-southeast-2",
+   "ap-southeast-3",
+   "ca-central-1",
+   "eu-central-1",
+   "eu-north-1",
+   "eu-south-1",
+   "eu-south-2",
+   "eu-west-1",
+   "eu-west-2",
+   "eu-west-3",
+   "il-central-1",
+   "me-south-1",
+   "sa-east-1",
+   "us-east-1",
+   "us-east-2",
+   "us-gov-east-1",
+   "us-gov-west-1",
+   "us-west-1",
+   "us-west-2"
+  ],
+  "notAvailable": [
+   "ap-east-2",
+   "ap-south-2",
+   "ap-southeast-4",
+   "ap-southeast-5",
+   "ap-southeast-6",
+   "ap-southeast-7",
+   "ca-west-1",
+   "eu-central-2",
+   "eusc-de-east-1",
+   "me-central-1",
+   "mx-central-1",
+   "sa-west-1"
+  ]
+ },
  "ad4266e9": {
   "available": [
    "ap-northeast-1",
@@ -51573,52 +51393,6 @@
    "me-central-1",
    "me-south-1",
    "mx-central-1",
-   "sa-west-1"
-  ]
- },
- "afad8a51": {
-  "available": [
-   "af-south-1",
-   "ap-east-1",
-   "ap-northeast-1",
-   "ap-northeast-2",
-   "ap-northeast-3",
-   "ap-south-1",
-   "ap-south-2",
-   "ap-southeast-1",
-   "ap-southeast-2",
-   "ap-southeast-3",
-   "ap-southeast-4",
-   "ca-central-1",
-   "eu-central-1",
-   "eu-central-2",
-   "eu-north-1",
-   "eu-south-1",
-   "eu-south-2",
-   "eu-west-1",
-   "eu-west-2",
-   "eu-west-3",
-   "il-central-1",
-   "me-central-1",
-   "me-south-1",
-   "sa-east-1",
-   "us-east-1",
-   "us-east-2",
-   "us-gov-east-1",
-   "us-gov-west-1",
-   "us-west-1",
-   "us-west-2"
-  ],
-  "planned": [
-   "ap-east-2",
-   "ap-southeast-5",
-   "ap-southeast-6",
-   "ap-southeast-7",
-   "ca-west-1",
-   "mx-central-1"
-  ],
-  "planning": [
-   "eusc-de-east-1",
    "sa-west-1"
   ]
  },
@@ -53127,6 +52901,50 @@
    "sa-west-1",
    "us-gov-east-1",
    "us-gov-west-1",
+   "us-west-1"
+  ]
+ },
+ "b50d066e": {
+  "available": [
+   "ap-northeast-1",
+   "ap-northeast-2",
+   "ap-south-1",
+   "ap-southeast-1",
+   "ap-southeast-2",
+   "ca-central-1",
+   "eu-central-1",
+   "eu-north-1",
+   "eu-west-1",
+   "eu-west-2",
+   "eu-west-3",
+   "us-east-1",
+   "us-east-2",
+   "us-gov-west-1",
+   "us-west-2"
+  ],
+  "notAvailable": [
+   "af-south-1",
+   "ap-east-1",
+   "ap-east-2",
+   "ap-northeast-3",
+   "ap-south-2",
+   "ap-southeast-3",
+   "ap-southeast-4",
+   "ap-southeast-5",
+   "ap-southeast-6",
+   "ap-southeast-7",
+   "ca-west-1",
+   "eu-central-2",
+   "eu-south-1",
+   "eu-south-2",
+   "eusc-de-east-1",
+   "il-central-1",
+   "me-central-1",
+   "me-south-1",
+   "mx-central-1",
+   "sa-east-1",
+   "sa-west-1",
+   "us-gov-east-1",
    "us-west-1"
   ]
  },
@@ -65271,50 +65089,6 @@
    "us-west-1"
   ]
  },
- "dc8c4ea6": {
-  "available": [
-   "af-south-1",
-   "ap-east-1",
-   "ap-east-2",
-   "ap-northeast-1",
-   "ap-northeast-2",
-   "ap-northeast-3",
-   "ap-south-1",
-   "ap-south-2",
-   "ap-southeast-1",
-   "ap-southeast-2",
-   "ap-southeast-3",
-   "ap-southeast-4",
-   "ap-southeast-5",
-   "ap-southeast-6",
-   "ap-southeast-7",
-   "ca-central-1",
-   "ca-west-1",
-   "eu-central-1",
-   "eu-central-2",
-   "eu-north-1",
-   "eu-south-1",
-   "eu-south-2",
-   "eu-west-1",
-   "eu-west-3",
-   "il-central-1",
-   "mx-central-1",
-   "sa-east-1",
-   "us-east-1",
-   "us-west-1",
-   "us-west-2"
-  ],
-  "notAvailable": [
-   "eu-west-2",
-   "eusc-de-east-1",
-   "me-central-1",
-   "me-south-1",
-   "sa-west-1",
-   "us-east-2",
-   "us-gov-east-1",
-   "us-gov-west-1"
-  ]
- },
  "dd1a6e03": {
   "available": [
    "af-south-1",
@@ -70215,6 +69989,52 @@
    "us-gov-east-1",
    "us-gov-west-1",
    "us-west-1"
+  ]
+ },
+ "ed4c91dc": {
+  "available": [
+   "af-south-1",
+   "ap-east-1",
+   "ap-northeast-1",
+   "ap-northeast-2",
+   "ap-northeast-3",
+   "ap-south-1",
+   "ap-south-2",
+   "ap-southeast-1",
+   "ap-southeast-2",
+   "ap-southeast-4",
+   "ap-southeast-5",
+   "ca-central-1",
+   "eu-central-1",
+   "eu-north-1",
+   "eu-west-1",
+   "eu-west-2",
+   "eu-west-3",
+   "me-central-1",
+   "sa-east-1",
+   "us-east-1",
+   "us-east-2",
+   "us-west-1",
+   "us-west-2"
+  ],
+  "notAvailable": [
+   "ap-east-2",
+   "ap-southeast-3",
+   "ap-southeast-6",
+   "ap-southeast-7",
+   "ca-west-1",
+   "eu-central-2",
+   "eu-south-1",
+   "eu-south-2",
+   "eusc-de-east-1",
+   "il-central-1",
+   "me-south-1",
+   "mx-central-1",
+   "us-gov-east-1",
+   "us-gov-west-1"
+  ],
+  "planning": [
+   "sa-west-1"
   ]
  },
  "ed6529d8": {
