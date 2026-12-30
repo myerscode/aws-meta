@@ -4197,6 +4197,16 @@
     "availability": "829292a0"
    },
    {
+    "name": "AWS::Connect::AnalyticsDashboard",
+    "kind": "type",
+    "availability": "38f3ee02"
+   },
+   {
+    "name": "AWS::Connect::AnalyticsWidget",
+    "kind": "type",
+    "availability": "38f3ee02"
+   },
+   {
     "name": "AWS::Connect::ApprovedOrigin",
     "kind": "type",
     "availability": "829292a0"
@@ -18980,12 +18990,12 @@
    {
     "name": "AWS::PaymentCryptography::Alias",
     "kind": "type",
-    "availability": "7b15edb4"
+    "availability": "78026b8a"
    },
    {
     "name": "AWS::PaymentCryptography::Key",
     "kind": "type",
-    "availability": "7b15edb4"
+    "availability": "78026b8a"
    }
   ]
  },
@@ -22922,7 +22932,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::postgres-11.22-rds.20261202",
         "kind": "config",
-        "availability": "1e338266"
+        "availability": "269265d3"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::postgres-12.12",
@@ -23107,7 +23117,7 @@
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::postgres-13.23-rds.20261112",
         "kind": "config",
-        "availability": "fc6c5566"
+        "availability": "bd44fac0"
        },
        {
         "name": "AWS::RDS::DBInstance::EngineVersion::postgres-13.8",
