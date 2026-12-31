@@ -23,12 +23,12 @@ jobs:
           go-version-file: 'go.mod'
 
       - name: Lint library
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: latest
 
       - name: Lint CLI
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: latest
           working-directory: cli
