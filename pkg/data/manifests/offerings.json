@@ -570,17 +570,17 @@
   "name": "AWS Cloud WAN",
   "kind": "SERVICE",
   "url": "https://aws.amazon.com/cloud-wan/",
-  "availability": "60b636ac",
+  "availability": "e42e70d8",
   "children": [
    {
     "name": "Cloud WAN Core Features",
     "kind": "FEATURE",
-    "availability": "1c080d49"
+    "availability": "e42e70d8"
    },
    {
     "name": "Cloud WAN DX Attachment",
     "kind": "FEATURE",
-    "availability": "f55aec12"
+    "availability": "d2b9052e"
    }
   ]
  },
@@ -2389,7 +2389,7 @@
    {
     "name": "S3 on Outposts",
     "kind": "FEATURE",
-    "availability": "55e0f117"
+    "availability": "b5f46cac"
    }
   ]
  },
@@ -7661,7 +7661,7 @@
    {
     "name": "S3 Access Grants",
     "kind": "FEATURE",
-    "availability": "12dd064c"
+    "availability": "45eaba63"
    },
    {
     "name": "S3 Access Points",
@@ -7796,7 +7796,7 @@
    {
     "name": "S3 on Outposts",
     "kind": "FEATURE",
-    "availability": "ed0d5514"
+    "availability": "3319a335"
    }
   ]
  },

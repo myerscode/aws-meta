@@ -3665,7 +3665,7 @@
    {
     "name": "AWS::CloudWatch::MetricDataQueryDefinition",
     "kind": "type",
-    "availability": "c61d3060"
+    "availability": "60714734"
    },
    {
     "name": "AWS::CloudWatch::MetricStream",
@@ -4199,12 +4199,12 @@
    {
     "name": "AWS::Connect::AnalyticsDashboard",
     "kind": "type",
-    "availability": "38f3ee02"
+    "availability": "b11ed5da"
    },
    {
     "name": "AWS::Connect::AnalyticsWidget",
     "kind": "type",
-    "availability": "38f3ee02"
+    "availability": "b11ed5da"
    },
    {
     "name": "AWS::Connect::ApprovedOrigin",
